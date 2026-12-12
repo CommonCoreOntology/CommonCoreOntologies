@@ -1,13 +1,13 @@
-## RECENT NEWS
-The modernization of repository artifacts, issues, and documentation is underway: 
-* Initial cleanup is expected to be completed by **June 30, 2026**.
-* The first wave of major structural changes (3.0) is expected to be released by **December 31, 2026** and will incorporate GeoSPARQL, QUDT, and the refactoring of information.
-* The second wave of major structural changes (4.0) is expected to be released **June 30, 2027**.
+## CCO 3.0 community review opens in stages this week. 
+We’re preparing the December 31 3.0 release of the Common Core Ontologies. The main updates will concern how CCO represents information, use of QUDT for measurements and integration with GeoSPARQL. We’ll post changes in this repository as branches are opened for review, with the complete set of proposed changes available by **December 19**.
+
+This is an open invitation to test the proposals. Once branches are opened, we will be contacting members of the developer community to encourage review of CCO updates prior to the formal release on Dec 31 of 3.0. 
+
+As a reminder, this will be first wave of major structural changes of CCO. The second wave of major structural changes (4.0) is expected to be released **June 30, 2027**.
 
 It is the recommendation of the CCO Governance Board that users wait to update following 4.0 release. In the meantime, users who would like to use versions of CCO with the up-to-date changes, are directed to pull from the 'develop' branch. For a high-level overview of planned updates, see the milestones displayed below. See here for an accompanying [slide deck](https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/develop/documentation/user-guides/Beverley%20-%20P%26G%20CCO%20Modernization%20Brief.pptx). 
 
 <img width="990" height="530" alt="image" src="https://github.com/user-attachments/assets/01ad7d63-26e4-4bbe-8a45-19fd5b2946ab" />
-
 
 ## What is CCO?
 
