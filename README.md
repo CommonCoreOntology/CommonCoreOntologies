@@ -1,12 +1,13 @@
-# The Common Core Ontologies (CCO)
+## CCO 3.0 community review opens in stages this week. 
+We’re preparing the December 31 3.0 release of the Common Core Ontologies. The main updates will concern how CCO represents information, use of QUDT for measurements and integration with GeoSPARQL. We’ll post changes in this repository as branches are opened for review, with the complete set of proposed changes available by **December 19**.
 
-[![GitHub Actions](https://github.com/CommonCoreOntology/CommonCoreOntologies/actions/workflows/manage_release.yml/badge.svg)](https://github.com/CommonCoreOntology/CommonCoreOntologies/actions/workflows/manage_release.yml)
-[![license](https://img.shields.io/static/v1?label=license&message=BSD%203.1&color=green&style=flat)](https://github.com/CommonCoreOntology/CommonCoreOntologies?tab=BSD-3-Clause-1-ov-file)
-[![release](https://img.shields.io/static/v1?label=release&message=2.0&color=blue&style=flat)](https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.0-2024-11-06)
+This is an open invitation to test the proposals. Once branches are opened, we will be contacting members of the developer community to encourage review of CCO updates prior to the formal release on Dec 31 of 3.0. 
 
-***IMPORTANT NOTE***  
-Starting with version 2.0, CCO IRIs are using a new namespace and have opaque local identifiers for all ontology elements.  
-See [here](https://github.com/CommonCoreOntology/CommonCoreOntologies/tree/develop/documentation/mapping-new-iris) for the mapping file.  
+As a reminder, this will be first wave of major structural changes of CCO. The second wave of major structural changes (4.0) is expected to be released **June 30, 2027**.
+
+It is the recommendation of the CCO Governance Board that users wait to update following 4.0 release. In the meantime, users who would like to use versions of CCO with the up-to-date changes, are directed to pull from the 'develop' branch. For a high-level overview of planned updates, see the milestones displayed below. See here for an accompanying [slide deck](https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/develop/documentation/user-guides/Beverley%20-%20P%26G%20CCO%20Modernization%20Brief.pptx). 
+
+<img width="990" height="530" alt="image" src="https://github.com/user-attachments/assets/01ad7d63-26e4-4bbe-8a45-19fd5b2946ab" />
 
 ## What is CCO?
 
