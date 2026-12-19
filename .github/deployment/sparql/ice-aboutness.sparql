@@ -1,0 +1,18 @@
+# No required individual target on the necessary side of a named ICE class.
+# Check direct restrictions and top-level intersection members. Leave nested
+# structural existentials and anonymous sufficient conditions alone.
+# HermiT in make test-ice covers requirements inherited through other axioms.
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?class ?property ?target WHERE {
+  ?class rdfs:subClassOf* cco:ont00000958 .
+  FILTER(isIRI(?class))
+  ?class (rdfs:subClassOf|owl:equivalentClass|^owl:equivalentClass) ?expression .
+  ?expression (owl:intersectionOf/rdf:rest*/rdf:first)? ?restriction .
+  ?restriction owl:onProperty ?property ; owl:someValuesFrom ?target .
+  ?property rdfs:subPropertyOf* cco:ont00001808 .
+}
+ORDER BY ?class ?property ?target

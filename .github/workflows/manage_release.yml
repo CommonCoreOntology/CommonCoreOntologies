@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - master
+      - develop
 
 permissions:
   contents: read
@@ -36,6 +37,9 @@ jobs:
 
       - name: Build and test ontology release
         run: make all
+
+      - name: Check ICE target restrictions and classifications
+        run: make test-ice
 
       - name: Capture release information
         id: build_release
