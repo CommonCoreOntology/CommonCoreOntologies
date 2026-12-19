@@ -1,5 +1,5 @@
 ## CCO 3.0 community review opens in stages this week. 
-We’re preparing the December 31 3.0 release of the Common Core Ontologies. The main updates will concern how CCO represents information, use of QUDT for measurements and integration with GeoSPARQL. We’ll post changes in this repository as branches are opened for review, with the complete set of proposed changes available by **December 19**.
+We’re preparing the December 31 3.0 release of the Common Core Ontologies. The main updates will concern how CCO represents information, use of QUDT for measurements and integration with GeoSPARQL. We’ll post changes in this repository as branches are opened for review, with the complete set of proposed changes available by **December 20**.
 
 This is an open invitation to test the proposals. Once branches are opened, we will be contacting members of the developer community to encourage review of CCO updates prior to the formal release on Dec 31 of 3.0. 
 
