@@ -1,11 +1,41 @@
-## CCO 3.0 community review opens in stages this week. 
-We’re preparing the December 31 3.0 release of the Common Core Ontologies. The main updates will concern how CCO represents information, use of QUDT for measurements and integration with GeoSPARQL. We’ll post changes in this repository as branches are opened for review, with the complete set of proposed changes available by **December 20**.
+## CCO 3.0 — Community Review of Proposed Revisions
 
-This is an open invitation to test the proposals. Once branches are opened, we will be contacting members of the developer community to encourage review of CCO updates prior to the formal release on Dec 31 of 3.0. 
+We are preparing for the December 31, 2026 release of the Common Core Ontologies (CCO) 3.0 and invite members of the ontology community to review the proposed revisions.
 
-As a reminder, this will be first wave of major structural changes of CCO. The second wave of major structural changes (4.0) is expected to be released **June 30, 2027**.
+### [Participate in the CCO 3.0 Community Review](https://github.com/CommonCoreOntology/CommonCoreOntologies/discussions/966)
 
-It is the recommendation of the CCO Governance Board that users wait to update following 4.0 release. In the meantime, users who would like to use versions of CCO with the up-to-date changes, are directed to pull from the 'develop' branch. For a high-level overview of planned updates, see the milestones displayed below. See here for an accompanying [slide deck](https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/develop/documentation/user-guides/Beverley%20-%20P%26G%20CCO%20Modernization%20Brief.pptx). 
+The discussion linked above will serve as the central location for tracking proposed revisions, associated pull requests, relevant historical discussions, supporting documentation, and review outcomes.
+
+Major areas of revision include:
+
+- Information content entities and the representation of aboutness.
+- Representation of information concerning entities and processes that may never exist.
+- Measurement modeling and interoperability with QUDT.
+- Geospatial modeling and interoperability with GeoSPARQL.
+- Generically dependent continuants, roles, and the grounding of realizable entities.
+- Ontology alignments and independently maintained extensions.
+- Automated quality control, design patterns, and supporting documentation.
+
+### Review Timeline
+
+| Date | Activity |
+|---|---|
+| December 20, 2026 | Publication of proposed revisions for community review |
+| December 29, 2026, at noon Eastern | Requested deadline for general review comments |
+| December 30, 2026 | Final review and release preparation |
+| December 31, 2026 | Planned release of CCO 3.0 |
+
+### Migration Guidance
+
+CCO 3.0 represents the first of two planned waves of major structural revisions. CCO 4.0 is currently scheduled for **June 30, 2027**.
+
+The CCO Governance Board recommends that users who require stability in their implementations wait until the release of CCO 4.0 before undertaking a general migration.
+
+- [Current stable release — CCO 2.2](https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2)
+- [Current development branch](https://github.com/CommonCoreOntology/CommonCoreOntologies/tree/develop)
+- [CCO Modernization Brief](https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/develop/documentation/user-guides/Beverley%20-%20P%26G%20CCO%20Modernization%20Brief.pptx)
+
+### Modernization Roadmap
 
 <img width="990" height="530" alt="image" src="https://github.com/user-attachments/assets/01ad7d63-26e4-4bbe-8a45-19fd5b2946ab" />
 
