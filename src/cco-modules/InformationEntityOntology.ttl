@@ -25,6 +25,10 @@
 #    Annotation properties
 #################################################################
 
+###  http://www.w3.org/2004/02/skos/core#changeNote
+skos:changeNote rdf:type owl:AnnotationProperty .
+
+
 ###  http://purl.org/dc/terms/rights
 dcterms:rights rdf:type owl:AnnotationProperty .
 
@@ -553,18 +557,14 @@ cco:ont00000067 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000073
 cco:ont00000073 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000399
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom obo:BFO_0000038
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000399 ;
+                rdfs:subClassOf cco:ont00000399 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom obo:BFO_0000038
+                                ] ;
                 rdfs:label "Temporal Interval Identifier"@en ;
                 skos:altLabel "One-Dimensional Temporal Region Identifier"@en ;
-                skos:definition "A Temporal Region Identifier that designates some Temporal Interval."@en ;
+                skos:definition "A Temporal Region Identifier for identifying a Temporal Interval."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -594,7 +594,7 @@ cco:ont00000087 rdf:type owl:Class ;
                 skos:scopeNote "An Ordinal Date Identifier may or may not also contain a number indicating a specific Year. If both numbers are included, the ISO 8601 ordinal date format stipulates that the two numbers be formatted as YYYY-DDD or YYYYDDD where [YYYY] indicates a year and [DDD] is the day of that year, from 001 through 365 (or 366 in leap years)."@en ;
                 rdfs:label "Ordinal Date Identifier"@en ;
                 skos:altLabel "Ordinal Date"@en ;
-                skos:definition "A Decimal Date Identifier that designates some Day by using a number to indicate the sequential ordering of the Day since the beginning of the Year."@en ;
+                skos:definition "A Decimal Date Identifier that specifies a Day by its position in the sequence of days counted from the beginning of the Year."@en ;
                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Ordinal_date&oldid=1061989434"^^xsd:anyURI ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -621,10 +621,10 @@ cco:ont00000127 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000965 ,
                                 [ rdf:type owl:Restriction ;
                                   owl:onProperty cco:ont00001980 ;
-                                  owl:someValuesFrom obo:BFO_0000001
+                                  owl:allValuesFrom obo:BFO_0000001
                                 ] ;
                 rdfs:label "Performance Specification"@en ;
-                skos:definition "A Prescriptive Information Content Entity that prescribes some aspect of the behavior of a participant in a Process given one or more operating conditions."@en ;
+                skos:definition "A Prescriptive Information Content Entity that specifies how a participant in a Process is to behave under stated operating conditions."@en ;
                 skos:example "Maximum Speed at high altitude; Rate of Ascent at 10 degrees celsius with nominal payload." ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -735,15 +735,11 @@ cco:ont00000276 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000293
 cco:ont00000293 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001868 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00001163 ;
+                rdfs:subClassOf cco:ont00001163 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001868 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 owl:disjointWith cco:ont00001010 ,
                                  cco:ont00001022 ,
                                  cco:ont00001364 ;
@@ -785,17 +781,13 @@ cco:ont00000369 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000390
 cco:ont00000390 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000686
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom obo:BFO_0000006
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000686 ;
+                rdfs:subClassOf cco:ont00000686 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom obo:BFO_0000006
+                                ] ;
                 rdfs:label "Spatial Region Identifier"@en ;
-                skos:definition "A Designative Information Content Entity that designates some Spatial Region."@en ;
+                skos:definition "A Designative Information Content Entity for identifying a Spatial Region."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -809,17 +801,13 @@ cco:ont00000398 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000399
 cco:ont00000399 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000686
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom obo:BFO_0000008
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000686 ;
+                rdfs:subClassOf cco:ont00000686 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom obo:BFO_0000008
+                                ] ;
                 rdfs:label "Temporal Region Identifier"@en ;
-                skos:definition "A Designative Information Content Entity that designates some Temporal Region."@en ;
+                skos:definition "A Designative Information Content Entity for identifying a Temporal Region."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -866,18 +854,14 @@ cco:ont00000498 rdf:type owl:Class .
 
 ###  https://www.commoncoreontologies.org/ont00000529
 cco:ont00000529 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000073
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom cco:ont00000800
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000073 ;
+                rdfs:subClassOf cco:ont00000073 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom cco:ont00000800
+                                ] ;
                 rdfs:label "Date Identifier"@en ;
                 skos:altLabel "Day Identifier"@en ;
-                skos:definition "A Temporal Interval Identifier that designates some Day."@en ;
+                skos:definition "A Temporal Interval Identifier for identifying a Day."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -891,18 +875,14 @@ cco:ont00000539 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000540
 cco:ont00000540 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000399
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom obo:BFO_0000203
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000399 ;
+                rdfs:subClassOf cco:ont00000399 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom obo:BFO_0000203
+                                ] ;
                 rdfs:label "Temporal Instant Identifier"@en ;
                 skos:altLabel "Zero-Dimensional Temporal Region Identifier"@en ;
-                skos:definition "A Temporal Region Identifier that designates some Temporal Instant."@en ;
+                skos:definition "A Temporal Region Identifier for identifying a Temporal Instant."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -948,11 +928,11 @@ cco:ont00000605 rdf:type owl:Class ;
 ###  https://www.commoncoreontologies.org/ont00000626
 cco:ont00000626 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000853 ;
-                skos:scopeNote "Since predictions are inherently about not-yet-existant things, the Modal Relation Ontology term 'describes' (i.e. mro:describes) should be used (instead of the standard cco:describes) to relate instances of Predictive Information Content Entity to the entities they are about."@en ;
+                skos:scopeNote "Express the predicted outcome with an all-values restriction on describes. The prediction can exist even if the outcome never occurs. Assert a describes link to an individual event only when the prediction describes that event. Record the time of issue separately."@en ;
                 rdfs:label "Predictive Information Content Entity"@en ;
                 skos:altLabel "Prediction"@en ,
                               "Prediction Information Content Entity"@en ;
-                skos:definition "A Descriptive Information Content Entity that describes an uncertain future event."@en ;
+                skos:definition "A Descriptive Information Content Entity that expresses a forecast of an outcome that is future and uncertain at the time the forecast is issued."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -979,7 +959,7 @@ cco:ont00000649 rdf:type owl:Class ;
 cco:ont00000653 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000965 ;
                 rdfs:label "Algorithm"@en ;
-                skos:definition "A Prescriptive Information Content Entity that prescribes some Process and contains a finite sequence of unambiguous instructions in order to achieve some Objective."@en ;
+                skos:definition "A Prescriptive Information Content Entity that sets out a finite sequence of unambiguous instructions for carrying out a Process to achieve an Objective."@en ;
                 cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000064"^^xsd:anyURI ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -1006,20 +986,16 @@ cco:ont00000683 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000686
 cco:ont00000686 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000958
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000958 ;
+                rdfs:subClassOf cco:ont00000958 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 owl:disjointWith cco:ont00000853 ,
                                  cco:ont00000965 ;
                 rdfs:label "Designative Information Content Entity"@en ;
                 skos:altLabel "Designative ICE"@en ;
-                skos:definition "An Information Content Entity that consists of a set of symbols that designate some Entity."@en ;
+                skos:definition "An Information Content Entity consisting of symbols intended to distinguish a referent from other Entities in a given context."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -1086,26 +1062,22 @@ cco:ont00000749 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000894 ,
                                 [ rdf:type owl:Restriction ;
                                   owl:onProperty cco:ont00001916 ;
-                                  owl:someValuesFrom cco:ont00000498
+                                  owl:allValuesFrom cco:ont00000498
                                 ] ;
                 rdfs:label "Julian Day Number"@en ;
-                skos:definition "A Decimal Date Identifier that designates some Julian Day by using a number to indicate the sequential ordering of the Day since the Julian Date epoch."@en ;
+                skos:definition "A Decimal Date Identifier for identifying a Julian Day by its position in the count of days from the Julian Date epoch."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
 ###  https://www.commoncoreontologies.org/ont00000827
 cco:ont00000827 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000540
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom cco:ont00000223
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000540 ;
+                rdfs:subClassOf cco:ont00000540 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom cco:ont00000223
+                                ] ;
                 rdfs:label "Time of Day Identifier"@en ;
-                skos:definition "A Temporal Instant Identifier that designates some Time of Day."@en ;
+                skos:definition "A Temporal Instant Identifier for identifying a Time of Day."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -1134,10 +1106,10 @@ cco:ont00000833 rdf:type owl:Class ;
                                 ] ,
                                 [ rdf:type owl:Restriction ;
                                   owl:onProperty cco:ont00001916 ;
-                                  owl:someValuesFrom cco:ont00000359
+                                  owl:allValuesFrom cco:ont00000359
                                 ] ;
                 rdfs:label "Julian Date Identifier"@en ;
-                skos:definition "A Decimal Time of Day Identifier that designates a Julian Date and is composed of both a Julian Day Number and a Julian Date Fraction."@en ;
+                skos:definition "A Decimal Time of Day Identifier that has a Julian Day Number and a Julian Date Fraction as parts and uses them to specify a Julian Date."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -1153,19 +1125,15 @@ cco:ont00000845 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000853
 cco:ont00000853 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000958
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001982 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000958 ;
+                rdfs:subClassOf cco:ont00000958 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001982 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 owl:disjointWith cco:ont00000965 ;
                 rdfs:label "Descriptive Information Content Entity"@en ;
                 skos:altLabel "Descriptive ICE"@en ;
-                skos:definition "An Information Content Entity that describes some Entity."@en ;
+                skos:definition "An Information Content Entity that characterizes its subject by stating how it is or would be."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -1182,7 +1150,7 @@ cco:ont00000891 rdf:type owl:Class ;
 cco:ont00000894 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000529 ;
                 rdfs:label "Decimal Date Identifier"@en ;
-                skos:definition "A Date Identifier that designates some Day by using a number to indicate the sequential ordering of the Day since a specified Reference Time."@en ;
+                skos:definition "A Date Identifier that specifies a Day by its position in a sequence of days counted from a specified Reference Time."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -1226,37 +1194,29 @@ cco:ont00000923 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000958
 cco:ont00000958 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( obo:BFO_0000031
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001808 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf obo:BFO_0000031 ;
+                rdfs:subClassOf obo:BFO_0000031 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001808 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 rdfs:label "Information Content Entity"@en ;
                 skos:altLabel "ICE"@en ;
-                skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en ;
-                skos:scopeNote "Information Content Entity is here intended to be a class of Entities whose instances are the informational content of Information Bearing Entities. For example, three instances of information bearers -- such as a bar chart, color-coded map, and a written report -- each of which lists the GDP of Countries for the year 2010 are each different carriers of the same information content. It is this content that is generically dependent upon its carrier. This treatment of Informational Content Entity (cf. the Information Artifact Ontology) leads to a principle of subtyping based upon the relationship that ICE's have with the Entity they are about rather than characteristics such as format, language, measurement scale, or media. The latter are treated here as being Qualities of bearers."@en ;
+                skos:definition "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and is about a subject specified by reference to particular Entities, by conditions on what would count as an instance, or by both."@en ;
+                skos:scopeNote "An Information Content Entity can specify conditions even when nothing meets them. In OWL, an all-values restriction constrains any individual linked by the restricted property without requiring such a link. The class expression gives the conditions. A direct is about assertion relates the content to an individual. For example, a design can specify the features of a vehicle before any such vehicle exists. Distinct carriers can bear the same content."@en ;
                 cco:ont00001754 "http://purl.obolibrary.org/obo/IAO_0000030" ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
 ###  https://www.commoncoreontologies.org/ont00000965
 cco:ont00000965 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000958
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001942 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000958 ;
+                rdfs:subClassOf cco:ont00000958 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001942 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 rdfs:label "Prescriptive Information Content Entity"@en ;
                 skos:altLabel "Directive ICE"@en ;
-                skos:definition "An Information Content Entity that prescribes some Entity."@en ;
+                skos:definition "An Information Content Entity that serves as a rule or guide for how an Occurrent is to unfold or as a model for how a Continuant is to be constituted."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -1280,20 +1240,16 @@ cco:ont00000990 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001010
 cco:ont00001010 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001811 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00001163 ;
+                rdfs:subClassOf cco:ont00001163 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001811 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 owl:disjointWith cco:ont00001022 ,
                                  cco:ont00001364 ;
                 skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
                 rdfs:label "Ordinal Measurement Information Content Entity"@en ;
-                skos:definition "A Measurement Information Content Entity that consists of a symbol that places an Entity into some rank order."@en ;
+                skos:definition "A Measurement Information Content Entity consisting of a symbol that expresses a position in a rank order."@en ;
                 skos:example "The sentence \"The coldest day in history in Chicago, IL. is January 20, 1985.\" is the carrier of an ordinal measurment."@en ,
                              "a measurement that places Geospatial Regions into a rank order of small, medium, large" ,
                              "a measurement that places military units onto a readiness rank order of red, yellow, green" ;
@@ -1310,19 +1266,15 @@ cco:ont00001014 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001022
 cco:ont00001022 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001983 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00001163 ;
+                rdfs:subClassOf cco:ont00001163 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001983 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 owl:disjointWith cco:ont00001364 ;
                 skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
                 rdfs:label "Ratio Measurement Information Content Entity"@en ;
-                skos:definition "A Measurement Information Content Entity that consists of a symbol that places a Quality of an Entity onto an interval scale having a true zero value."@en ;
+                skos:definition "A Measurement Information Content Entity consisting of a symbol that expresses a value for a Quality on a scale with equal intervals and a true zero."@en ;
                 skos:example "The sentence \"The temperature reached 240.372 degrees Kelvin on January 20, 1985 in Chicago, IL.\" is the carrier of a ratio measurement as 0 degrees on the Kelvin scale does describe absolute zero."@en ,
                              "a measurement of the barometric pressure at 1,000 feet above sea level" ,
                              "a measurement of the measure of air temperature on the Kelvin scale" ,
@@ -1340,18 +1292,14 @@ cco:ont00001041 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001069
 cco:ont00001069 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000958
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001938 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000958 ;
+                rdfs:subClassOf cco:ont00000958 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001938 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 owl:disjointWith cco:ont00001163 ;
                 rdfs:label "Representational Information Content Entity"@en ;
-                skos:definition "An Information Content Entity that represents some Entity."@en ;
+                skos:definition "An Information Content Entity that conveys its subject matter by a correspondence between characteristics of its carrier and those attributed to its subject."@en ;
                 skos:example "the content of a court transcript represents a courtroom proceeding" ,
                              "the content of a photograph of the Statue of Liberty represents the Statue of Liberty" ,
                              "the content of a video of a sporting event represents that sporting event" ;
@@ -1387,18 +1335,14 @@ cco:ont00001149 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001163
 cco:ont00001163 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000853
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001966 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000853 ;
+                rdfs:subClassOf cco:ont00000853 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001966 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 rdfs:label "Measurement Information Content Entity"@en ;
                 skos:altLabel "Measurement ICE"@en ;
-                skos:definition "A Descriptive Information Content Entity that describes the extent, dimensions, quantity, or quality of an Entity relative to some standard."@en ;
+                skos:definition "A Descriptive Information Content Entity that expresses the extent, dimensions, quantity, or quality attributed to its subject relative to a standard."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
@@ -1490,7 +1434,7 @@ cco:ont00001331 rdf:type owl:Class ;
 cco:ont00001340 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000529 ;
                 rdfs:label "Calendar Date Identifier"@en ;
-                skos:definition "A Date Identifier that designates some Day by using a combination of Day, Week, Month, or Year Identifiers formatted according to an implementation of a Calendar System."@en ;
+                skos:definition "A Date Identifier that specifies a Day by a combination of Day, Week, Month, or Year Identifiers formatted according to an implementation of a Calendar System."@en ;
                 skos:example "January 1, 2018; 1 January 2018; 01/01/18; 01Jan18" ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -1516,18 +1460,14 @@ cco:ont00001352 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001364
 cco:ont00001364 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001877 ;
-                                                             owl:someValuesFrom obo:BFO_0000001
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00001163 ;
+                rdfs:subClassOf cco:ont00001163 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001877 ;
+                                  owl:allValuesFrom obo:BFO_0000001
+                                ] ;
                 skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
                 rdfs:label "Interval Measurement Information Content Entity"@en ;
-                skos:definition "A Measurement Information Content Entity that places a Quality of an Entity onto some interval scale having no true zero value."@en ;
+                skos:definition "A Measurement Information Content Entity that expresses a value for a Quality on a scale with equal intervals and no true zero."@en ;
                 skos:example "The sentence \"The temperature reached -27 degrees Fahrenheit on January 20, 1985 in Chicago, IL.\" is the carrier of an interval measurement as 0 degrees on the Fahrenheit scale does not describe absolute zero."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -1563,7 +1503,7 @@ cco:ont00002003 rdf:type owl:Class ;
 cco:ont00002004 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00002001 ;
                 rdfs:label "Image"@en ;
-                skos:definition "A Media Content Entity represents some entity owing to a visual isomorphism between the carrying artifact and the entity."@en ;
+                skos:definition "A Media Content Entity that depicts its subject by a visual correspondence between features of its carrier and those attributed to the subject."@en ;
                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Image&oldid=1062709732"^^xsd:anyURI ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -2519,6 +2459,56 @@ cco:ont00001732 rdf:type owl:NamedIndividual ,
                 rdfs:label "Charlie Time Zone"@en ;
                 cco:ont00001753 "C" ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
+
+
+#################################################################
+#    Classification from linked individuals
+#################################################################
+
+# The inverse restrictions classify the source of an existing link.
+# They do not require a link in either direction.
+
+# Spatial region
+obo:BFO_0000006 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00000390
+] .
+
+# Temporal region
+obo:BFO_0000008 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00000399
+] .
+
+# One-dimensional temporal region
+obo:BFO_0000038 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00000073
+] .
+
+# Temporal instant
+obo:BFO_0000203 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00000540
+] .
+
+# Day
+cco:ont00000800 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00000529
+] .
+
+# Time of Day
+cco:ont00000223 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00000827
+] .
 
 
 ###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi
