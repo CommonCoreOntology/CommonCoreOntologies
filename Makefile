@@ -117,7 +117,7 @@ reason-individual: $(ROBOT_FILE) | $(config.TEMP_DIR)
 			--collapse-import-closure true \
 			reason \
 			--reasoner HermiT \
-			--output "$(config.TEMP_DIR)/$$name-reasoned.ttl"; \
+			--output "$(config.TEMP_DIR)/$$name-reasoned.ttl" || exit $$?; \
 	done
 
 .PHONY: validate-profile-individual
@@ -129,27 +129,24 @@ validate-profile-individual: $(ROBOT_FILE)
 			--input "$$file" \
 			--collapse-import-closure true \
 			validate-profile \
-			--profile DL; \
+			--profile DL || exit $$?; \
 	done
 
 .PHONY: test-individual
-test-individual: $(ROBOT_FILE) | $(config.REPORTS_DIR)
+test-individual: reason-individual $(ROBOT_FILE) | $(config.REPORTS_DIR)
 ifeq ($(QUERIES),)
 	$(warning No query files found in $(config.QUERIES_DIR))
 else
 	for file in $(DEV_FILES); do \
 		name=$$(basename "$$file" .ttl); \
+		mkdir -p "$(config.REPORTS_DIR)/$$name" || exit 1; \
 		echo "Testing $$file with imports merged and inferred hierarchy materialized..."; \
-		java -jar $(ROBOT_FILE) merge \
+		java -jar $(ROBOT_FILE) verify \
+			--input "$(config.TEMP_DIR)/$$name-reasoned.ttl" \
 			--catalog $(CATALOG) \
-			--input "$$file" \
-			--collapse-import-closure true \
-			reason \
-			--reasoner HermiT \
-			verify \
 			--output-dir "$(config.REPORTS_DIR)/$$name" \
 			--queries $(QUERIES) \
-			--fail-on-violation false || true; \
+			--fail-on-violation false || exit $$?; \
 	done
 endif
 
@@ -199,7 +196,7 @@ else
 		--catalog $(CATALOG) \
 		--output-dir $(config.REPORTS_DIR) \
 		--queries $(QUERIES) \
-		--fail-on-violation false || true
+		--fail-on-violation false
 endif
 
 # Run the ICE tests on a fresh source merge, independently of the release file.
@@ -274,7 +271,7 @@ else
 		--catalog $(CATALOG) \
 		--output-dir $(config.REPORTS_DIR) \
 		--queries $(QUERIES) \
-		--fail-on-violation false || true
+		--fail-on-violation false
 endif
 
 # Report using built-in ROBOT queries.
