@@ -1,0 +1,23 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:BFO_0000183 a owl:ObjectProperty ;
+    rdfs:label "environs"@en ;
+    dc:identifier "267-BFO" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000029 obo:BFO_0000040 ) ] ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000015 obo:BFO_0000035 ) ] ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    skos:altLabel "contains process"@en ;
+    skos:definition "b environs c =Def c occurs in b"@en ;
+    skos:example "Mouth environs process of mastication; city environs traffic"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:BFO_0000183.ttl a owl:Ontology .

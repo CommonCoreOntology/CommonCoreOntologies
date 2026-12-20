@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001831 a owl:ObjectProperty ;
+    rdfs:label "is subordinate role to"@en ;
+    rdfs:domain obo:BFO_0000023 ;
+    rdfs:range obo:BFO_0000023 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:ont00001951 ;
+    skos:definition "For all x,y,t: y is subordinate role to x at t iff: x is an instance of Role at time t, and y is an instance of Role at time t, and there is some z such that x is realized by z and z is an instance of Process which creates, modifies, transfers, or eliminates some u such that u is a Process Regulation at time t, and u is addressed to the bearer of y."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001831.ttl a owl:Ontology .

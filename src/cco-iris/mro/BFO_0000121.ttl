@@ -1,0 +1,21 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:BFO_0000121 a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has temporal part"@en ;
+    dc:identifier "211-BFO" ;
+    rdfs:domain obo:BFO_0000003 ;
+    rdfs:range obo:BFO_0000003 ;
+    rdfs:subPropertyOf mro:BFO_0000117 ;
+    owl:inverseOf mro:BFO_0000139 ;
+    skos:definition "b has temporal part c =Def c temporal part of b"@en ;
+    skos:example "Your life has temporal part the first year of your life"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:BFO_0000121.ttl a owl:Ontology .

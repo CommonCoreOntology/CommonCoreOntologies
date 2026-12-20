@@ -1,0 +1,18 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001873 a owl:ObjectProperty ;
+    rdfs:label "represented by"@en ;
+    rdfs:domain obo:BFO_0000001 ;
+    rdfs:range cco:ont00001069 ;
+    rdfs:subPropertyOf mro:ont00001801 ;
+    owl:inverseOf mro:ont00001938 ;
+    skos:definition "x represented by y =Def y represents x."@en ;
+    skos:scopeNote "See notes for inverse property." ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001873.ttl a owl:Ontology .

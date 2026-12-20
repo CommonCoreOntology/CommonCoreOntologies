@@ -1,0 +1,20 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:BFO_0000223 a owl:ObjectProperty ;
+    rdfs:label "last instant of"@en ;
+    dc:identifier "269-BFO" ;
+    rdfs:domain obo:BFO_0000203 ;
+    rdfs:range obo:BFO_0000008 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:BFO_0000224 ;
+    skos:definition "t last instant of t' =Def t is a temporal instant & t' is a temporal region & all temporal parts of t' other than t precede t"@en ;
+    skos:example "Last midnight is the last instant of yesterday"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:BFO_0000223.ttl a owl:Ontology .

@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001801 a owl:ObjectProperty ;
+    rdfs:label "is subject of"@en ;
+    rdfs:domain obo:BFO_0000001 ;
+    rdfs:range cco:ont00000958 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:ont00001808 ;
+    skos:definition "x is subject of y =Def y is about x."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001801.ttl a owl:Ontology .

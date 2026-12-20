@@ -1,0 +1,21 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:BFO_0000062 a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "preceded by"@en ;
+    dc:identifier "213-BFO" ;
+    rdfs:domain obo:BFO_0000003 ;
+    rdfs:range obo:BFO_0000003 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:BFO_0000063 ;
+    skos:definition "b preceded by c =Def b precedes c"@en ;
+    skos:example "The temporal region occupied by the second half of the match is preceded by the temporal region occupied by the first half of the match"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:BFO_0000062.ttl a owl:Ontology .

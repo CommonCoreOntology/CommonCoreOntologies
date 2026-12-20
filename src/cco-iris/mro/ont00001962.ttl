@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001962 a owl:ObjectProperty ;
+    rdfs:label "process started by"@en ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range obo:BFO_0000015 ;
+    rdfs:subPropertyOf mro:ont00001819 ;
+    skos:definition "x process started by y =Def y process starts x."@en ;
+    skos:scopeNote "A process x is started by another process y when y causes x while y is still occurring."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001962.ttl a owl:Ontology .

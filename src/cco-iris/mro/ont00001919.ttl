@@ -1,0 +1,16 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001919 a owl:ObjectProperty ;
+    rdfs:label "is mentioned by"@en ;
+    rdfs:domain obo:BFO_0000001 ;
+    rdfs:range cco:ont00000253 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    skos:definition "x is_mentioned_by y iff y is an instance of Information Bearing Entity and x is an instance of Entity, such that y is used as a reference to x."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001919.ttl a owl:Ontology .

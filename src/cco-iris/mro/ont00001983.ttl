@@ -1,0 +1,16 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001983 a owl:ObjectProperty ;
+    rdfs:label "is a ratio measurement of"@en ;
+    rdfs:domain cco:ont00001022 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf mro:ont00001966 ;
+    skos:definition "x is_a_ratio_measurement_of y iff x is an instance of Ratio Measurement Information Content Entity and y is an instance of Entity and x describes some attribute of y relative to a scale having equal unit values and a zero value that corresponds to the absence of the attribute being measured."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001983.ttl a owl:Ontology .

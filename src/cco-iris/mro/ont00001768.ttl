@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mro:ont00001768 a owl:DatatypeProperty ;
+    rdfs:label "has URI value"@en ;
+    rdfs:domain cco:ont00000253 ;
+    rdfs:range xsd:anyURI ;
+    owl:deprecated true ;
+    skos:changeNote "Deprecated without direct replacement because the property is overly generic and does not add semantic content beyond the use of an xsd:anyURI typed literal. Modelers should instead use a more specific datatype property whose meaning explains what the URI identifies, locates, references, resolves to, or otherwise represents."@en ;
+    skos:definition "A data property that has as its range a URI value."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001768.ttl a owl:Ontology .

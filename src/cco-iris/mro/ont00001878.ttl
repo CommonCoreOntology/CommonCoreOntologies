@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001878 a owl:ObjectProperty ;
+    rdfs:label "is mention of"@en ;
+    rdfs:domain cco:ont00000253 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:ont00001919 ;
+    skos:definition "x is mention of y =Def y is mentioned by x."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001878.ttl a owl:Ontology .
