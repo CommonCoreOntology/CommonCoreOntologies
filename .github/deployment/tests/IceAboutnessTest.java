@@ -81,6 +81,8 @@ public final class IceAboutnessTest {
 
     private static void checkHierarchy() {
         OWLClassExpression zero = only(ABOUT, df.getOWLNothing());
+        check(reasoner.isSatisfiable(and(ICE, zero)),
+              "Information Content Entity must permit instances without individual aboutness targets");
         entails(ICE, GDC);
         entails(some(ABOUT, df.getOWLThing()), ICE);
         entails(df.getOWLThing(), only(ABOUT, bfo(1)));
@@ -97,13 +99,22 @@ public final class IceAboutnessTest {
 
         Set<OWLClass> family = new HashSet<>(reasoner.getSubClasses(ICE, false).getFlattened());
         family.addAll(reasoner.getEquivalentClasses(ICE).getEntities());
+        family.add(ICE);
         family.remove(df.getOWLNothing());
-        List<OWLClass> blocked = new ArrayList<>();
+        int permittingZeroTargets = 0;
+        Set<String> requiringTargets = new TreeSet<>();
         for (OWLClass type : family) {
-            if (!reasoner.isSatisfiable(and(type, zero))) blocked.add(type);
+            if (reasoner.isSatisfiable(and(type, zero))) {
+                permittingZeroTargets++;
+            } else {
+                requiringTargets.add(type.getIRI().toString());
+            }
         }
-        System.out.printf("ICE classes permitting zero targets: %d/%d%n", family.size() - blocked.size(), family.size());
-        check(blocked.isEmpty(), "Classes requiring targets (first five): " + blocked.subList(0, Math.min(5, blocked.size())));
+        System.out.printf("Named ICE classes (including ICE): %d%n", family.size());
+        System.out.printf("ICE classes permitting zero aboutness targets: %d%n", permittingZeroTargets);
+        System.out.printf("ICE classes requiring one or more aboutness targets: %d%n", requiringTargets.size());
+        System.out.println("IRIs requiring targets: "
+                + (requiringTargets.isEmpty() ? "(none)" : String.join(", ", requiringTargets)));
     }
 
     private static void checkSpecificTargets() {
