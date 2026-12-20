@@ -87,9 +87,16 @@ For more information about the governance of CCO, please navigate to the [Common
 - **Artifact Ontology**	- An ontology whose scope is the representation of artifacts that are common to multiple domains, along with their models, specifications, and functions.
 - **Extended Relation Ontology** - An ontology whose scope is the representation of the relations that hold between entities at the level of the mid-level Common Core Ontologies.
 
+## CCO extensions
+
+For Barcode, Familial Relations, and Modal Relation Ontology (MRO), see the
+[extension files and migration guide](src/cco-extensions/README.md).
+The guide links to published Turtle files and explains how to update local
+file paths while keeping the same ontology and term IRIs.
+
 ## The Contents of this Repository
 
-* **documentation** - This directory contains the ModalRelationOntology.ttl.
+* **documentation** - Contains contributor guidance, design patterns, user guides, and historical documentation.
 	* **archive** 
 		* **legacy documentation** - Contains documentation concerning previous versions of CCO, a list of obsoleted terms, changefiles for releases, as well as xlsx glossaries for each previous release. 
 		* **previous-versions** - Contains previous releases of CCO, beginning with version 1.3. 
@@ -102,7 +109,8 @@ For more information about the governance of CCO, please navigate to the [Common
 * **src**
 	* **cco-merged** - Contains the current CCO merged release file and an import file that is used to generate the merged CCO file. 
 	* **cco-modules** - Contains versions of the 11 CCO modules.
-	* **cco extensions** - Contains versions of CCO extensions maintained by the governance board, such as the Modal Relations Ontology. 
+	* **cco-extensions** - Contains the extension guide and candidate projects.
+	* **cco-iris** - Contains published ontology and term documents, including dated ontology snapshots.
 * **.github** 	- This directory contains files needed to support automated GitHub actions. 
 	* **deployment** 	
 		* **sparql** - Contains sparql files used in quality control checks during the development process. 
