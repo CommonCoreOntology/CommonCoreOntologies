@@ -20,7 +20,7 @@ Major areas of revision include:
 
 | Date | Activity |
 |---|---|
-| December 20, 2026 | Publication of proposed revisions for community review |
+| December 21, 2026 | Publication of proposed revisions for community review |
 | December 29, 2026, at noon Eastern | Requested deadline for general review comments |
 | December 30, 2026 | Final review and release preparation |
 | December 31, 2026 | Planned release of CCO 3.0 |
