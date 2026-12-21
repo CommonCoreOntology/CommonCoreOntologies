@@ -87,12 +87,24 @@ For more information about the governance of CCO, please navigate to the [Common
 - **Artifact Ontology**	- An ontology whose scope is the representation of artifacts that are common to multiple domains, along with their models, specifications, and functions.
 - **Extended Relation Ontology** - An ontology whose scope is the representation of the relations that hold between entities at the level of the mid-level Common Core Ontologies.
 
-## CCO extensions
+## Independently maintained extensions
 
-For Barcode, Familial Relations, and Modal Relation Ontology (MRO), see the
-[extension files and migration guide](src/cco-extensions/README.md).
-The guide links to published Turtle files and explains how to update local
-file paths while keeping the same ontology and term IRIs.
+Development of these three ontologies takes place outside the CommonCoreOntology GitHub organization.
+
+| Project | Development file | Published file | August 13, 2026 snapshot |
+|---|---|---|---|
+| [Barcode Ontology](https://github.com/johnbeve/Barcode-Ontology) | [src/BarcodeOntology.ttl](https://github.com/johnbeve/Barcode-Ontology/blob/main/src/BarcodeOntology.ttl) | [Turtle](src/cco-iris/BarcodeOntology.ttl) | [Turtle](src/cco-iris/2026-08-13/BarcodeOntology.ttl) |
+| [Familial Relations Ontology](https://github.com/johnbeve/Familial-Relations-Ontology) | [src/FamilialRelationsOntology.ttl](https://github.com/johnbeve/Familial-Relations-Ontology/blob/main/src/FamilialRelationsOntology.ttl) | [Turtle](src/cco-iris/FamilialRelationsOntology.ttl) | [Turtle](src/cco-iris/2026-08-13/FamilialRelationsOntology.ttl) |
+| [Modal Relation Ontology (MRO)](https://github.com/johnbeve/Modal-Relations-Ontology) | [src/ModalRelationOntology.ttl](https://github.com/johnbeve/Modal-Relations-Ontology/blob/main/src/ModalRelationOntology.ttl) | [Turtle](src/cco-iris/ModalRelationOntology.ttl) | [Turtle](src/cco-iris/2026-08-13/ModalRelationOntology.ttl) |
+
+Keep existing ontology and term IRIs. If your project reads a development file
+directly, update the catalog entry, raw URL or file path to use the corresponding
+repository. A published file can differ from the development source.
+To reproduce an older build, keep its exact source revision and dependencies.
+
+The CCO build no longer generates MRO. For a local preview, see the
+[MRO build instructions](https://github.com/johnbeve/Modal-Relations-Ontology#build-a-local-preview).
+The additions file and generator scripts live in that repository.
 
 ## The Contents of this Repository
 
@@ -109,7 +121,6 @@ file paths while keeping the same ontology and term IRIs.
 * **src**
 	* **cco-merged** - Contains the current CCO merged release file and an import file that is used to generate the merged CCO file. 
 	* **cco-modules** - Contains versions of the 11 CCO modules.
-	* **cco-extensions** - Contains the extension guide and candidate projects.
 	* **cco-iris** - Contains published ontology and term documents, including dated ontology snapshots.
 * **.github** 	- This directory contains files needed to support automated GitHub actions. 
 	* **deployment** 	
