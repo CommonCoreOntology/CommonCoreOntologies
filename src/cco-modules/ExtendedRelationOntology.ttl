@@ -23,6 +23,10 @@
 #    Annotation properties
 #################################################################
 
+###  http://purl.org/dc/terms/bibliographicCitation
+dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
+
+
 ###  http://purl.org/dc/terms/created
 dcterms:created rdf:type owl:AnnotationProperty .
 
@@ -688,6 +692,44 @@ cco:ont00001970 rdf:type owl:ObjectProperty ;
                 rdfs:label "inhibited by"@en ;
                 skos:definition "y inhibited_by x iff x and y are non-identical Processes, d is a Decrease of Realizable Entity, and x is_cause_of d, and r is a Realizable Entity, and d has_participant r, and r realized_in y."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ExtendedRelationOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00002085
+cco:ont00002085 rdf:type owl:ObjectProperty ;
+    rdfs:domain obo:BFO_0000017 ;
+    rdfs:range obo:BFO_0000019 ;
+    owl:inverseOf cco:ont00002086 ;
+    rdfs:label "has qualitative ground"@en ;
+    skos:prefLabel "has a quality as a ground"@en ;
+    skos:definition "A relation between a realizable entity and a quality such that, at some time, both inhere in the same bearer and the presence of that quality partly or wholly constitutes the basis for that bearer having that realizable entity at that time."@en ;
+    skos:scopeNote "The quality can have additional bearers. Require evidence that the quality helps constitute possession. Correlation, triggering an exercise and recording an assignment are each insufficient on their own."@en ;
+    skos:example "The particular shape of a socket helps ground its disposition to accommodate a plug of a specified shape."@en ;
+    dcterms:bibliographicCitation "Rabenberg, Michael, et al. Grounding Realizable Entities. ICBO 2024, CEUR Workshop Proceedings 3939, paper 3, pp. 8–9 and 11. https://ceur-ws.org/Vol-3939/paper3.pdf. Adapted to partial qualitative grounds with a shared bearer."@en ;
+    cco:ont00001754 "Rabenberg, Michael, et al. Grounding Realizable Entities. ICBO 2024, CEUR Workshop Proceedings 3939, paper 3, pp. 8–9 and 11. https://ceur-ws.org/Vol-3939/paper3.pdf. Adapted to partial qualitative grounds with a shared bearer."@en ;
+    cco:ont00001760 cco:ExtendedRelationOntology .
+[] a owl:Axiom ;
+    owl:annotatedSource cco:ont00002085 ;
+    owl:annotatedProperty skos:definition ;
+    owl:annotatedTarget "A relation between a realizable entity and a quality such that, at some time, both inhere in the same bearer and the presence of that quality partly or wholly constitutes the basis for that bearer having that realizable entity at that time."@en ;
+    dcterms:bibliographicCitation "Rabenberg, Michael, et al. Grounding Realizable Entities. ICBO 2024, CEUR Workshop Proceedings 3939, paper 3, pp. 8–9 and 11. https://ceur-ws.org/Vol-3939/paper3.pdf. Adapted to partial qualitative grounds with a shared bearer."@en .
+
+###  https://www.commoncoreontologies.org/ont00002086
+cco:ont00002086 rdf:type owl:ObjectProperty ;
+    rdfs:domain obo:BFO_0000019 ;
+    rdfs:range obo:BFO_0000017 ;
+    rdfs:label "is qualitative ground of"@en ;
+    skos:prefLabel "helps ground a realizable entity"@en ;
+    skos:definition "A relation between a quality and a realizable entity such that the realizable entity has that quality as a qualitative ground."@en ;
+    skos:scopeNote "The quality can have additional bearers. Require evidence that the quality helps constitute possession. Correlation, triggering an exercise and recording an assignment are each insufficient on their own."@en ;
+    skos:example "The particular shape of a socket helps ground its disposition to accommodate a plug of a specified shape."@en ;
+    dcterms:bibliographicCitation "Rabenberg, Michael, et al. Grounding Realizable Entities. ICBO 2024, CEUR Workshop Proceedings 3939, paper 3, pp. 8–9 and 11. https://ceur-ws.org/Vol-3939/paper3.pdf. Adapted to partial qualitative grounds with a shared bearer."@en ;
+    cco:ont00001754 "Rabenberg, Michael, et al. Grounding Realizable Entities. ICBO 2024, CEUR Workshop Proceedings 3939, paper 3, pp. 8–9 and 11. https://ceur-ws.org/Vol-3939/paper3.pdf. Adapted to partial qualitative grounds with a shared bearer."@en ;
+    cco:ont00001760 cco:ExtendedRelationOntology .
+[] a owl:Axiom ;
+    owl:annotatedSource cco:ont00002086 ;
+    owl:annotatedProperty skos:definition ;
+    owl:annotatedTarget "A relation between a quality and a realizable entity such that the realizable entity has that quality as a qualitative ground."@en ;
+    dcterms:bibliographicCitation "Rabenberg, Michael, et al. Grounding Realizable Entities. ICBO 2024, CEUR Workshop Proceedings 3939, paper 3, pp. 8–9 and 11. https://ceur-ws.org/Vol-3939/paper3.pdf. Adapted to partial qualitative grounds with a shared bearer."@en .
 
 
 ###  https://www.commoncoreontologies.org/ont00001986
