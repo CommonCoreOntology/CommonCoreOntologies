@@ -5,7 +5,7 @@ on:
     branches: [develop, master, 3.0-units-of-measure-reporting]
     paths:
       - 'src/cco-modules/**'
-      - 'measurement-unit-catalog/**'
+      - 'src/cco-extracts/measurement-unit-catalog/**'
       - 'src/cco-imports/**'
       - 'src/cco-merged/**'
       - 'scripts/release.sh'
@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           git cat-file -e "$BASE_SHA^{commit}"
-          catalog=measurement-unit-catalog/src/MeasurementUnitCatalogOntology.ttl
+          catalog=src/cco-extracts/measurement-unit-catalog/MeasurementUnitCatalogOntology.ttl
           if git cat-file -e "$BASE_SHA:$catalog" 2>/dev/null; then
             echo "The base already contains the catalog. Module tests cover the split."
             exit 0

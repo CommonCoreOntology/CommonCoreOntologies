@@ -18,7 +18,7 @@ public final class MeasurementModuleTest {
     private static final IRI CURATED = IRI.create(CCO + "ont00001760");
     private static final IRI UNITS = IRI.create(CCO + "UnitsOfMeasureOntology");
     private static final IRI CATALOG = IRI.create(CCO + "MeasurementUnitCatalogOntology");
-    private static final File CATALOG_DIR = new File("measurement-unit-catalog/src");
+    private static final File CATALOG_DIR = new File("src/cco-extracts/measurement-unit-catalog");
     private static final File MERGED = new File("src/cco-merged");
     private static final File MODULES = new File("src/cco-modules");
     private static final OWLDataFactory DF = OWLManager.getOWLDataFactory();
