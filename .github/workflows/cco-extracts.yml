@@ -1,0 +1,35 @@
+name: CCO extracts
+
+on:
+  pull_request:
+    branches: [develop, master, 3.0-qc-repair, 3.0-units-of-measure-reporting]
+    paths:
+      - 'src/cco-extracts/**'
+      - 'src/cco-modules/**'
+      - 'src/cco-imports/**'
+      - 'src/cco-merged/**'
+      - '.github/deployment/tests/RetainedExtractsTest.java'
+      - '.github/workflows/cco-extracts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test the CCO import closure and optional extracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/lib
+          jar=build/lib/robot.jar
+          curl --fail --location --retry 3 https://github.com/ontodev/robot/releases/download/v1.9.5/robot.jar -o "$jar"
+          echo "21e96a9f6ac90dacdb6fa1303ac9b49b0d2be3594ecacf4c0e3d0e68e86def57  $jar" | sha256sum --check -
+          java -Xmx3g -cp "$jar" .github/deployment/tests/RetainedExtractsTest.java

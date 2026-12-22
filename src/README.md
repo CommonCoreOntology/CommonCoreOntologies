@@ -1,11 +1,11 @@
 # CCO Source Files
 
-This directory contains versions of CCO, its modules, and extensions.  
+This directory contains the eleven CCO modules, optional extracts and publication files.
 
 ## The Contents of this Repository
 
 * **cco-merged** - Contains the current CCO merged release file and an import file that is used to generate the merged CCO file. 
-* **cco extensions** - Contains versions of CCO extensions maintained by the governance board, such as the Modal Relations Ontology.
+* **[cco-extracts](cco-extracts/README.md)** - Optional ontologies retained by CCO. Use the local mappings in each folder.
 * **cco-modules** - Contains versions of the 11 CCO modules listed below: 
 
 | Ontology Name                | Description                                                                                                                               |
