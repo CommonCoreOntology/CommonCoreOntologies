@@ -16,7 +16,7 @@ This directory contains versions of CCO, its modules, and extensions.
 | **Time Ontology**            | An ontology whose scope is the representation of temporal regions and the relations that hold between them. |
 | **Agent Ontology**           | An ontology whose scope is the representation of agents, especially persons and organizations, and their roles. |
 | **Quality Ontology**         | An ontology whose scope is the representation of a range of attributes of entities especially qualities, realizable entities, and process profiles. |
-| **Units of Measure Ontology** | Measurement results, measurement scales, value reports and units of measure. |
+| **Units of Measure Ontology** | Measurement results, scales, value reports and the general concept of a measurement unit. For named units, also import the [Measurement Unit Catalog Ontology](../measurement-unit-catalog/README.md). |
 | **Currency Unit Ontology**   | An ontology whose scope is the representation of currencies that are issued and used by countries. |
 | **Facility Ontology**        | An ontology whose scope is the representation of buildings and campuses that are designed to serve some specific purpose, and which are common to multiple domains. |
 | **Artifact Ontology**        | An ontology whose scope is the representation of artifacts that are common to multiple domains along with their models, specifications, and functions. |

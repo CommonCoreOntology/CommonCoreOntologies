@@ -49,7 +49,7 @@ public final class MeasurementReportingTest {
     static final OWLObjectProperty reportedUnit = p("ont00002089");
     static final OWLDataProperty reportedNumber = d.getOWLDataProperty(IRI.create(CCO + "ont00002090"));
     static final OWLDataProperty value = d.getOWLDataProperty(IRI.create(CCO + "ont00002084"));
-    static final OWLNamedIndividual newton = d.getOWLNamedIndividual(IRI.create(CCO + "ont00001525")),
+    static final OWLNamedIndividual localUnit = d.getOWLNamedIndividual(IRI.create("urn:example:cco:unit")),
         target = d.getOWLNamedIndividual(IRI.create("urn:example:cco:target")),
         forceReport = d.getOWLNamedIndividual(IRI.create("urn:example:cco:forceReport")),
         forceResult = d.getOWLNamedIndividual(IRI.create("urn:example:cco:forceResult"));
@@ -57,14 +57,15 @@ public final class MeasurementReportingTest {
         return d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#" + local));
     }
 
-    // Add the example only to the in-memory test ontology. The Newton individual comes from CCO.
+    // Use a local unit to exercise CCO without loading the catalog. The module suite also tests the catalog Newton.
     static void addExample(OWLOntology root) {
+        m.addAxiom(root, d.getOWLDeclarationAxiom(localUnit));
         m.addAxiom(root, d.getOWLDeclarationAxiom(forceReport));
         m.addAxiom(root, d.getOWLDeclarationAxiom(forceResult));
         m.addAxiom(root, d.getOWLDeclarationAxiom(target));
         m.addAxiom(root, d.getOWLObjectPropertyAssertionAxiom(measures, forceResult, target));
         m.addAxiom(root, d.getOWLObjectPropertyAssertionAxiom(reports, forceReport, forceResult));
-        m.addAxiom(root, d.getOWLObjectPropertyAssertionAxiom(reportedUnit, forceReport, newton));
+        m.addAxiom(root, d.getOWLObjectPropertyAssertionAxiom(reportedUnit, forceReport, localUnit));
         m.addAxiom(root, d.getOWLDataPropertyAssertionAxiom(reportedNumber, forceReport,
             d.getOWLLiteral("0.2", xsd("decimal"))));
     }
@@ -93,9 +94,11 @@ public final class MeasurementReportingTest {
         check(sat(and(report, number, text)), "A reported number and separate generic text may coexist");
         check(sat(and(report, some(reports, c("ont00001010")), text, none(reportedUnit), noNumber)),
               "An ordinal Grade II report can have a generic string without a reported number or unit");
+        check(r.isEntailed(d.getOWLClassAssertionAxiom(c("ont00000120"), localUnit)),
+              "A locally supplied unit is inferred to be a Measurement Unit");
         check(r.isEntailed(d.getOWLClassAssertionAxiom(report, forceReport)) &&
               r.isEntailed(d.getOWLClassAssertionAxiom(result, forceResult)),
-              "The 0.2 N example distinguishes the numerical report from its result");
+              "The example distinguishes the numerical report from its result");
         check(r.isEntailed(d.getOWLObjectPropertyAssertionAxiom(about, forceReport, forceResult)),
               "The report is about the result");
         check(r.isEntailed(d.getOWLObjectPropertyAssertionAxiom(about, forceResult, target)),
@@ -103,7 +106,7 @@ public final class MeasurementReportingTest {
         check(!r.isEntailed(d.getOWLObjectPropertyAssertionAxiom(about, forceReport, target)),
               "Aboutness does not propagate from the report to the measured entity");
         check(!r.isEntailed(d.getOWLClassAssertionAxiom(carrier, forceReport)),
-              "Reporting 0.2 N does not classify the report as an information bearer");
+              "Reporting a value does not classify the report as an information bearer");
         check(sat(and(report, some(reports, c("ont00001010")), none(reportedUnit),
                       d.getOWLDataMaxCardinality(0, reportedNumber))),
               "An ordinal report can omit both the unit and the number");
@@ -142,12 +145,10 @@ public final class MeasurementReportingTest {
                 ax.getValue().equals(id) && ax.getSubject() instanceof IRI)
                 owned.add((IRI) ax.getSubject());
         }
-        check(owned.size() == 192, "Units of Measure curates 170 existing, 18 transferred and four new terms");
-        check(module.getIndividualsInSignature().size() == 141 &&
-              module.getIndividualsInSignature().stream().allMatch(i -> owned.contains(i.getIRI())),
-              "The module retains 141 named individuals locally");
-        check(module.containsAxiom(d.getOWLClassAssertionAxiom(c("ont00000497"), newton)),
-              "The native example uses the catalog's Newton Measurement Unit");
+        check(owned.size() == 22, "Units of Measure curates 18 transferred and four reporting terms");
+        check(module.getIndividualsInSignature().isEmpty(), "Units of Measure has no catalog individuals");
+        check(m.getOntology(IRI.create(CCO + "MeasurementUnitCatalogOntology")) == null,
+              "The eleven CCO modules do not import the Measurement Unit Catalog Ontology");
     }
 
     static void core(OWLOntology root, boolean ice) {
