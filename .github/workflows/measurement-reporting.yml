@@ -1,0 +1,43 @@
+name: Units of Measure reporting
+
+on:
+  pull_request:
+    branches: [develop, master]
+    paths:
+      - 'src/cco-modules/**'
+      - 'src/cco-imports/**'
+      - 'src/cco-merged/**'
+      - 'scripts/release.sh'
+      - 'Makefile'
+      - '.github/deployment/tests/Measurement*.java'
+      - '.github/workflows/measurement-reporting.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measurement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify direct module imports, reporting and merged axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/lib
+          jar=build/lib/robot.jar
+          curl --fail --location --retry 3 https://github.com/ontodev/robot/releases/download/v1.9.5/robot.jar -o "$jar"
+          echo "21e96a9f6ac90dacdb6fa1303ac9b49b0d2be3594ecacf4c0e3d0e68e86def57  $jar" | sha256sum --check -
+          tests=.github/deployment/tests
+          semantics=develop
+          if [[ -f "$tests/IceAboutnessTest.java" ]]; then semantics=ice; fi
+          merge=build/artifacts/measurement-full.ttl
+          make build-ccom ROBOT_FILE="$jar" CCOM_MERGED="$merge" VERSION=3.0-dev
+          java -Xmx3g -cp "$jar" "$tests/MeasurementReportingTest.java" src "$semantics"
+          java -Xmx3g -cp "$jar" "$tests/MeasurementModuleTest.java" "$merge"
+          git diff --exit-code

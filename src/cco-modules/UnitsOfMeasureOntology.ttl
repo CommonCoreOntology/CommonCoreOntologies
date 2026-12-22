@@ -17,7 +17,7 @@
                                                                                      owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
                                                                                      dcterms:license "BSD 3-Clause: https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/master/LICENSE"@en ;
                                                                                      dcterms:rights "CUBRC Inc., see full license."@en ;
-                                                                                     rdfs:comment "This ontology is designed to represent standard measurement units that are used when measuring various attributes of entities."@en ;
+                                                                                     rdfs:comment "This ontology represents measurement results, measurement scales, value reports and units of measure."@en ;
                                                                                      rdfs:label "Units of Measure Ontology"@en ;
                                                                                      owl:versionInfo "Version 2.2"@en .
 
@@ -62,8 +62,312 @@ cco:ont00001760 rdf:type owl:AnnotationProperty .
 
 
 #################################################################
+#    Object properties
+#################################################################
+
+###  https://www.commoncoreontologies.org/ont00001811
+cco:ont00001811 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001966 ;
+                owl:inverseOf cco:ont00001963 ;
+                rdfs:domain cco:ont00001010 ;
+                rdfs:range obo:BFO_0000001 ;
+                rdfs:label "is an ordinal measurement of"@en ;
+                skos:definition "x is_an_ordinal_measurement_of y iff x is an instance of Ordinal Measurement Information Content Entity and y is an instance of Entity and y is_measured_by_ordinal x."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001863
+cco:ont00001863 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf obo:BFO_0000101 ;
+                owl:inverseOf cco:ont00001961 ;
+                rdfs:domain cco:ont00000253 ;
+                rdfs:range cco:ont00000120 ;
+                rdfs:label "uses measurement unit"@en ;
+                skos:definition "A relation between an Information Bearing Entity and a Measurement Unit in which a quantity value represented on that bearer is expressed."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001868
+cco:ont00001868 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001966 ;
+                owl:inverseOf cco:ont00001914 ;
+                rdfs:domain cco:ont00000293 ;
+                rdfs:range obo:BFO_0000001 ;
+                rdfs:label "is a nominal measurement of"@en ;
+                skos:definition "x is_a_nominal_measurement_of y iff x is an instance of Nominal Measurement Information Content Entity and y is an instance of Entity, such that x classifies y relative to some set of shared, possibly arbitrary, characteristics."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001877
+cco:ont00001877 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001966 ;
+                owl:inverseOf cco:ont00001964 ;
+                rdfs:domain cco:ont00001364 ;
+                rdfs:range obo:BFO_0000001 ;
+                rdfs:label "is an interval measurement of"@en ;
+                skos:definition "x is_an_interval_measurement_of y iff x is an instance of Interval Measurement Information Content Entity and y is an instance of Entity and y is_measured_by_interval x."@en ;
+                skos:example "a measurement of air temperature on the Celsius scale." ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001904
+cco:ont00001904 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001917 ;
+                owl:inverseOf cco:ont00001966 ;
+                rdfs:domain obo:BFO_0000001 ;
+                rdfs:range cco:ont00001163 ;
+                rdfs:label "is measured by"@en ;
+                skos:definition "x is measured by y =Def y is a measurement of x."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001914
+cco:ont00001914 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001904 ;
+                rdfs:domain obo:BFO_0000001 ;
+                rdfs:range cco:ont00000293 ;
+                rdfs:label "is measured by nominal"@en ;
+                skos:definition "x is measured by nominal y =Def y is a nominal measurement of x."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001961
+cco:ont00001961 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf obo:BFO_0000084 ;
+                rdfs:domain cco:ont00000120 ;
+                rdfs:range cco:ont00000253 ;
+                rdfs:label "is measurement unit of"@en ;
+                skos:definition "A relation between a Measurement Unit and an Information Bearing Entity that bears a representation of a quantity value expressed in that unit."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001963
+cco:ont00001963 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001904 ;
+                rdfs:domain obo:BFO_0000001 ;
+                rdfs:range cco:ont00001010 ;
+                rdfs:label "is measured by ordinal"@en ;
+                skos:definition "x is measured by ordinal y =Def y is a ordinal measurement of x."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001964
+cco:ont00001964 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001904 ;
+                rdfs:domain obo:BFO_0000001 ;
+                rdfs:range cco:ont00001364 ;
+                rdfs:label "is measured by interval"@en ;
+                skos:definition "x is measured by interval y =Def y is a interval measurement of x."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001965
+cco:ont00001965 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001904 ;
+                owl:inverseOf cco:ont00001983 ;
+                rdfs:domain obo:BFO_0000001 ;
+                rdfs:range cco:ont00001022 ;
+                rdfs:label "is measured by ratio"@en ;
+                skos:definition "x is measured by ratio y =Def y is a ratio measurement of x."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001966
+cco:ont00001966 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001982 ;
+                rdfs:domain cco:ont00001163 ;
+                rdfs:range obo:BFO_0000001 ;
+                rdfs:label "is a measurement of"@en ;
+                skos:definition "A relation between a Measurement Information Content Entity and an Entity such that the former characterizes the latter in a specified respect relative to a standard, scale, or classification scheme."@en ;
+                skos:scopeNote "Given a stronger temporal interpretation, this property may be functional. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001983
+cco:ont00001983 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf cco:ont00001966 ;
+                rdfs:domain cco:ont00001022 ;
+                rdfs:range obo:BFO_0000001 ;
+                rdfs:label "is a ratio measurement of"@en ;
+                skos:definition "x is_a_ratio_measurement_of y iff x is an instance of Ratio Measurement Information Content Entity and y is an instance of Entity and x describes some attribute of y relative to a scale having equal unit values and a zero value that corresponds to the absence of the attribute being measured."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00002088
+cco:ont00002088 rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf cco:ont00001982 ;
+    rdfs:domain cco:ont00002087 ;
+    rdfs:range cco:ont00001163 ;
+    rdfs:label "reports value of"@en ;
+    skos:prefLabel "reports value of"@en ;
+    skos:definition "A relation between a Measurement Value Report and a Measurement Information Content Entity such that the former expresses the value of the latter according to a reporting convention."@en ;
+    skos:example "A table entry expressing a specimen’s assigned rank as Grade II reports the value of an ordinal measurement result."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies measurement reporting pattern. For quantitative examples see JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 2.9. The reporting distinction and its application to nominal and ordinal results are CCO proposals."@en ;
+    cco:ont00001754 "Common Core Ontologies measurement reporting pattern. For quantitative examples see JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 2.9. The reporting distinction and its application to nominal and ordinal results are CCO proposals."@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+[] a owl:Axiom ;
+    owl:annotatedSource cco:ont00002088 ;
+    owl:annotatedProperty skos:definition ;
+    owl:annotatedTarget "A relation between a Measurement Value Report and a Measurement Information Content Entity such that the former expresses the value of the latter according to a reporting convention."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies measurement reporting pattern. For quantitative examples see JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 2.9. The reporting distinction and its application to nominal and ordinal results are CCO proposals."@en .
+
+###  https://www.commoncoreontologies.org/ont00002089
+cco:ont00002089 rdf:type owl:ObjectProperty ;
+    rdfs:domain cco:ont00002087 ;
+    rdfs:range cco:ont00000120 ;
+    rdfs:label "has reported unit"@en ;
+    skos:prefLabel "has reported unit"@en ;
+    skos:definition "A relation between a Measurement Value Report and a Measurement Unit in which the report expresses the value of a measurement result."@en ;
+    skos:example "The report of a force as 0.2 N has the newton as its reported unit."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies, measurement reporting proposal for issue 307. See JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 1.20, for quantity values and numerical quantity values."@en ;
+    cco:ont00001754 "Common Core Ontologies, measurement reporting proposal for issue 307. See JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 1.20, for quantity values and numerical quantity values."@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+[] a owl:Axiom ;
+    owl:annotatedSource cco:ont00002089 ;
+    owl:annotatedProperty skos:definition ;
+    owl:annotatedTarget "A relation between a Measurement Value Report and a Measurement Unit in which the report expresses the value of a measurement result."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies, measurement reporting proposal for issue 307. See JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 1.20, for quantity values and numerical quantity values."@en .
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  https://www.commoncoreontologies.org/ont00002090
+cco:ont00002090 rdf:type owl:DatatypeProperty ;
+    rdfs:subPropertyOf cco:ont00002084 ;
+    rdfs:domain cco:ont00002087 ;
+    rdfs:range [ rdf:type rdfs:Datatype ;
+                 owl:unionOf ( xsd:decimal xsd:double xsd:float ) ] ;
+    rdfs:label "has reported numerical value"@en ;
+    skos:prefLabel "has reported numerical value"@en ;
+    skos:definition "A data property that relates a Measurement Value Report to the number it gives for the value of a measurement result under its reporting convention."@en ;
+    skos:example "The report of a force as 0.2 N has the reported numerical value 0.2."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies, measurement reporting proposal for issue 307. See JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 1.20, for quantity values and numerical quantity values."@en ;
+    cco:ont00001754 "Common Core Ontologies, measurement reporting proposal for issue 307. See JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 1.20, for quantity values and numerical quantity values."@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+[] a owl:Axiom ;
+    owl:annotatedSource cco:ont00002090 ;
+    owl:annotatedProperty skos:definition ;
+    owl:annotatedTarget "A data property that relates a Measurement Value Report to the number it gives for the value of a measurement result under its reporting convention."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies, measurement reporting proposal for issue 307. See JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 1.20, for quantity values and numerical quantity values."@en .
+
+#################################################################
 #    Classes
 #################################################################
+
+###  https://www.commoncoreontologies.org/ont00000120
+cco:ont00000120 rdf:type owl:Class ;
+                rdfs:subClassOf cco:ont00000853 ;
+                rdfs:label "Measurement Unit"@en ;
+                skos:definition "A Descriptive Information Content Entity that specifies a reference magnitude adopted by convention for expressing quantities of the same kind."@en ;
+                cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Unit_of_measurement&oldid=1061038125"^^xsd:anyURI ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00000293
+cco:ont00000293 rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty cco:ont00001868 ;
+                                                             owl:someValuesFrom obo:BFO_0000001
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf cco:ont00001163 ;
+                owl:disjointWith cco:ont00001010 ,
+                                 cco:ont00001022 ,
+                                 cco:ont00001364 ;
+                skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
+                rdfs:label "Nominal Measurement Information Content Entity"@en ;
+                skos:definition "A Measurement Information Content Entity that assigns its subject to a category in a classification scheme without thereby assigning a rank."@en ;
+                skos:example "The classification of a particular sample as a solid under a scheme distinguishing solids, liquids, and gases."@en ,
+                             "a measurement that classifies automobiles as sedans, coupes, hatchbacks, or convertibles" ,
+                             "a measurement that classifies military intelligence as strategic, operational, or tactical" ,
+                             "a measurement that classifies rocks as igneous, sedimentary, or metamorphic" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001010
+cco:ont00001010 rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty cco:ont00001811 ;
+                                                             owl:someValuesFrom obo:BFO_0000001
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf cco:ont00001163 ;
+                owl:disjointWith cco:ont00001022 ,
+                                 cco:ont00001364 ;
+                skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
+                rdfs:label "Ordinal Measurement Information Content Entity"@en ;
+                skos:definition "A Measurement Information Content Entity that assigns its subject a position on an ordered scale on which the intervals between successive positions need not be equal."@en ;
+                skos:example "The assignment of a specimen to Grade II on an ordered scale of surface damage."@en ,
+                             "a measurement that places Geospatial Regions into a rank order of small, medium, large" ,
+                             "a measurement that places military units onto a readiness rank order of red, yellow, green" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001022
+cco:ont00001022 rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty cco:ont00001983 ;
+                                                             owl:someValuesFrom obo:BFO_0000001
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf cco:ont00001163 ;
+                owl:disjointWith cco:ont00001364 ;
+                skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
+                rdfs:label "Ratio Measurement Information Content Entity"@en ;
+                skos:definition "A Measurement Information Content Entity that expresses a value on a scale with equal intervals and a true zero point."@en ;
+                skos:example "The result of measuring the duration of a dissolution process in seconds."@en ,
+                             "a measurement of the barometric pressure at 1,000 feet above sea level" ,
+                             "a measurement of air temperature on the Kelvin scale" ,
+                             "a measurement of the number of members in an Organization" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001163
+cco:ont00001163 rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000853
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty cco:ont00001966 ;
+                                                             owl:someValuesFrom obo:BFO_0000001
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf cco:ont00000853 ;
+                rdfs:label "Measurement Information Content Entity"@en ;
+                skos:altLabel "Measurement ICE"@en ;
+                skos:definition "A Descriptive Information Content Entity that characterizes its subject in a specified respect relative to a standard, scale, or classification scheme."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00001364
+cco:ont00001364 rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001163
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty cco:ont00001877 ;
+                                                             owl:someValuesFrom obo:BFO_0000001
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:subClassOf cco:ont00001163 ;
+                skos:scopeNote "Four of the subtypes of measurements used here (Interval, Nominal, Ordinal, and Ratio) were originally defined by S.S. Stevens in the article \"On the Theory of Scales of Measurement\" in Science, Vol. 103 No. 2684 on June 7, 1946. For an introductory article with links to additional content including criticisms and alternate classifications of measurements see https://en.wikipedia.org/wiki/Level_of_measurement"@en ;
+                rdfs:label "Interval Measurement Information Content Entity"@en ;
+                skos:definition "A Measurement Information Content Entity that expresses a value on a scale with equal intervals and a conventional zero point."@en ;
+                skos:example "The result of measuring the temperature of a sample on the Celsius scale."@en ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+
+###  https://www.commoncoreontologies.org/ont00002087
+cco:ont00002087 rdf:type owl:Class ;
+    rdfs:subClassOf cco:ont00000853 ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty cco:ont00002088 ;
+          owl:someValuesFrom cco:ont00001163
+        ] ;
+    rdfs:label "Measurement Value Report"@en ;
+    skos:prefLabel "Measurement Value Report"@en ;
+    skos:definition "A Descriptive Information Content Entity that expresses the value of a particular measurement result according to a reporting convention."@en ;
+    skos:example "One report expresses a crystal lattice plane spacing as 2.80 Å. A second report expresses the same result as 0.280 nm."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies measurement reporting pattern. For quantitative examples see JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 2.9. The reporting distinction and its application to nominal and ordinal results are CCO proposals."@en ;
+    cco:ont00001754 "Common Core Ontologies measurement reporting pattern. For quantitative examples see JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 2.9. The reporting distinction and its application to nominal and ordinal results are CCO proposals."@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/UnitsOfMeasureOntology> .
+[] a owl:Axiom ;
+    owl:annotatedSource cco:ont00002087 ;
+    owl:annotatedProperty skos:definition ;
+    owl:annotatedTarget "A Descriptive Information Content Entity that expresses the value of a particular measurement result according to a reporting convention."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies measurement reporting pattern. For quantitative examples see JCGM 200:2012, International Vocabulary of Metrology, entries 1.19 and 2.9. The reporting distinction and its application to nominal and ordinal results are CCO proposals."@en .
 
 ###  https://www.commoncoreontologies.org/ont00000061
 cco:ont00000061 rdf:type owl:Class ;
