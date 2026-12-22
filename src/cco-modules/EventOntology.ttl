@@ -219,7 +219,7 @@ cco:ont00000099 rdf:type owl:Class ;
                                   owl:someValuesFrom cco:ont00000765
                                 ] ,
                                 [ rdf:type owl:Restriction ;
-                                  owl:onProperty cco:ont00001777 ;
+                                  owl:onProperty obo:BFO_0000117 ;
                                   owl:someValuesFrom cco:ont00000752
                                 ] ;
                 rdfs:label "Wave Process"@en ;
@@ -854,7 +854,7 @@ cco:ont00000367 rdf:type owl:Class ;
 cco:ont00000368 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00001133 ,
                                 [ rdf:type owl:Restriction ;
-                                  owl:onProperty cco:ont00001777 ;
+                                  owl:onProperty obo:BFO_0000117 ;
                                   owl:someValuesFrom cco:ont00000296
                                 ] ;
                 rdfs:label "Rotational Motion"@en ;
@@ -1584,7 +1584,7 @@ cco:ont00000672 rdf:type owl:Class ;
 cco:ont00000675 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00001028 ,
                                 [ rdf:type owl:Restriction ;
-                                  owl:onProperty cco:ont00001777 ;
+                                  owl:onProperty obo:BFO_0000117 ;
                                   owl:someValuesFrom cco:ont00001227
                                 ] ;
                 rdfs:label "Sound Wave Process"@en ;
@@ -1832,7 +1832,7 @@ cco:ont00000786 rdf:type owl:Class ;
 cco:ont00000789 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00001133 ,
                                 [ rdf:type owl:Restriction ;
-                                  owl:onProperty cco:ont00001777 ;
+                                  owl:onProperty obo:BFO_0000117 ;
                                   owl:someValuesFrom cco:ont00000763
                                 ] ;
                 rdfs:label "Translational Motion"@en ;
@@ -2241,7 +2241,7 @@ cco:ont00000950 rdf:type owl:Class ;
 cco:ont00000951 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000099 ,
                                 [ rdf:type owl:Restriction ;
-                                  owl:onProperty cco:ont00001777 ;
+                                  owl:onProperty obo:BFO_0000117 ;
                                   owl:someValuesFrom cco:ont00000514
                                 ] ;
                 rdfs:label "Electromagnetic Wave Process"@en ;
@@ -2349,17 +2349,13 @@ cco:ont00000982 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000983
 cco:ont00000983 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00001028
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001777 ;
-                                                             owl:someValuesFrom cco:ont00000514
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00001028 ;
+                rdfs:subClassOf cco:ont00001028 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000117 ;
+                                  owl:someValuesFrom cco:ont00000514
+                                ] ;
                 rdfs:label "Shear Wave Process"@en ;
-                skos:definition "A Mechanical Wave that has a Transverse Wave Profile."@en ;
+                skos:definition "A Mechanical Wave Process in which particles of the medium oscillate perpendicular to the direction of wave propagation."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/EventOntology> .
 
 
