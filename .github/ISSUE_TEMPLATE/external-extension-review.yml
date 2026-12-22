@@ -1,0 +1,33 @@
+name: Candidate ontology review
+description: Submit a version of an external ontology for review against CCO.
+title: "[Review] Ontology name and version / CCO version"
+labels: ["external-review", "review:submitted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Replace the sample title with your ontology name and both versions.
+        Keep files in your own repository and provide public links.
+        GitHub marks this submission as `review:submitted`. The reviewer updates the status in this issue.
+        [How the review works](https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/develop/documentation/contributing/CCO-External-Review.md)
+  - type: textarea
+    id: version
+    attributes:
+      label: Which version should we review?
+      description: Give a release tag or commit and link to the exact file, license and maintainer. Link any earlier review.
+    validations:
+      required: true
+  - type: textarea
+    id: relationship
+    attributes:
+      label: How does the ontology extend or map to CCO?
+      description: Identify the CCO version and modules. Link the relevant axioms or mappings and describe the use case.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: How can we check the results?
+      description: Link the import instructions, SPARQL checks and expected results. Include an inference that should follow and one that should not.
+    validations:
+      required: true

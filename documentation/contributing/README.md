@@ -10,6 +10,8 @@ Before contributing to CCO, please ensure comments are posted to the appropriate
 
 ### Issue Tracker
 
+For [CCO issues](https://github.com/CommonCoreOntology/CommonCoreOntologies/issues?q=is%3Aissue%20is%3Aopen%20-label%3Aexternal-review), choose **CCO issue**. To submit a version of an external ontology, choose **Candidate ontology review**. See [how to submit and follow a review](CCO-External-Review.md).
+
 •	Posts to the issue tracker shall provide specific, targeted suggestions, or shall be anticipated to arrive at such guidance after brief discussion. The broader goal is to ensure there are no unresolved issues at the time of a release. Well-described issues and concrete tasks help CCO developers execute requested changes quickly and effectively.
 
 •	For these reasons, when making a request or reporting a problem or bug to the issue tracker, always attempt to provide a corresponding solution that would allow others to, if they agree, immediately make updates based on your guidance. That said, it is ok to ask others for solutions, so long as it is foreseeable that subsequent posts will easily hit upon an acceptable solution.
