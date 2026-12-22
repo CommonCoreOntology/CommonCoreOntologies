@@ -164,7 +164,7 @@ cco:ont00001862 rdf:type owl:ObjectProperty ;
                                          cco:ont00001924 ,
                                          cco:ont00001971 ;
                 rdfs:label "interval disjoint"@en ;
-                skos:definition "x interval_disjoint y iff x and y are both instances of Temporal Interval and have no parts in common."@en ;
+                skos:definition "x interval_disjoint y iff x and y are temporal intervals and there exists no temporal interval z such that z is a temporal part of both x and y."@en ;
                 cco:ont00001754 "J. F. Allen and J. A. G. M. Koomen. Planning using a temporal world model. In Proceedings of the 8th International Joint Conference on Artificial Intelligence (IJCAI-1983)  pages 741–747. Available at: https://www.ijcai.org/Proceedings/83-2/Papers/036.pdf"@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/TimeOntology> .
 
@@ -217,12 +217,13 @@ cco:ont00001893 rdf:type owl:ObjectProperty ;
 
 ###  https://www.commoncoreontologies.org/ont00001896
 cco:ont00001896 rdf:type owl:ObjectProperty ;
+                 owl:inverseOf cco:ont00001915 ;
                  rdfs:subPropertyOf cco:ont00001862 ;
                  rdf:type owl:IrreflexiveProperty ;
                  rdfs:domain obo:BFO_0000202 ;
                  rdfs:range obo:BFO_0000202 ;
                  rdfs:label "interval meets"@en ;
-                 skos:definition "x interval meets y =Def y interval met by x."@en ;
+                 skos:definition "x interval_meets y iff x and y are temporal intervals and the last instant of x is the first instant of y."@en ;
                  cco:ont00001754 "J. F. Allen and J. A. G. M. Koomen. Planning using a temporal world model. In Proceedings of the 8th International Joint Conference on Artificial Intelligence (IJCAI-1983)  pages 741–747. Available at: https://www.ijcai.org/Proceedings/83-2/Papers/036.pdf"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/TimeOntology> .
 
@@ -234,7 +235,7 @@ cco:ont00001915 rdf:type owl:ObjectProperty ;
                 rdfs:domain obo:BFO_0000202 ;
                 rdfs:range obo:BFO_0000202 ;
                 rdfs:label "interval met by"@en ;
-                skos:definition "x interval_met_by y iff x and y are both instances of Temporal Interval and y interval_meets x."@en ;
+                skos:definition "x interval_met_by y iff x and y are temporal intervals and the first instant of x is the last instant of y."@en ;
                 cco:ont00001754 "J. F. Allen and J. A. G. M. Koomen. Planning using a temporal world model. In Proceedings of the 8th International Joint Conference on Artificial Intelligence (IJCAI-1983)  pages 741–747. Available at: https://www.ijcai.org/Proceedings/83-2/Papers/036.pdf"@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/TimeOntology> .
 
@@ -257,6 +258,7 @@ cco:ont00001924 rdf:type owl:ObjectProperty ;
                  rdfs:range obo:BFO_0000202 ;
                  rdfs:label "interval contains"@en ;
                  skos:definition "x interval contains y =Def y interval contained by x."@en ;
+                 skos:scopeNote "Allen's elementary interval relation 'contains' corresponds to CCO's 'has inside interval'. CCO's 'interval contains' is a broader relation encompassing 'has inside interval', 'interval started by', and 'interval finished by'."@en ;
                  cco:ont00001754 "J. F. Allen and J. A. G. M. Koomen. Planning using a temporal world model. In Proceedings of the 8th International Joint Conference on Artificial Intelligence (IJCAI-1983)  pages 741–747. Available at: https://www.ijcai.org/Proceedings/83-2/Papers/036.pdf"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/TimeOntology> .
 
