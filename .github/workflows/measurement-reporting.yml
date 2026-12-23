@@ -2,9 +2,10 @@ name: Units of Measure reporting
 
 on:
   pull_request:
-    branches: [develop, master]
+    branches: [develop, master, 3.0-units-of-measure-reporting]
     paths:
       - 'src/cco-modules/**'
+      - 'src/cco-extracts/measurement-unit-catalog/**'
       - 'src/cco-imports/**'
       - 'src/cco-merged/**'
       - 'scripts/release.sh'
@@ -21,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -41,3 +44,20 @@ jobs:
           java -Xmx3g -cp "$jar" "$tests/MeasurementReportingTest.java" src "$semantics"
           java -Xmx3g -cp "$jar" "$tests/MeasurementModuleTest.java" "$merge"
           git diff --exit-code
+      - name: Verify preservation of the original measurement records during extraction
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git cat-file -e "$BASE_SHA^{commit}"
+          catalog=src/cco-extracts/measurement-unit-catalog/MeasurementUnitCatalogOntology.ttl
+          if git cat-file -e "$BASE_SHA:$catalog" 2>/dev/null; then
+            echo "The base already contains the catalog. Module tests cover the split."
+            exit 0
+          fi
+          units=src/cco-modules/UnitsOfMeasureOntology.ttl
+          git show "$BASE_SHA:$units" > build/artifacts/units-before.ttl
+          java -Xmx3g -cp build/lib/robot.jar .github/deployment/tests/MeasurementCatalogParityTest.java \
+            build/artifacts/units-before.ttl "$units" "$catalog"

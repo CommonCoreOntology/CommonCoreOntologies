@@ -17,6 +17,8 @@ public final class MeasurementModuleTest {
     private static final IRI BFO = IRI.create("http://purl.obolibrary.org/obo/bfo.owl");
     private static final IRI CURATED = IRI.create(CCO + "ont00001760");
     private static final IRI UNITS = IRI.create(CCO + "UnitsOfMeasureOntology");
+    private static final IRI CATALOG = IRI.create(CCO + "MeasurementUnitCatalogOntology");
+    private static final File CATALOG_DIR = new File("src/cco-extracts/measurement-unit-catalog");
     private static final File MERGED = new File("src/cco-merged");
     private static final File MODULES = new File("src/cco-modules");
     private static final OWLDataFactory DF = OWLManager.getOWLDataFactory();
@@ -28,6 +30,9 @@ public final class MeasurementModuleTest {
     private static final OWLClass RESULT = DF.getOWLClass(IRI.create(CCO + "ont00001163"));
 
     private static final List<OWLEntity> TERMS = Arrays.asList(GENERIC, RESULT, REPORT, REPORTS, UNIT, NUMBER);
+
+    private static final OWLNamedIndividual NEWTON = DF.getOWLNamedIndividual(code(1525));
+    private static final OWLNamedIndividual FORCE_REPORT = DF.getOWLNamedIndividual(IRI.create("urn:example:cco:forceReport"));
 
     private static void require(boolean ok, String message) {
         if (!ok) throw new AssertionError(message);
@@ -117,12 +122,8 @@ public final class MeasurementModuleTest {
         return IRI.create(CCO + String.format(Locale.ROOT, "ont%08d", n));
     }
 
-    // Record the existing unit inventory independently of the revised file.
-    private static Set<IRI> measurement(OWLOntology module) {
-        require(module != null && id(module).equals(UNITS), "Missing Units of Measure Ontology");
-        require(module.getAnnotations().contains(DF.getOWLAnnotation(DF.getRDFSLabel(),
-                DF.getOWLLiteral("Units of Measure Ontology", "en"))), "Units of Measure label changed");
-        direct(module, INFORMATION);
+    // Keep the original 170 identifiers and OWL entity types independent of the extraction.
+    private static Set<OWLEntity> catalogTerms() {
         Set<OWLEntity> required = new HashSet<>();
         for (int n : new int[]{61, 74, 140, 198, 217, 229, 239, 374, 444, 497, 502, 527, 659, 707,
                 770, 844, 852, 940, 959, 969, 1004, 1090, 1290, 1307, 1317, 1345, 1357})
@@ -141,10 +142,31 @@ public final class MeasurementModuleTest {
             required.add(DF.getOWLNamedIndividual(code(n)));
         for (int n : new int[]{1738, 1740}) required.add(DF.getOWLAnnotationProperty(code(n)));
         require(required.size() == 170, "Expected the original 170 unit terms");
+        return required;
+    }
+
+    private static Set<IRI> catalogIdentifiers() {
+        Set<IRI> ids = new HashSet<>();
+        for (OWLEntity term : catalogTerms()) ids.add(term.getIRI());
+        return ids;
+    }
+
+    private static Set<IRI> measurement(OWLOntology module) {
+        require(module != null && id(module).equals(UNITS), "Missing Units of Measure Ontology");
+        require(module.getAnnotations().contains(DF.getOWLAnnotation(DF.getRDFSLabel(),
+                DF.getOWLLiteral("Units of Measure Ontology", "en"))), "Units of Measure label changed");
+        direct(module, INFORMATION);
+        Set<OWLEntity> required = new HashSet<>();
         for (int n : new int[]{120, 1163, 293, 1010, 1364, 1022}) required.add(DF.getOWLClass(code(n)));
         for (int n : new int[]{1811, 1863, 1868, 1877, 1904, 1914, 1961, 1963, 1964, 1965, 1966, 1983})
             required.add(DF.getOWLObjectProperty(code(n)));
         required.addAll(TERMS);
+        require(required.size() == 22, "Expected 22 general measurement terms");
+        return ownership(module, required);
+    }
+
+    private static Set<IRI> ownership(OWLOntology module, Set<OWLEntity> required) {
+        IRI owner = id(module);
         Set<IRI> expected = new HashSet<>();
         for (OWLEntity term : required) {
             expected.add(term.getIRI());
@@ -153,12 +175,14 @@ public final class MeasurementModuleTest {
                 if (!dep.equals(module)) require(dep.getAnnotationAssertionAxioms(term.getIRI()).stream()
                     .noneMatch(a -> a.getProperty().getIRI().equals(CURATED)), "Duplicate term curator " + term);
         }
-        require(expected.size() == 192, "Term collision in Units of Measure");
+        require(expected.size() == required.size(), "Term collision in " + owner);
         Set<IRI> actual = new HashSet<>();
-        for (OWLAnnotationAssertionAxiom a : module.getAxioms(AxiomType.ANNOTATION_ASSERTION))
-            if (a.getProperty().getIRI().equals(CURATED) && a.getValue().equals(UNITS)
-                    && a.getSubject() instanceof IRI) actual.add((IRI) a.getSubject());
-        same(expected, actual, "Units of Measure ownership");
+        for (OWLAnnotationAssertionAxiom a : module.getAxioms(AxiomType.ANNOTATION_ASSERTION)) {
+            if (!a.getProperty().getIRI().equals(CURATED)) continue;
+            require(a.getValue().equals(owner) && a.getSubject() instanceof IRI, "Unexpected curator " + a);
+            actual.add((IRI) a.getSubject());
+        }
+        same(expected, actual, owner + " ownership");
         return expected;
     }
 
@@ -171,8 +195,22 @@ public final class MeasurementModuleTest {
         }
         require(present.stream().anyMatch(i -> i.toString().startsWith("http://qudt.org/")) == qudt,
                 label + " unexpected QUDT vocabulary exposure");
-        present.retainAll(units);
-        same(units, present, label + " Units terms");
+        Set<IRI> extracted = catalogIdentifiers();
+        Set<IRI> inventory = new HashSet<>(extracted);
+        inventory.addAll(units);
+        present.retainAll(inventory);
+        same(units, present, label + " measurement terms");
+        boolean withCatalog = units.contains(NEWTON.getIRI());
+        require(root.getImportsClosure().stream().anyMatch(o -> id(o).equals(CATALOG)) == withCatalog,
+                label + " unexpected catalog import status");
+        for (OWLOntology o : root.getImportsClosure()) {
+            for (OWLAnnotationAssertionAxiom a : o.getAxioms(AxiomType.ANNOTATION_ASSERTION)) {
+                if (!a.getProperty().getIRI().equals(CURATED) || !inventory.contains(a.getSubject())) continue;
+                require(units.contains(a.getSubject()), label + " unexpected curated term " + a);
+                IRI expected = extracted.contains(a.getSubject()) ? CATALOG : UNITS;
+                require(expected.equals(a.getValue()), label + " wrong term curator " + a);
+            }
+        }
 
         Set<OWLAxiom> all = axioms(root, false);
         for (OWLEntity term : TERMS)
@@ -192,6 +230,16 @@ public final class MeasurementModuleTest {
             require(r.isConsistent(), label + " is inconsistent");
             Set<OWLClass> unsat = r.getUnsatisfiableClasses().getEntitiesMinusBottom();
             require(unsat.isEmpty(), label + " unsatisfiable classes " + unsat);
+            if (withCatalog) {
+                require(r.isEntailed(DF.getOWLClassAssertionAxiom(GENERIC, NEWTON)),
+                        label + " does not recognize the catalog Newton as a Measurement Unit");
+                if (!id(root).equals(CATALOG)) {
+                    require(r.isEntailed(DF.getOWLClassAssertionAxiom(REPORT, FORCE_REPORT)),
+                            label + " reporting 0.2 N did not infer a Measurement Value Report");
+                    require(r.isEntailed(DF.getOWLDataPropertyAssertionAxiom(DF.getOWLDataProperty(code(2084)),
+                            FORCE_REPORT, DF.getOWLLiteral(0.2))), label + " generic value missing for 0.2 N");
+                }
+            }
             if (qudt) {
                 for (String item : Arrays.asList("angstromReport", "nanometreReport", "grade")) {
                     OWLNamedIndividual report = DF.getOWLNamedIndividual(IRI.create("urn:example:cco-qudt:salt:" + item));
@@ -202,7 +250,7 @@ public final class MeasurementModuleTest {
         } finally {
             r.dispose();
         }
-        System.out.println("PASS " + label + " (OWL 2 DL, consistent, coherent, " + present.size() + " Units terms)");
+        System.out.println("PASS " + label + " (OWL 2 DL, consistent, coherent, " + present.size() + " measurement terms)");
     }
 
     private static OWLOntology merged(String path) throws Exception {
@@ -251,6 +299,46 @@ public final class MeasurementModuleTest {
         verify(full, "AllCore with eleven modules", terms, false);
         verify(flat, "Fresh merge", terms, false);
 
+        Map<IRI, File> paths = catalog(CATALOG_DIR);
+        File source = new File(CATALOG_DIR, "MeasurementUnitCatalogOntology.ttl").getCanonicalFile();
+        require(source.equals(paths.get(CATALOG)), "Catalog ontology XML mapping is missing or incorrect");
+        OWLOntology extracted = manager(paths).loadOntologyFromOntologyDocument(source);
+        require(id(extracted).equals(CATALOG), "Catalog ontology IRI changed");
+        require(extracted.getAnnotations().contains(DF.getOWLAnnotation(DF.getRDFSLabel(),
+                DF.getOWLLiteral("Measurement Unit Catalog Ontology", "en"))), "Catalog label changed");
+        direct(extracted, UNITS);
+        require(extracted.getImportsDeclarations().size() == 1, "The catalog must import only Units of Measure");
+        imports(extracted, dependencies);
+        Set<OWLEntity> declarations = new HashSet<>();
+        for (OWLDeclarationAxiom ax : extracted.getAxioms(AxiomType.DECLARATION))
+            if (ax.getEntity().getIRI().toString().startsWith(CCO)) declarations.add(ax.getEntity());
+        same(catalogTerms(), declarations, "Local catalog declarations");
+        Set<IRI> restored = new HashSet<>(terms);
+        restored.addAll(ownership(extracted, catalogTerms()));
+        require(restored.size() == 192 && extracted.getIndividualsInSignature().size() == 141,
+                "The 170 catalog terms and 22 measurement terms must be disjoint");
+        require(extracted.containsAxiom(DF.getOWLClassAssertionAxiom(DF.getOWLClass(code(497)), NEWTON)),
+                "The catalog must retain the Newton Measurement Unit as a unit of force");
+        verify(extracted, "Direct Measurement Unit Catalog", restored, false);
+
+        // Load both official entry points into a fresh manager. Keep the examples in memory.
+        OWLOntologyManager combined = manager(paths);
+        OWLOntology cco = combined.loadOntologyFromOntologyDocument(new File(MERGED, "AllCoreOntology.ttl"));
+        OWLOntology unitsCatalog = combined.loadOntologyFromOntologyDocument(source);
+        same(axioms(full, false), axioms(cco, false), "Loading the catalog altered CCO");
+        same(axioms(extracted, false), axioms(unitsCatalog, false), "Direct vs combined catalog");
+        OWLOntology bundle = combined.createOntology(IRI.create("urn:example:cco-qudt:cco"));
+        combined.applyChange(new AddImport(bundle, DF.getOWLImportsDeclaration(id(cco))));
+        combined.applyChange(new AddImport(bundle, DF.getOWLImportsDeclaration(CATALOG)));
+        Set<IRI> bundled = new HashSet<>(completeImports);
+        bundled.add(id(cco));
+        bundled.add(CATALOG);
+        imports(bundle, bundled);
+        combined.addAxiom(bundle, DF.getOWLDeclarationAxiom(FORCE_REPORT));
+        combined.addAxiom(bundle, DF.getOWLObjectPropertyAssertionAxiom(UNIT, FORCE_REPORT, NEWTON));
+        combined.addAxiom(bundle, DF.getOWLDataPropertyAssertionAxiom(NUMBER, FORCE_REPORT, DF.getOWLLiteral(0.2)));
+        verify(bundle, "AllCore with catalog and a 0.2 N report", restored, false);
+
         if (args.length == 3) {
             OWLOntologyManager q = full.getOWLOntologyManager();
             OWLOntology wrapper = q.createOntology(IRI.create("urn:example:cco-qudt:cco"));
@@ -261,6 +349,13 @@ public final class MeasurementModuleTest {
             require(example.getImportsClosure().contains(full) && example.getImportsClosure().contains(subset),
                     "Direct example did not import CCO and the reviewed QUDT subset via the wrapper");
             verify(example, "AllCore with reviewed QUDT subset", terms, true);
+
+            OWLOntology vocabulary = combined.loadOntologyFromOntologyDocument(new File(args[1]));
+            combined.applyChange(new AddImport(bundle, DF.getOWLImportsDeclaration(id(vocabulary))));
+            OWLOntology all = combined.loadOntologyFromOntologyDocument(new File(args[2]));
+            require(all.getImportsClosure().containsAll(Arrays.asList(cco, unitsCatalog, vocabulary)),
+                    "Combined example must import CCO, the unit catalog and the reviewed QUDT subset");
+            verify(all, "AllCore with catalog and reviewed QUDT subset", restored, true);
         }
     }
 }
