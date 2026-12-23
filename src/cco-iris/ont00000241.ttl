@@ -29,12 +29,21 @@
                                                    rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000241> .
 
 
+<http://purl.obolibrary.org/obo/BFO_0000101> rdf:type owl:ObjectProperty .
+<http://www.w3.org/2004/02/skos/core#altLabel> rdf:type owl:AnnotationProperty .
+<https://www.commoncoreontologies.org/ont00002015> rdf:type owl:Class .
+
 ###  https://www.commoncoreontologies.org/ont00000241
 <https://www.commoncoreontologies.org/ont00000241> rdf:type owl:Class ;
-                                                   rdfs:subClassOf <https://www.commoncoreontologies.org/ont00001064> ;
-                                                   rdfs:label "Two-Dimensional Barcode"@en ;
-                                                   <http://www.w3.org/2004/02/skos/core#definition> "A Barcode that is designed to bear lines of varying widths, spacing, height, and color that concretize some Directive Information Content Entity."@en ;
-                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/ArtifactOntology"^^xsd:anyURI .
+                                                   rdfs:subClassOf <https://www.commoncoreontologies.org/ont00001064> ,
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty <http://purl.obolibrary.org/obo/BFO_0000101> ;
+                                                                     owl:someValuesFrom <https://www.commoncoreontologies.org/ont00002015>
+                                                                   ] ;
+                                                   rdfs:label "Material Copy of a Two-Dimensional Barcode"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#altLabel> "Two-Dimensional Barcode"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "A Material Copy of a Barcode that is designed to bear lines of varying widths, spacing, height, and color that concretize some Prescriptive Information Content Entity."@en ;
+                                                   <https://www.commoncoreontologies.org/ont00001760> "https://www.commoncoreontologies.org/BarcodeOntology"^^xsd:anyURI .
 
 
 ###  https://www.commoncoreontologies.org/ont00000242
