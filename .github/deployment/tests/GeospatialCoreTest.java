@@ -54,6 +54,46 @@ public final class GeospatialCoreTest {
         }
         return false;
     }
+    private static void retirement(OWLOntology o, OWLClass old, OWLClass replacement) {
+        IRI id = old.getIRI();
+        Set<OWLAnnotationAssertionAxiom> notes = o.getAnnotationAssertionAxioms(id);
+        check(!o.containsEntityInSignature(id), "Retired axis has an active declaration or logical use: " + id);
+        check(notes.contains(DF.getOWLAnnotationAssertionAxiom(DF.getOWLDeprecated(), id, DF.getOWLLiteral(true))),
+              "Missing owl:deprecated true on " + id);
+        check(notes.contains(DF.getOWLAnnotationAssertionAxiom(DF.getRDFSSeeAlso(), id, replacement.getIRI())),
+              "Missing successor link from " + id + " to " + replacement);
+        check(notes.stream().anyMatch(a -> a.getProperty().getIRI().equals(
+                IRI.create("http://www.w3.org/2004/02/skos/core#changeNote"))
+                && a.getValue() instanceof OWLLiteral text && !text.getLiteral().isBlank()),
+              "Missing skos:changeNote on " + id);
+        check(o.getAnnotationAssertionAxioms(replacement.getIRI()).stream().noneMatch(a -> a.isDeprecatedIRIAssertion()),
+              "The new coordinate axis class must be active: " + replacement);
+    }
+    // Test only the legacy axis hierarchy and two representative uses.
+    // Keep this separate from the candidate so no 2.2 axioms enter the release.
+    private static void legacyAxes(OWLOntology o, List<OWLClass> retired) throws Exception {
+        OWLOntologyManager manager = OWLManager.createOWLOntologyManager();
+        OWLOntology mixed = manager.createOntology(o.getAxioms());
+        OWLClass previous = retired.get(0);
+        manager.addAxiom(mixed, DF.getOWLSubClassOfAxiom(previous, cls("BFO_0000026")));
+        for (OWLClass a : retired.subList(1, retired.size()))
+            manager.addAxiom(mixed, DF.getOWLSubClassOfAxiom(a, previous));
+        OWLNamedIndividual ecef = DF.getOWLNamedIndividual(iri("ont00001648"));
+        OWLNamedIndividual line = DF.getOWLNamedIndividual(IRI.create("urn:cco:test:legacyAxis"));
+        OWLNamedIndividual name = DF.getOWLNamedIndividual(IRI.create("urn:cco:test:legacyIdentifier"));
+        manager.addAxiom(mixed, DF.getOWLClassAssertionAxiom(cls("ont00001351"), ecef));
+        manager.addAxiom(mixed, DF.getOWLClassAssertionAxiom(retired.get(1), line));
+        manager.addAxiom(mixed, DF.getOWLClassAssertionAxiom(cls("ont00000390"), name));
+        manager.addAxiom(mixed, DF.getOWLObjectPropertyAssertionAxiom(prop("ont00001916"), name, line));
+        OWLReasoner r = factory().createReasoner(mixed);
+        try {
+            check(r.isConsistent(), "Legacy spatial-axis assertions conflict with the revised coordinate system.");
+            check(r.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                  "Combining the 2.2 spatial-axis hierarchy with the candidate makes a named class unsatisfiable.");
+        } finally {
+            r.dispose();
+        }
+    }
     public static void main(String[] args) throws Exception {
         List<String> paths = new ArrayList<>(Arrays.asList(args));
         boolean require983 = paths.remove("--require-983");
@@ -63,7 +103,10 @@ public final class GeospatialCoreTest {
         check(o.getImportsDeclarations().isEmpty(), "Use a merged ontology with the full import closure.");
         OWLObjectProperty assigns = prop("ont00002091"), relative = prop("ont00002092"), bounds = prop("ont00002093");
         OWLClass surface = cls("ont00002094"), identifier = cls("ont00002095");
-        OWLClass axis = cls("ont00000161"), xAxis = cls("ont00000365"), yAxis = cls("ont00000801"), zAxis = cls("ont00000163");
+        OWLClass axis = cls("ont00002102"), xAxis = cls("ont00002103"), yAxis = cls("ont00002104"), zAxis = cls("ont00002105");
+        List<OWLClass> retired = List.of(cls("ont00000161"), cls("ont00000365"), cls("ont00000801"), cls("ont00000163"));
+        List<OWLClass> successors = List.of(axis, xAxis, yAxis, zAxis);
+        for (int i = 0; i < retired.size(); ++i) retirement(o, retired.get(i), successors.get(i));
         OWLClass performance = cls("ont00000127");
         check(!o.containsEntityInSignature(iri("ont00002096")), "Retired Axis Specification remains in use.");
         for (OWLClass x : List.of(surface, identifier, performance, axis, xAxis, yAxis, zAxis))
@@ -188,6 +231,7 @@ public final class GeospatialCoreTest {
                     permits(system, no(performance));
                 }
             }
+            legacyAxes(o, retired);
             if (forward)
                 System.out.println("BLOCKED on #983. " + checks + " standalone geospatial checks passed. "
                     + "Both legacy condition chains remain.");

@@ -29,7 +29,7 @@ public final class GeospatialExtractionTest {
         individuals(1648, 1398, 1660, 1581, 1582, 1630, 1584);
     private static final Set<OWLClass> RETAINED_AXES = classes(
         1035, 1106, 393,     // pitch, roll, yaw
-        161, 365, 801, 163); // Coordinate System Axis, x, y, z
+        2102, 2103, 2104, 2105); // Coordinate System Axis, x, y, z
     private static final IRI EXTENSION = IRI.create("https://www.commoncoreontologies.org/GeospatialExtensionOntology");
 
     private record Link(OWLEntity subject, OWLEntity target) {}
