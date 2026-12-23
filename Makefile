@@ -189,8 +189,13 @@ validate-profile-combined: $(combined-file) | $(ROBOT_FILE)
 		--input $(combined-file) \
 		--catalog $(CATALOG)
 
+# Check altitude entailments on the asserted import closure.
+.PHONY: test-altitude
+test-altitude: $(combined-file)
+	java -Xmx2g -cp "$(ROBOT_FILE)" .github/deployment/tests/AltitudeTest.java "$(combined-file)"
+
 .PHONY: test-combined
-test-combined: $(combined-reasoned-file) | $(ROBOT_FILE) $(config.REPORTS_DIR)
+test-combined: $(combined-reasoned-file) test-altitude | $(ROBOT_FILE) $(config.REPORTS_DIR)
 ifeq ($(QUERIES),)
 	$(warning No query files found in $(config.QUERIES_DIR))
 else

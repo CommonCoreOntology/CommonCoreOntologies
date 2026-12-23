@@ -32,13 +32,22 @@ public final class AltitudeTest {
         if (args.length != 1) throw new IllegalArgumentException("Supply one merged CCO ontology.");
         OWLOntology o = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(args[0]));
         check(o.getImportsDeclarations().isEmpty(), "Merge the complete import closure first.");
-        OWLClass altitude = cls("ont00000787"), relational = cls("BFO_0000145");
+        OWLClass altitude = cls("ont00002101"), relational = cls("BFO_0000145");
         OWLClass height = cls("ont00000967"), extent = cls("ont00001367"), size = cls("ont00001202");
         OWLClass independent = cls("BFO_0000004"), material = cls("BFO_0000040"), site = cls("BFO_0000029");
         OWLObjectProperty depends = DF.getOWLObjectProperty(iri("BFO_0000195"));
         for (OWLClass c : List.of(altitude, relational, height, extent, size, independent, material, site))
             check(o.getClassesInSignature().contains(c), "Missing class " + c);
         check(o.getObjectPropertiesInSignature().contains(depends), "Missing specifically depends on.");
+        IRI retired = iri("ont00000787");
+        check(!o.containsEntityInSignature(retired), "Retired Altitude must have no active declaration or logical uses.");
+        check(o.getAnnotationAssertionAxioms(retired).contains(DF.getOWLAnnotationAssertionAxiom(
+                DF.getOWLDeprecated(), retired, DF.getOWLLiteral(true))), "Missing deprecation of the old Altitude identifier.");
+        check(o.getAnnotationAssertionAxioms(retired).contains(DF.getOWLAnnotationAssertionAxiom(
+                DF.getRDFSSeeAlso(), retired, altitude.getIRI())), "Missing reference to the new Altitude class.");
+        check(o.getAnnotationAssertionAxioms(altitude.getIRI()).stream().noneMatch(a -> a.isDeprecatedIRIAssertion()),
+              "The new Altitude class must be active.");
+
         OWLReasoner r = factory().createReasoner(o);
         try {
             check(r.isConsistent(), "Inconsistent ontology.");
