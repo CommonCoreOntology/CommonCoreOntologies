@@ -317,6 +317,10 @@ cco:ont00000170 rdf:type owl:Class ;
 ###  https://www.commoncoreontologies.org/ont00000188
 cco:ont00000188 rdf:type owl:Class ;
                  rdfs:subClassOf obo:BFO_0000026 ;
+                 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty cco:ont00001855 ;
+                                   owl:someValuesFrom cco:ont00000070
+                                 ] ;
                  rdfs:label "Ground Track"@en ;
                  skos:altLabel "Ground Trace"@en ;
                  skos:definition "A One-Dimensional Spatial Region defined by the line formed on the surface of an Astronomical Body by projecting an imaginary line from the center of the tracked Object to the center of the Astronomical Body as the Object travels above the surface."@en ;
@@ -341,6 +345,14 @@ cco:ont00000205 rdf:type owl:Class ;
 ###  https://www.commoncoreontologies.org/ont00000207
 cco:ont00000207 rdf:type owl:Class ;
                  rdfs:subClassOf obo:BFO_0000142 ;
+                 owl:equivalentClass [ rdf:type owl:Class ;
+                                       owl:intersectionOf ( obo:BFO_0000142
+                                                            [ rdf:type owl:Restriction ;
+                                                              owl:onProperty cco:ont00002093 ;
+                                                              owl:someValuesFrom cco:ont00000472
+                                                            ]
+                                                          )
+                                     ] ;
                  rdfs:label "One-Dimensional Geospatial Boundary"@en ;
                  skos:definition "A Fiat Line that is a boundary of some Geospatial Region."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
@@ -626,6 +638,10 @@ cco:ont00001040 rdf:type owl:Class ;
 ###  https://www.commoncoreontologies.org/ont00001081
 cco:ont00001081 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000574 ;
+                 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000171 ;
+                                   owl:someValuesFrom cco:ont00000472
+                                 ] ;
                  rdfs:label "Geographic Feature"@en ;
                  skos:definition "An Environmental Feature that is a natural (i.e. not human made) topographical feature having a (relatively) stable location in some Geospatial Region which can be designated by location-specific data."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
@@ -699,6 +715,40 @@ cco:ont00002000 rdf:type owl:Class ;
                 skos:definition "A Fiat Point that is where the weighted position vectors of the distributed Mass of a Material Entity relative to this point sum to zero."@en ;
                 cco:ont00001754 "Asimov, Isaac. Understanding Physics. New York: Barnes and Noble, 1993. 76-79. Available at: https://archive.org/details/understandingphy00isaa/page/n91/mode/2up"@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00002094
+cco:ont00002094 rdf:type owl:Class ;
+    owl:equivalentClass [ rdf:type owl:Class ;
+                          owl:intersectionOf ( obo:BFO_0000140
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty obo:BFO_0000210 ;
+                                                 owl:someValuesFrom obo:BFO_0000009
+                                               ]
+                                               [ rdf:type owl:Restriction ;
+                                                 owl:onProperty cco:ont00002093 ;
+                                                 owl:someValuesFrom cco:ont00000472
+                                               ]
+                                             )
+                        ] ;
+    rdfs:subClassOf [ rdf:type owl:Restriction ;
+                      owl:onProperty obo:BFO_0000210 ;
+                      owl:allValuesFrom obo:BFO_0000009
+                    ] ;
+    owl:disjointWith obo:BFO_0000142 , obo:BFO_0000147 ;
+    rdfs:label "Two-Dimensional Geospatial Boundary"@en ;
+    skos:prefLabel "Two-Dimensional Geospatial Boundary"@en ;
+    skos:definition "A two-dimensional Continuant Fiat Boundary that is a boundary of some Geospatial Site."@en ;
+    cco:ont00001754 "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en ;
+    dcterms:bibliographicCitation "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
+
+[ rdf:type owl:Axiom ;
+  owl:annotatedSource cco:ont00002094 ;
+  owl:annotatedProperty skos:definition ;
+  owl:annotatedTarget "A two-dimensional Continuant Fiat Boundary that is a boundary of some Geospatial Site."@en ;
+  dcterms:bibliographicCitation "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en
+] .
 
 
 ###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi
