@@ -1,25 +1,42 @@
 # Title:
-#     Media Content Classes Not Under Media Content Entity
+#     Media definitions without a path to Media Content Entity
 # Constraint Description:
-#     Finds classes whose labels indicate media, documents, messages, images, videos, reports, spreadsheets, or similar content but which are not subclasses of Media Content Entity.
+#     Review an English definition that starts by naming a media class
+#     as its parent when the classified ontology has no path to media.
+#     A word in a label alone is insufficient evidence of a missing parent.
 # Severity:
-#     Error
+#     Warning
 
-PREFIX cco: <https://www.commoncoreontologies.org/>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX cco:  <https://www.commoncoreontologies.org/>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT DISTINCT ?class ?label WHERE {
-  ?class a owl:Class ;
-         rdfs:label ?label .
-
-  FILTER(STRSTARTS(STR(?class), STR(cco:)))
-  FILTER(?class != cco:ont00002001) # Media Content Entity
-
-  FILTER(REGEX(STR(?label), "Document|Message|Image|Video|Book|Spreadsheet|Report|Transcript|Certificate|Chart|Database|List", "i"))
-
-  FILTER NOT EXISTS {
-    ?class rdfs:subClassOf+ cco:ont00002001 .
+  # Join the entire opening noun phrase to a media label. For example,
+  # "A Video Camera that ..." names Video Camera. Earlier Image definitions
+  # also use the opening "A Media Content Entity represents ...".
+  {
+    SELECT DISTINCT ?class ?kind WHERE {
+      ?class a owl:Class ; skos:definition ?definition .
+      FILTER(STRSTARTS(STR(?class), STR(cco:)) && ?class != cco:ont00002001)
+      FILTER(LANG(?definition) = "" || LANGMATCHES(LANG(?definition), "en"))
+      BIND(REPLACE(LCASE(STR(?definition)), "\\s+", " ") AS ?text)
+      FILTER(REGEX(?text, "^ *an? "))
+      BIND(REPLACE(?text, "^ *an? ", "") AS ?body)
+      BIND(REPLACE(?body, "([.,]| (that|which|whose|issued|consisting|represents) ).*$", "") AS ?kind)
+    }
   }
+  {
+    SELECT DISTINCT ?kind WHERE {
+      { SELECT DISTINCT ?media WHERE { cco:ont00002001 (^rdfs:subClassOf)* ?media } }
+      ?media a owl:Class ; rdfs:label ?mediaLabel .
+      FILTER(STRSTARTS(STR(?media), STR(cco:)))
+      FILTER(LANG(?mediaLabel) = "" || LANGMATCHES(LANG(?mediaLabel), "en"))
+      BIND(REPLACE(LCASE(STR(?mediaLabel)), "\\s+", " ") AS ?kind)
+    }
+  }
+  FILTER NOT EXISTS { ?class rdfs:subClassOf+ cco:ont00002001 }
+  OPTIONAL { ?class rdfs:label ?label }
 }
-ORDER BY ?label
+ORDER BY ?label ?class
