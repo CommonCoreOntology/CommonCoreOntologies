@@ -7,7 +7,9 @@ This optional CCO extract contains 20 classes and seven named individuals. Proje
 | Administrative regions | Agent | 11 |
 | Land use and settlement | Geospatial | 5 |
 | Spatial reference catalog | Information Entity | 7 |
-| Specialized geometry and frames | Geospatial | 4 |
+| Major, Minor, Semi-Major and Semi-Minor Axis | Geospatial | 4 |
+
+Coordinate System Axis and its x-Axis, y-Axis and z-Axis subclasses stay in Information Entity. The extract contains the Earth-Centered Earth-Fixed Coordinate System (ECEF) and preserves its definition of the directions specified by those axes.
 
 Pitch Axis, Roll Axis and Yaw Axis stay in Geospatial because the corresponding Orientation definitions in Quality refer to them.
 

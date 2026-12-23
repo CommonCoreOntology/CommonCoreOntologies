@@ -268,22 +268,6 @@ cco:ont00000125 rdf:type owl:Class ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
 
 
-###  https://www.commoncoreontologies.org/ont00000161
-cco:ont00000161 rdf:type owl:Class ;
-                 rdfs:subClassOf obo:BFO_0000026 ;
-                 rdfs:label "Coordinate System Axis"@en ;
-                 skos:definition "A One-Dimensional Spatial Region defined by a Coordinate System for the purpose of identifying the position of entities along one dimension of the Coordinate System's spatial framework."@en ;
-                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
-
-
-###  https://www.commoncoreontologies.org/ont00000163
-cco:ont00000163 rdf:type owl:Class ;
-                 rdfs:subClassOf cco:ont00000161 ;
-                 rdfs:label "z-Axis"@en ;
-                 skos:definition "A Coordinate System Axis designated by the variable 'z'."@en ;
-                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
-
-
 ###  https://www.commoncoreontologies.org/ont00000170
 cco:ont00000170 rdf:type owl:Class ;
                  rdfs:subClassOf obo:BFO_0000018 ,
@@ -335,6 +319,14 @@ cco:ont00000207 rdf:type owl:Class ;
                                                             ]
                                                           )
                                      ] ;
+                 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000210 ;
+                                   owl:someValuesFrom obo:BFO_0000026
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000210 ;
+                                   owl:allValuesFrom obo:BFO_0000026
+                                 ] ;
                  rdfs:label "One-Dimensional Geospatial Boundary"@en ;
                  skos:definition "A Fiat Line that is a boundary of some Geospatial Region."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
@@ -372,14 +364,6 @@ cco:ont00000358 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00001130 ;
                  rdfs:label "Geospatial Region Bounding Box"@en ;
                  skos:definition "A Geospatial Polygon that is a boundary of some Geospatial Region that has another Geospatial Region as a non-tangential proper part."@en ;
-                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
-
-
-###  https://www.commoncoreontologies.org/ont00000365
-cco:ont00000365 rdf:type owl:Class ;
-                 rdfs:subClassOf cco:ont00000161 ;
-                 rdfs:label "x-Axis"@en ;
-                 skos:definition "A Coordinate System Axis designated by the variable 'x'."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
 
 
@@ -495,14 +479,6 @@ cco:ont00000794 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000207 ;
                  rdfs:label "Geospatial Ellipse"@en ;
                  skos:definition "A One-Dimensional Geospatial Boundary that is formed by following a symmetric arc between four vertices which are connected to the center point of the ellipse via a straight line."@en ;
-                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
-
-
-###  https://www.commoncoreontologies.org/ont00000801
-cco:ont00000801 rdf:type owl:Class ;
-                 rdfs:subClassOf cco:ont00000161 ;
-                 rdfs:label "y-Axis"@en ;
-                 skos:definition "A Coordinate System Axis designated by the variable 'y'."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
 
 
@@ -662,15 +638,27 @@ cco:ont00002094 rdf:type owl:Class ;
     rdfs:label "Two-Dimensional Geospatial Boundary"@en ;
     skos:prefLabel "Two-Dimensional Geospatial Boundary"@en ;
     skos:definition "A two-dimensional Continuant Fiat Boundary that is a boundary of some Geospatial Site."@en ;
-    cco:ont00001754 "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en ;
-    dcterms:bibliographicCitation "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en ;
+    cco:ont00001754 "Rabenberg, M. and Ceusters, W. (2024). Fiat Surfaces in the Basic Formal Ontology. Formal Ontology in Information Systems (FOIS 2024), pp. 268–282. Discussion of sites and continuant fiat boundaries occupying two-dimensional spatial regions. https://doi.org/10.3233/FAIA241313"@en ;
+    dcterms:bibliographicCitation "Rabenberg, M. and Ceusters, W. (2024). Fiat Surfaces in the Basic Formal Ontology. Formal Ontology in Information Systems (FOIS 2024), pp. 268–282. Discussion of sites and continuant fiat boundaries occupying two-dimensional spatial regions. https://doi.org/10.3233/FAIA241313"@en ;
     cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
 
 [ rdf:type owl:Axiom ;
   owl:annotatedSource cco:ont00002094 ;
   owl:annotatedProperty skos:definition ;
   owl:annotatedTarget "A two-dimensional Continuant Fiat Boundary that is a boundary of some Geospatial Site."@en ;
-  dcterms:bibliographicCitation "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en
+  dcterms:bibliographicCitation "Rabenberg, M. and Ceusters, W. (2024). Fiat Surfaces in the Basic Formal Ontology. Formal Ontology in Information Systems (FOIS 2024), pp. 268–282. Discussion of sites and continuant fiat boundaries occupying two-dimensional spatial regions. https://doi.org/10.3233/FAIA241313"@en
+] .
+
+
+###  A Fiat Surface that bounds a Geospatial Site is a Two-Dimensional Geospatial Boundary.
+[ rdf:type owl:Class ;
+  owl:intersectionOf ( obo:BFO_0000146
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty cco:ont00002093 ;
+                         owl:someValuesFrom cco:ont00000472
+                       ]
+                     ) ;
+  rdfs:subClassOf cco:ont00002094
 ] .
 
 

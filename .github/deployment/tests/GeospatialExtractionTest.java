@@ -27,12 +27,16 @@ public final class GeospatialExtractionTest {
         218, 17, 911, 221);                                  // major, minor and semi-axes
     private static final Set<OWLNamedIndividual> MOVED_SYSTEMS =
         individuals(1648, 1398, 1660, 1581, 1582, 1630, 1584);
-    private static final Set<OWLClass> RETAINED_AXES = classes(1035, 1106, 393); // pitch, roll, yaw
+    private static final Set<OWLClass> RETAINED_AXES = classes(
+        1035, 1106, 393,     // pitch, roll, yaw
+        161, 365, 801, 163); // Coordinate System Axis, x, y, z
+    private static final IRI EXTENSION = IRI.create("https://www.commoncoreontologies.org/GeospatialExtensionOntology");
 
     private record Link(OWLEntity subject, OWLEntity target) {}
     private record Model(Set<OWLClass> classes, Set<OWLNamedIndividual> individuals,
                          Set<OWLObjectProperty> properties, Set<OWLLogicalAxiom> axioms,
-                         Set<Link> hierarchy, Set<Link> types, Set<Link> propertyLinks) {}
+                         Set<Link> hierarchy, Set<Link> types, Set<Link> propertyLinks,
+                         Set<OWLAnnotationAssertionAxiom> records) {}
 
     private static void require(boolean ok, String message) {
         if (!ok) throw new AssertionError(message);
@@ -44,12 +48,34 @@ public final class GeospatialExtractionTest {
             return (OWLReasonerFactory) Class.forName("org.semanticweb.HermiT.Reasoner$ReasonerFactory").getDeclaredConstructor().newInstance();
         }
     }
+    // Logical axioms alone cannot detect stale text copied from an earlier core.
+    private static Set<OWLAnnotationAssertionAxiom> records(OWLOntology o) {
+        Set<OWLEntity> moved = new HashSet<>(MOVED_CLASSES);
+        moved.addAll(MOVED_SYSTEMS);
+        Set<OWLAnnotationAssertionAxiom> result = new HashSet<>();
+        for (OWLEntity term : moved) result.addAll(o.getAnnotationAssertionAxioms(term.getIRI()));
+        return result;
+    }
+    private static void compareRecords(Model before, Model reduced, Model restored) {
+        require(reduced.records().isEmpty(), "Transferred annotations remain in the reduced core.");
+        Set<OWLAnnotationAssertionAxiom> expected = new HashSet<>();
+        Set<OWLAnnotationSubject> curated = new HashSet<>();
+        for (OWLAnnotationAssertionAxiom a : before.records()) {
+            if (a.getProperty().getIRI().equals(iri(1760))) {
+                require(curated.add(a.getSubject()), "Duplicate source curation for " + a.getSubject());
+                expected.add(DF.getOWLAnnotationAssertionAxiom(a.getProperty(), a.getSubject(), EXTENSION,
+                    a.getAnnotations()));
+            } else expected.add(a);
+        }
+        require(curated.size() == 27, "Expected one curation annotation per transferred term.");
+        same("Restored term annotations", expected, restored.records());
+    }
     private static Model classify(String path, String stage) throws Exception {
         OWLOntology o = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(path));
         require(o.getImportsDeclarations().isEmpty(), stage + " has unresolved imports. Merge the import closure first.");
         Set<OWLClass> cs = new HashSet<>(o.getClassesInSignature());
         cs.removeIf(c -> c.isOWLThing() || c.isOWLNothing());
-        require(cs.containsAll(RETAINED_AXES), stage + " must include Pitch Axis, Roll Axis and Yaw Axis.");
+        require(cs.containsAll(RETAINED_AXES), stage + " is missing an orientation or coordinate system axis.");
         Set<Link> hierarchy = new HashSet<>(), types = new HashSet<>(), properties = new HashSet<>();
         OWLReasoner r = factory().createReasoner(o);
         try {
@@ -75,7 +101,7 @@ public final class GeospatialExtractionTest {
             System.out.printf("%s  %d classes, %d individuals, %d class links, %d types, %d property links%n",
                 stage, cs.size(), o.getIndividualsInSignature().size(), hierarchy.size(), types.size(), properties.size());
             return new Model(cs, o.getIndividualsInSignature(), o.getObjectPropertiesInSignature(),
-                o.getLogicalAxioms(), hierarchy, types, properties);
+                o.getLogicalAxioms(), hierarchy, types, properties, records(o));
         } finally {
             r.dispose();
         }
@@ -111,8 +137,11 @@ public final class GeospatialExtractionTest {
             "Expected all seven named spatial reference individuals in the original.");
         Set<OWLEntity> moved = new HashSet<>(MOVED_CLASSES);
         moved.addAll(MOVED_SYSTEMS);
-        compare(before, classify(args[1], "Reduced"), moved, "Reduced");
-        compare(before, classify(args[2], "Restored"), Set.of(), "Restored");
+        Model reduced = classify(args[1], "Reduced");
+        Model restored = classify(args[2], "Restored");
+        compare(before, reduced, moved, "Reduced");
+        compare(before, restored, Set.of(), "Restored");
+        compareRecords(before, reduced, restored);
         System.out.println("PASS 27-term geospatial extraction.");
     }
 }
