@@ -1,0 +1,305 @@
+@prefix : <https://www.commoncoreontologies.org/GeospatialExtensionOntology/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+<https://www.commoncoreontologies.org/GeospatialExtensionOntology> rdf:type owl:Ontology ;
+    owl:versionIRI <https://www.commoncoreontologies.org/2026-12-22/GeospatialExtensionOntology> ;
+    owl:imports <https://www.commoncoreontologies.org/AgentOntology> ,
+                <https://www.commoncoreontologies.org/GeospatialOntology> ,
+                <https://www.commoncoreontologies.org/InformationEntityOntology> ;
+    dcterms:license "BSD 3-Clause: https://github.com/CommonCoreOntology/CommonCoreOntologies/blob/master/LICENSE"@en ;
+    dcterms:rights "CUBRC Inc., see full license."@en ;
+    rdfs:label "Geospatial Extension Ontology"@en ;
+    dcterms:description "An optional CCO extract covering administrative regions, settlement and land use, named spatial reference systems and specialized axes."@en ;
+    owl:versionInfo "Version 3.0-dev"@en .
+
+#################################################################
+#    Administrative Regions
+#################################################################
+
+###  https://www.commoncoreontologies.org/ont00000887
+cco:ont00000887 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000460 ;
+                 rdfs:label "City"@en ;
+                 skos:definition "A Local Administrative Region in which a relatively large human population permanently resides; is designated as a city based on a particular administrative, legal, or historical status; and which delimits a local Government that typically oversees the provision of systems for sanitation, utilities, land usage, housing, and transportation."@en ;
+                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=City&oldid=1062635325"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000934
+cco:ont00000934 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000126 ;
+                 rdfs:label "Constituent State"@en ;
+                 skos:altLabel "State"@en ;
+                 skos:definition "A First-Order Administrative Region that is part of a Country and delimits a centralized regional Government that holds constitutionally-defined administrative jurisdiction over the defined geographic territory that bounds the State."@en ;
+                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Constituent_state&oldid=1063662102"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00001164
+cco:ont00001164 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001152 ;
+                 rdfs:label "County"@en ;
+                 skos:definition "A Government Domain that is part of either a First-Order or Second-Order Administrative Region."@en ;
+                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=County&oldid=1062817834"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000126
+cco:ont00000126 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001152 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000176 ;
+                                   owl:someValuesFrom cco:ont00000139
+                                 ] ;
+                 rdfs:label "First-Order Administrative Region"@en ;
+                 skos:definition "A Government Domain that is a primary administrative division of a Country."@en ;
+                 skos:example "a state in the United States" ;
+                 cco:ont00001754 "http://www.geonames.org/export/codes.html" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000473
+cco:ont00000473 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001152 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000176 ;
+                                   owl:someValuesFrom cco:ont00000134
+                                 ] ;
+                 rdfs:label "Fourth-Order Administrative Region"@en ;
+                 skos:definition "A Government Domain that is a subdivision of a Third-Order Administrative Region."@en ;
+                 cco:ont00001754 "http://www.geonames.org/export/codes.html" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000460
+cco:ont00000460 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001152 ;
+                 rdfs:label "Local Administrative Region"@en ;
+                 skos:altLabel "Locality"@en ;
+                 skos:definition "A Government Domain that delimits a local Government."@en ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000046
+cco:ont00000046 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000126 ;
+                 rdfs:label "Province"@en ;
+                 skos:definition "A First-Order Administrative Region that is part of a Country and delimits the authority of a magistrate who holds constitutionally-defined administrative jurisdiction over the defined geographic territory that bounds the Province."@en ;
+                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Province&oldid=1062496131"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000405
+cco:ont00000405 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001152 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000176 ;
+                                   owl:someValuesFrom cco:ont00000126
+                                 ] ;
+                 rdfs:label "Second-Order Administrative Region"@en ;
+                 skos:definition "A Government Domain that is a subdivision of a First-Order Administrative Region."@en ;
+                 cco:ont00001754 "http://www.geonames.org/export/codes.html" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000134
+cco:ont00000134 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001152 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000176 ;
+                                   owl:someValuesFrom cco:ont00000405
+                                 ] ;
+                 rdfs:label "Third-Order Administrative Region"@en ;
+                 skos:definition "A Government Domain that is a subdivision of a Second-Order Administrative Region."@en ;
+                 cco:ont00001754 "http://www.geonames.org/export/codes.html" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000071
+cco:ont00000071 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000460 ;
+                 rdfs:label "Town"@en ;
+                 skos:definition "A Local Administrative Region in which a human population permanently resides that is typically larger than the population of a Village but smaller than that of a City; is designated as a town based on a particular administrative, legal, or historical status; and which delimits a local Government that typically exercises less power than that of a City Government."@en ;
+                 cco:ont00001754 "http://www.dictionary.com/browse/town" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000718
+cco:ont00000718 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000460 ;
+                 rdfs:label "Village"@en ;
+                 skos:definition "A Local Administrative Region in which a human population permanently resides that is typically larger than the population of a hamlet but smaller than that of a Town."@en ;
+                 cco:ont00001754 "http://www.merriam-webster.com/dictionary/village" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+#################################################################
+#    Land Use and Settlement
+#################################################################
+
+###  https://www.commoncoreontologies.org/ont00001037
+cco:ont00001037 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001197 ;
+                 rdfs:label "Constructed Feature"@en ;
+                 skos:definition "An Anthropogenic Feature that has been constructed by deliberate human effort."@en ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000489
+cco:ont00000489 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000224 ;
+                 rdfs:label "High Density Residential Area"@en ;
+                 skos:definition "A Populated Place which is characterized by densely contained multiple-unit living structures."@en ;
+                 cco:ont00001754 "Anderson et. al. A Land Use and Land Cover Classification System for use with Remote Sensor Data, Geological Survey Professional Paper 964" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000072
+cco:ont00000072 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000224 ;
+                 rdfs:label "Low Density Residential Area"@en ;
+                 skos:definition "A Populated Place where houses are on lots of more than one acre."@en ;
+                 cco:ont00001754 "Anderson et. al. A Land Use and Land Cover Classification System for use with Remote Sensor Data, Geological Survey Professional Paper 964" ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000400
+cco:ont00000400 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001197 ;
+                 rdfs:label "Park"@en ;
+                 skos:definition "An Anthropogenic Feature that is a bounded area of land, or water, usually in its natural or semi-natural (landscaped) state and set aside for some purpose, usually to do with recreation or conservation."@en ;
+                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Park&oldid=1061073992"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000224
+cco:ont00000224 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00001197 ;
+                 rdfs:label "Populated place"@en ;
+                 skos:definition "An Anthropogenic Feature at which people live or have lived."@en ;
+                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Human_settlement&oldid=1060418164"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+#################################################################
+#    Spatial Reference Catalog
+#################################################################
+
+###  https://www.commoncoreontologies.org/ont00001648
+cco:ont00001648 rdf:type owl:NamedIndividual ,
+                         cco:ont00000469 ,
+                         cco:ont00001351 ;
+                rdfs:label "Earth-Centered Earth-Fixed Coordinate System"@en ;
+                skos:altLabel "Conventional Terrestrial Coordinate System"@en ,
+                              "ECEF"@en ,
+                              "ECR"@en ,
+                              "Earth Centered Earth Fixed"@en ,
+                              "Earth Centered Rotational Coordinate System"@en ,
+                              "Earth-Centered Earth-Fixed"@en ,
+                              "Earth-Centered, Earth-Fixed"@en ;
+                skos:definition "A Geospatial and Cartesian Coordinate System that identifies positions using an x-axis, y-axis, and z-axis coordinate where the zero point is the center of the Earth, the z-Axis extends toward the North Pole but does not always coincide exactly with the Earth's Axis of Rotation, the x-Axis extends through the intersection of the Prime Meridian and the Equator, the y-Axis completes the right-handed system, and all three axes are fixed to the Earth such that they rotate along with the Earth."@en ;
+                cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Earth-centered,_Earth-fixed_coordinate_system&oldid=1062678600"^^xsd:anyURI ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00001398
+cco:ont00001398 rdf:type owl:NamedIndividual ,
+                         cco:ont00000469 ;
+                rdfs:label "Global Area Reference System"@en ;
+                cco:ont00001753 "GARS" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00001660
+cco:ont00001660 rdf:type owl:NamedIndividual ,
+                         cco:ont00000469 ;
+                skos:scopeNote "This global main field model provides magnetic field values for any location on Earth, e.g. for  navigational purposes (declination) or as a standard for core field subtraction for aeromagnetic surveys. An updated version is adopted by International Association of Geomagnetism and Aeronomy (IAGA) every 5 years)."@en ;
+                rdfs:label "International Geomagnetic Reference Field"@en ;
+                cco:ont00001754 "Alken, P., Thébault, E., Beggan, C.D. et al. International Geomagnetic Reference Field: the thirteenth generation. Earth Planets Space 73, 49 (2021). https://doi.org/10.1186/s40623-020-01288-x , https://www.iaga-aiga.org/" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00001581
+cco:ont00001581 rdf:type owl:NamedIndividual ,
+                         cco:ont00000469 ;
+                skos:scopeNote """The ITRS definition fulfills the following conditions:
+1. It is geocentric, the center of mass being defined for the whole earth, including oceans and atmosphere.
+2. The unit of length is the metre (SI). This scale is consistent with the TCG time coordinate for a geocentric local frame, in agreement with IAU and IUGG (1991) resolutions. This is obtained by appropriate relativistic modelling.
+3. Its orientation was initially given by the BIH orientation at 1984.0.
+4. The time evolution of the orientation is ensured by using a no-net-rotation condition with regards to horizontal tectonic motions over the whole earth.
+From: (https://www.iers.org/IERS/EN/Science/ITRS/ITRS.html)"""@en ;
+                rdfs:label "International Terrestrial Reference System"@en ;
+                cco:ont00001753 "ITRS" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00001582
+cco:ont00001582 rdf:type owl:NamedIndividual ,
+                         cco:ont00000469 ;
+                rdfs:label "Universal Transverse Mercator Reference System"@en ;
+                cco:ont00001753 "UTM" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00001630
+cco:ont00001630 rdf:type owl:NamedIndividual ,
+                         cco:ont00000469 ;
+                skos:scopeNote """\"WGS 84 is an Earth-centered, Earth-fixed terrestrial reference system and geodetic datum. WGS 84 is based on a consistent set of constants and model parameters that describe the Earth's size, shape, and gravity and geomagnetic fields. WGS 84 is the standard U.S. Department of Defense definition of a global reference system for geospatial information and is the reference system for the Global Positioning System (GPS). It is compatible with the International Terrestrial Reference System (ITRS).\"
+From: (http://www.unoosa.org/pdf/icg/2012/template/WGS_84.pdf)"""@en ;
+                rdfs:label "World Geodetic System 1984"@en ;
+                cco:ont00001753 "WGS 84" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00001584
+cco:ont00001584 rdf:type owl:NamedIndividual ,
+                         cco:ont00000469 ;
+                rdfs:label "World Geographic Reference System"@en ;
+                cco:ont00001753 "WGRS" ;
+                cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+#################################################################
+#    Specialized Geometry and Frames
+#################################################################
+
+###  https://www.commoncoreontologies.org/ont00000218
+cco:ont00000218 rdf:type owl:Class ;
+                 rdfs:subClassOf obo:BFO_0000026 ;
+                 rdfs:label "Major Axis"@en ;
+                 skos:definition "A One-Dimensional Spatial Region that is the longest line segment that connects two points on the edge of an Ellipse."@en ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000017
+cco:ont00000017 rdf:type owl:Class ;
+                 rdfs:subClassOf obo:BFO_0000026 ;
+                 rdfs:label "Minor Axis"@en ;
+                 skos:definition "A One-Dimensional Spatial Region that is the longest line segment perpendicular to the Major Axis that connects two points on the edge of an Ellipse."@en ;
+                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Semi-major_and_semi-minor_axes&oldid=1047911304"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000911
+cco:ont00000911 rdf:type owl:Class ;
+                 rdfs:subClassOf obo:BFO_0000026 ;
+                 rdfs:label "Semi-Major Axis"@en ;
+                 skos:definition "A One-Dimensional Spatial Region that is equal to half the length of the Major Axis of an Ellipse."@en ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00000221
+cco:ont00000221 rdf:type owl:Class ;
+                 rdfs:subClassOf obo:BFO_0000026 ;
+                 rdfs:label "Semi-Minor Axis"@en ;
+                 skos:definition "A One-Dimensional Spatial Region that is equal to half the length of the Minor Axis of an Ellipse."@en ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialExtensionOntology> .
