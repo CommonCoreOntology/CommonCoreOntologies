@@ -482,21 +482,17 @@ cco:ont00000117 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000118
 cco:ont00000118 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000965
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty obo:BFO_0000176 ;
-                                                             owl:someValuesFrom cco:ont00001045
-                                                           ]
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001942 ;
-                                                             owl:someValuesFrom cco:ont00000323
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000965 ;
+                rdfs:subClassOf cco:ont00000965 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000176 ;
+                                  owl:someValuesFrom cco:ont00001045
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001942 ;
+                                  owl:allValuesFrom cco:ont00000323
+                                ] ;
                 rdfs:label "Artifact Function Specification"@en ;
-                skos:definition "A Prescriptive Information Content Entity that prescribes some Material Artifact Function and which is part of some Material Artifact Model."@en ;
+                skos:definition "A Prescriptive Information Content Entity that is part of an Artifact Model and specifies what Artifact Function an artifact conforming to the model is to have."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
 
 
@@ -1059,17 +1055,13 @@ cco:ont00000289 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000292
 cco:ont00000292 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000686
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom cco:ont00000995
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000686 ;
+                rdfs:subClassOf cco:ont00000686 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom cco:ont00000995
+                                ] ;
                 rdfs:label "Artifact Identifier"@en ;
-                skos:definition "A Designative Information Content Entity which designates some Material Artifact."@en ;
+                skos:definition "A Designative Information Content Entity for identifying a Material Artifact."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
 
 
@@ -1213,10 +1205,12 @@ cco:ont00000319 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000965 ,
                                 [ rdf:type owl:Restriction ;
                                   owl:onProperty cco:ont00001942 ;
-                                  owl:someValuesFrom cco:ont00000995
+                                  owl:allValuesFrom [ rdf:type owl:Class ;
+                                                      owl:unionOf ( cco:ont00000995 obo:BFO_0000015 )
+                                                    ]
                                 ] ;
                 rdfs:label "Artifact Design"@en ;
-                skos:definition "A Prescriptive Information Content Entity that is a specification of an object, manifested by an agent, intended to accomplish goals, in a particular environment, using a set of primitive components, satisfying a set of requirements, subject to constraints."@en ;
+                skos:definition "A Prescriptive Information Content Entity that specifies the structure of a Material Artifact, a Process involving such an artifact, or both, to meet requirements and achieve a design goal under stated constraints."@en ;
                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Design&oldid=1063941625"^^xsd:anyURI ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
 
@@ -2027,17 +2021,13 @@ cco:ont00000571 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000575
 cco:ont00000575 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000965
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001942 ;
-                                                             owl:someValuesFrom obo:BFO_0000019
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000965 ;
+                rdfs:subClassOf cco:ont00000965 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001942 ;
+                                  owl:allValuesFrom obo:BFO_0000019
+                                ] ;
                 rdfs:label "Quality Specification"@en ;
-                skos:definition "A Prescriptive Information Content Entity that prescribes some Quality."@en ;
+                skos:definition "A Prescriptive Information Content Entity that specifies what Quality a bearer is to have."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
 
 
@@ -3818,7 +3808,7 @@ cco:ont00001044 rdf:type owl:Class ;
 cco:ont00001045 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000319 ;
                 rdfs:label "Artifact Model"@en ;
-                skos:definition "A Prescriptive Information Content Entity that prescribes a common set of Functions and Qualities to inhere in a set of artifact instances."@en ;
+                skos:definition "An Artifact Design that specifies the Functions and Qualities that Material Artifacts conforming to the design are to have in common."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
 
 
@@ -4059,17 +4049,13 @@ cco:ont00001100 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001103
 cco:ont00001103 rdf:type owl:Class ;
-                owl:equivalentClass [ owl:intersectionOf ( cco:ont00000686
-                                                           [ rdf:type owl:Restriction ;
-                                                             owl:onProperty cco:ont00001916 ;
-                                                             owl:someValuesFrom cco:ont00001045
-                                                           ]
-                                                         ) ;
-                                      rdf:type owl:Class
-                                    ] ;
-                rdfs:subClassOf cco:ont00000686 ;
+                rdfs:subClassOf cco:ont00000686 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001916 ;
+                                  owl:allValuesFrom cco:ont00001045
+                                ] ;
                 rdfs:label "Artifact Model Name"@en ;
-                skos:definition "A Designative Information Content Entity that designates some Material Artifact Model."@en ;
+                skos:definition "A Designative Information Content Entity for identifying an Artifact Model."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
 
 
@@ -4837,7 +4823,7 @@ cco:ont00001303 rdf:type owl:Class ;
 cco:ont00001304 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000575 ;
                 rdfs:label "Dimension Specification"@en ;
-                skos:definition "An Quality Specification that prescribes some Size Quality."@en ;
+                skos:definition "A Quality Specification that specifies what Size Quality a bearer is to have."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
 
 
@@ -5183,6 +5169,54 @@ cco:ont00002079 rdf:type owl:Class ;
                 rdfs:label "Communication Transmission Artifact Function"@en ;
                 skos:definition "A Communication Artifact Function that is realized in a process of sending information."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/ArtifactOntology> .
+
+
+#################################################################
+#    Classification from linked individuals
+#################################################################
+
+# The inverse restrictions classify the source of an existing link.
+# They do not require a link in either direction.
+
+# Material Artifact
+cco:ont00000995 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00000292
+] .
+
+# Artifact Model
+cco:ont00001045 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001879 ;
+    owl:allValuesFrom cco:ont00001103
+] .
+
+# Quality
+obo:BFO_0000019 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001920 ;
+    owl:allValuesFrom cco:ont00000575
+] .
+
+# If a prescriber of an Artifact Function is part of an Artifact Model,
+# classify it as an Artifact Function Specification. Prescribing the
+# function alone does not establish that the prescriber is part of a model.
+cco:ont00000323 rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty cco:ont00001920 ;
+    owl:allValuesFrom [
+        rdf:type owl:Class ;
+        owl:unionOf (
+            [ rdf:type owl:Class ;
+              owl:complementOf [ rdf:type owl:Restriction ;
+                                 owl:onProperty obo:BFO_0000176 ;
+                                 owl:someValuesFrom cco:ont00001045 ]
+            ]
+            cco:ont00000118
+        )
+    ]
+] .
 
 
 ###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi

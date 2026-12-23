@@ -202,6 +202,16 @@ else
 		--fail-on-violation false || true
 endif
 
+# Run the ICE tests on a fresh source merge, independently of the release file.
+# A failed verification or entailment check stops the build.
+.PHONY: test-ice
+test-ice: $(combined-file) | $(config.REPORTS_DIR)
+	mkdir -p $(config.REPORTS_DIR)/ice
+	java -jar $(ROBOT_FILE) verify --input $(combined-file) \
+		--queries $(config.QUERIES_DIR)/ice-aboutness.sparql \
+		--output-dir $(config.REPORTS_DIR)/ice --fail-on-violation true
+	java -Xmx2g -cp $(ROBOT_FILE) .github/deployment/tests/IceAboutnessTest.java $(combined-file)
+
 # ----------------------------------------
 # Convenience query target
 #

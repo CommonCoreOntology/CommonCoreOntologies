@@ -147,7 +147,7 @@ cco:ont00001798 rdf:type owl:ObjectProperty ;
 cco:ont00001800 rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf cco:ont00001942 ;
                  owl:inverseOf cco:ont00001817 ;
-                 rdfs:domain cco:ont00001324 ;
+                 rdfs:domain cco:ont00000553 ;
                  rdfs:range obo:BFO_0000015 ;
                  rdfs:label "prohibits"@en ;
                  skos:definition "x prohibits y at t iff: x is an instance of Process Regulation at time t, and y is an instance of Process at time t, and x prescribes that some y must not occur."@en ;
@@ -160,7 +160,7 @@ cco:ont00001807 rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf cco:ont00001920 ;
                  owl:inverseOf cco:ont00001974 ;
                  rdfs:domain obo:BFO_0000015 ;
-                 rdfs:range cco:ont00001324 ;
+                 rdfs:range cco:ont00001224 ;
                  rdfs:label "is required by"@en ;
                  skos:definition "x is required by y =Def y requires x."@en ;
                  skos:scopeNote "Given a stronger temporal interpretation, this property may be asymmetric and irreflexive. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
@@ -195,7 +195,7 @@ cco:ont00001815 rdf:type owl:ObjectProperty ;
 cco:ont00001817 rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf cco:ont00001920 ;
                  rdfs:domain obo:BFO_0000015 ;
-                 rdfs:range cco:ont00001324 ;
+                 rdfs:range cco:ont00000553 ;
                  rdfs:label "is prohibited by"@en ;
                  skos:definition "x is prohibited by y =Def y prohibits x."@en ;
                  skos:scopeNote "Given a stronger temporal interpretation, this property may be asymmetric and irreflexive. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
@@ -316,7 +316,7 @@ cco:ont00001907 rdf:type owl:ObjectProperty .
 cco:ont00001910 rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf cco:ont00001942 ;
                  owl:inverseOf cco:ont00001998 ;
-                 rdfs:domain cco:ont00001324 ;
+                 rdfs:domain cco:ont00000751 ;
                  rdfs:range obo:BFO_0000015 ;
                  rdfs:label "permits"@en ;
                  skos:definition "x permits y at t iff: x is an instance of Process Regulation at time t, and y is an instance of Process at time t, and x prescribes that y may occur."@en ;
@@ -395,7 +395,7 @@ cco:ont00001954 rdf:type owl:ObjectProperty ;
 ###  https://www.commoncoreontologies.org/ont00001974
 cco:ont00001974 rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf cco:ont00001942 ;
-                 rdfs:domain cco:ont00001324 ;
+                 rdfs:domain cco:ont00001224 ;
                  rdfs:range obo:BFO_0000015 ;
                  rdfs:label "requires"@en ;
                  skos:definition "x requires y at t iff: x is an instance of Process Regulation at time t, and y is an instance of Process at time t, and x prescribes that some y must occur."@en ;
@@ -459,7 +459,7 @@ cco:ont00001993 rdf:type owl:ObjectProperty ;
 cco:ont00001998 rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf cco:ont00001920 ;
                  rdfs:domain obo:BFO_0000015 ;
-                 rdfs:range cco:ont00001324 ;
+                 rdfs:range cco:ont00000751 ;
                  rdfs:label "is permitted by"@en ;
                  skos:definition "x is permitted by y =Def y permits x."@en ;
                  skos:scopeNote "Given a stronger temporal interpretation, this property may be asymmetric and irreflexive. For more info please refer to https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/temporal%20extensions."@en ;
@@ -874,7 +874,7 @@ cco:ont00000473 rdf:type owl:Class ;
 cco:ont00000476 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000965 ;
                  rdfs:label "Objective"@en ;
-                 skos:definition "A Prescriptive Information Content Entity that prescribes some projected state that some Agent intends to achieve."@en ;
+                 skos:definition "A Prescriptive Information Content Entity that specifies a state of affairs an Agent intends to bring about."@en ;
                  cco:ont00001754 "http://en.wikipedia.org/wiki/Objective_(goal)" ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/AgentOntology> .
 
@@ -969,17 +969,13 @@ cco:ont00000551 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000553
 cco:ont00000553 rdf:type owl:Class ;
-                 owl:equivalentClass [ owl:intersectionOf ( cco:ont00001324
-                                                            [ rdf:type owl:Restriction ;
-                                                              owl:onProperty cco:ont00001800 ;
-                                                              owl:someValuesFrom obo:BFO_0000015
-                                                            ]
-                                                          ) ;
-                                       rdf:type owl:Class
-                                     ] ;
-                 rdfs:subClassOf cco:ont00001324 ;
+                 rdfs:subClassOf cco:ont00001324 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty cco:ont00001800 ;
+                                   owl:allValuesFrom obo:BFO_0000015
+                                 ] ;
                  rdfs:label "Process Prohibition"@en ;
-                 skos:definition "A Process Regulation that prohibits some Process."@en ;
+                 skos:definition "A Process Regulation that specifies what Process is prohibited."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/AgentOntology> .
 
 
@@ -1207,19 +1203,15 @@ cco:ont00000718 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000751
 cco:ont00000751 rdf:type owl:Class ;
-                 owl:equivalentClass [ owl:intersectionOf ( cco:ont00001324
-                                                            [ rdf:type owl:Restriction ;
-                                                              owl:onProperty cco:ont00001910 ;
-                                                              owl:someValuesFrom obo:BFO_0000015
-                                                            ]
-                                                          ) ;
-                                       rdf:type owl:Class
-                                     ] ;
-                 rdfs:subClassOf cco:ont00001324 ;
+                 rdfs:subClassOf cco:ont00001324 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty cco:ont00001910 ;
+                                   owl:allValuesFrom obo:BFO_0000015
+                                 ] ;
                  rdfs:label "Action Permission"@en ;
                  skos:altLabel "Authorization"@en ,
                                "License"@en ;
-                 skos:definition "A Process Regulation that permits some Process."@en ;
+                 skos:definition "A Process Regulation that specifies what Process is permitted."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/AgentOntology> .
 
 
@@ -1346,7 +1338,7 @@ cco:ont00000974 rdf:type owl:Class ;
                                    owl:someValuesFrom cco:ont00000476
                                  ] ;
                  rdfs:label "Plan"@en ;
-                 skos:definition "A Prescriptive Information Content Entity that prescribes some set of intended Intentional Acts through which some Agent expects to achieve some Objective."@en ;
+                 skos:definition "A Prescriptive Information Content Entity that has an Objective as a part and specifies the Intentional Acts by which an Agent expects to achieve that Objective."@en ;
                  cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Plan&oldid=1047320560"^^xsd:anyURI ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/AgentOntology> .
 
@@ -1545,19 +1537,15 @@ cco:ont00001212 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001224
 cco:ont00001224 rdf:type owl:Class ;
-                 owl:equivalentClass [ owl:intersectionOf ( cco:ont00001324
-                                                            [ rdf:type owl:Restriction ;
-                                                              owl:onProperty cco:ont00001974 ;
-                                                              owl:someValuesFrom obo:BFO_0000015
-                                                            ]
-                                                          ) ;
-                                       rdf:type owl:Class
-                                     ] ;
-                 rdfs:subClassOf cco:ont00001324 ;
+                 rdfs:subClassOf cco:ont00001324 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty cco:ont00001974 ;
+                                   owl:allValuesFrom obo:BFO_0000015
+                                 ] ;
                  rdfs:label "Process Requirement"@en ;
                  skos:altLabel "Duty"@en ,
                                "Obligation"@en ;
-                 skos:definition "A Process Regulation that requires some Process."@en ;
+                 skos:definition "A Process Regulation that specifies what Process is required."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/AgentOntology> .
 
 
@@ -1630,9 +1618,20 @@ cco:ont00001312 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00001324
 cco:ont00001324 rdf:type owl:Class ;
-                 rdfs:subClassOf cco:ont00000965 ;
+                 rdfs:subClassOf cco:ont00000965 ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty cco:ont00001816 ;
+                                   owl:someValuesFrom [ rdf:type owl:Class ;
+                                                        owl:intersectionOf ( obo:BFO_0000015
+                                                                             [ rdf:type owl:Restriction ;
+                                                                               owl:onProperty obo:BFO_0000055 ;
+                                                                               owl:someValuesFrom cco:ont00000187
+                                                                             ]
+                                                                           )
+                                                      ]
+                                 ] ;
                  rdfs:label "Process Regulation"@en ;
-                 skos:definition "A Prescriptive Information Content Entity that prescribes an Process as required, prohibited, or permitted, and is the output of an Process which realizes some Authority Role."@en ;
+                 skos:definition "A Prescriptive Information Content Entity that specifies which Processes are required, prohibited, or permitted and is the output of a Process that realizes an Authority Role."@en ;
                  skos:scopeNote "Although regulations often regulate processes which involve agents--as the regulating or regulated participant--it is unclear how causally active an agents need to be in those regulated processes. For example, it is not clear how causally active a human agent is in the process of a traffic light regulating the motion of a self-driving vehicle."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/AgentOntology> .
 
@@ -1673,6 +1672,13 @@ cco:ont00001379 rdf:type owl:Class ;
                  skos:definition "A Realizable Entity that inheres in a Material Entity in virtue of that Material Entity's capacity to realize it in some Planned Act."@en ;
                  cco:ont00001754 "Schlosser, Markus, \"Agency\", The Stanford Encyclopedia of Philosophy (Winter 2019 Edition), Edward N. Zalta (ed.), available at: https://plato.stanford.edu/archives/win2019/entries/agency/"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/AgentOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00002003
+cco:ont00002003 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                  owl:onProperty cco:ont00001808 ;
+                                  owl:someValuesFrom cco:ont00001262
+                                ] .
 
 
 ###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi

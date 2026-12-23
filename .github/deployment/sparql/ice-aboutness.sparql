@@ -1,0 +1,17 @@
+# ICE itself must not require an individual aboutness target. Subclasses may
+# legitimately add necessary existentials; HermiT checks inherited requirements.
+# Check direct restrictions and top-level intersection members on ICE. Leave
+# nested structural existentials and anonymous sufficient conditions alone.
+PREFIX cco: <https://www.commoncoreontologies.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?class ?property ?target WHERE {
+  VALUES ?class { cco:ont00000958 }
+  ?class (rdfs:subClassOf|owl:equivalentClass|^owl:equivalentClass) ?expression .
+  ?expression (owl:intersectionOf/rdf:rest*/rdf:first)? ?restriction .
+  ?restriction owl:onProperty ?property ; owl:someValuesFrom ?target .
+  ?property rdfs:subPropertyOf* cco:ont00001808 .
+}
+ORDER BY ?class ?property ?target
