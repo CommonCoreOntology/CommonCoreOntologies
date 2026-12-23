@@ -87,9 +87,21 @@ For more information about the governance of CCO, please navigate to the [Common
 - **Artifact Ontology**	- An ontology whose scope is the representation of artifacts that are common to multiple domains, along with their models, specifications, and functions.
 - **Extended Relation Ontology** - An ontology whose scope is the representation of the relations that hold between entities at the level of the mid-level Common Core Ontologies.
 
+## CCO extracts
+
+CCO maintains optional extracts in [src/cco-extracts](src/cco-extracts/README.md). The eleven modules are available independently. Load the extracts your application needs alongside a compatible CCO version.
+
+| Extract | Development file | Published file | August 13, 2026 snapshot |
+|---|---|---|---|
+| Barcode | [BarcodeOntology.ttl](src/cco-extracts/barcode/BarcodeOntology.ttl) | [Turtle](src/cco-iris/BarcodeOntology.ttl) | [Turtle](src/cco-iris/2026-08-13/BarcodeOntology.ttl) |
+| Familial Relations | [FamilialRelationsOntology.ttl](src/cco-extracts/familial-relations/FamilialRelationsOntology.ttl) | [Turtle](src/cco-iris/FamilialRelationsOntology.ttl) | [Turtle](src/cco-iris/2026-08-13/FamilialRelationsOntology.ttl) |
+| Modal Relations | [ModalRelationOntology.ttl](src/cco-extracts/modal-relations/ModalRelationOntology.ttl) | [Turtle](src/cco-iris/ModalRelationOntology.ttl) | [Turtle](src/cco-iris/2026-08-13/ModalRelationOntology.ttl) |
+
+The ontology and term IRIs remain unchanged. Update any direct references to development paths. See the [extract guide](src/cco-extracts/README.md) for local import mappings and the optional Modal Relations build. ARGO and Military Ranks remain independent candidates.
+
 ## The Contents of this Repository
 
-* **documentation** - This directory contains the ModalRelationOntology.ttl.
+* **documentation** - Contains contributor guidance, design patterns, user guides, and historical documentation.
 	* **archive** 
 		* **legacy documentation** - Contains documentation concerning previous versions of CCO, a list of obsoleted terms, changefiles for releases, as well as xlsx glossaries for each previous release. 
 		* **previous-versions** - Contains previous releases of CCO, beginning with version 1.3. 
@@ -102,7 +114,8 @@ For more information about the governance of CCO, please navigate to the [Common
 * **src**
 	* **cco-merged** - Contains the current CCO merged release file and an import file that is used to generate the merged CCO file. 
 	* **cco-modules** - Contains versions of the 11 CCO modules.
-	* **cco extensions** - Contains versions of CCO extensions maintained by the governance board, such as the Modal Relations Ontology. 
+	* **[cco-extracts](src/cco-extracts/)** - Optional ontologies maintained in this repository.
+	* **cco-iris** - Contains published ontology and term documents, including dated ontology snapshots.
 * **.github** 	- This directory contains files needed to support automated GitHub actions. 
 	* **deployment** 	
 		* **sparql** - Contains sparql files used in quality control checks during the development process. 

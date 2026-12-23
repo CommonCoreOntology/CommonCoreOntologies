@@ -5,7 +5,7 @@
 #   Phase 1 — BFO upstream diff
 #   Phase 2 — Module diff (develop vs master)
 #   Phase 3 — QC on 11 modules (consistency, OWL DL, SPARQL checks)
-#   Phase 4 — Build CCOM + MRO, validate both
+#   Phase 4 — Build and validate CCOM
 #   Phase 5 — Stamp version IRIs and versionInfo
 #
 # Manual steps after this script completes:
@@ -116,43 +116,30 @@ echo "  NOTE: Reports contain results for the last processed file."
 echo "        Open individual CSVs to review per-file violations."
 pause "Review QC reports in $ARTIFACTS/ and confirm all issues are acceptable."
 
-# ── PHASE 4: Build CCOM + MRO and validate ───────────────────────────────────
-phase "PHASE 4 — Build CCOM and MRO"
+# ── PHASE 4: Build and validate CCOM ─────────────────────────────────────────
+phase "PHASE 4 — Build and validate CCOM"
 
 echo "  [4a] Building CCOM..."
 make build-ccom VERSION="$VERSION" DATE="$DATE"
 
 echo ""
-echo "  [4b] Building MRO..."
-make build-mro VERSION="$VERSION" DATE="$DATE"
+echo "  Diff stats for CCOM against HEAD"
+git diff --stat HEAD -- src/cco-merged/CommonCoreOntologiesMerged.ttl
 
 echo ""
-echo "  Diff stats (generated files vs HEAD):"
-git diff --stat src/cco-merged/CommonCoreOntologiesMerged.ttl 2>/dev/null || true
-git diff --stat src/cco-extensions/ModalRelationOntology.ttl  2>/dev/null || true
-
-echo ""
-echo "  [4c] OWL 2 DL profile — CCOM..."
+echo "  [4b] OWL 2 DL profile — CCOM..."
 java -jar build/lib/robot.jar validate-profile \
     --profile DL \
     --input src/cco-merged/CommonCoreOntologiesMerged.ttl
 echo "  CCOM: OWL 2 DL PASS"
 
 echo ""
-echo "  [4d] OWL 2 DL profile — MRO..."
-java -jar build/lib/robot.jar validate-profile \
-    --profile DL \
-    --input src/cco-extensions/ModalRelationOntology.ttl
-echo "  MRO: OWL 2 DL PASS"
-
-echo ""
-echo "  [4e] Consistency check — CCOM..."
+echo "  [4c] Consistency check on the combined source modules..."
 make reason-combined
 
 qc_summary "src/cco-merged/CommonCoreOntologiesMerged.ttl" "CCOM"
-qc_summary "src/cco-extensions/ModalRelationOntology.ttl"  "MRO"
 
-pause "Review CCOM and MRO diffs and QC summaries above. Confirm builds are correct."
+pause "Review the CCOM diff and QC summary. Confirm the build is correct."
 
 # ── PHASE 5: Stamp version IRIs and versionInfo ───────────────────────────────
 phase "PHASE 5 — Stamp version IRIs and versionInfo (v${VERSION} / ${DATE})"
@@ -160,9 +147,8 @@ make stamp-version VERSION="$VERSION" DATE="$DATE"
 
 echo ""
 echo "  Files stamped:"
-git diff --stat src/cco-modules/ \
-    src/cco-merged/CommonCoreOntologiesMerged.ttl \
-    src/cco-extensions/ModalRelationOntology.ttl 2>/dev/null || true
+git diff --stat HEAD -- src/cco-modules/ \
+    src/cco-merged/CommonCoreOntologiesMerged.ttl
 
 pause "Confirm version stamping looks correct. This is the final state before commit."
 
