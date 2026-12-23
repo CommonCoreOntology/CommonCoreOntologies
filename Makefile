@@ -172,6 +172,15 @@ $(combined-file): $(DEV_FILES) $(BFO_LOCAL) $(ROBOT_FILE) | $(config.TEMP_DIR)
 .PHONY: build-combined
 build-combined: $(combined-file)
 
+# Check the coordinate-system hierarchy, legacy IRIs and deprecation records.
+# Set REQUIRE_983=1 to require both condition-chain removals before merging.
+REQUIRE_983 ?= 0
+.PHONY: test-geospatial-core
+test-geospatial-core: $(combined-file)
+	java -Xmx2g -cp "$(ROBOT_FILE)" .github/deployment/tests/GeospatialCoreTest.java "$(combined-file)" $(if $(filter 1,$(REQUIRE_983)),--require-983)
+
+test-combined: test-geospatial-core
+
 .PHONY: reason-combined
 reason-combined: $(combined-reasoned-file)
 

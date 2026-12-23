@@ -12,6 +12,10 @@
 #    Annotation properties
 #################################################################
 
+###  http://www.w3.org/2004/02/skos/core#changeNote
+<http://www.w3.org/2004/02/skos/core#changeNote> rdf:type owl:AnnotationProperty .
+
+
 ###  http://www.w3.org/2004/02/skos/core#definition
 <http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
 
@@ -30,6 +34,9 @@
 
 ###  https://www.commoncoreontologies.org/ont00000365
 <https://www.commoncoreontologies.org/ont00000365> rdf:type owl:Class ;
+                                                   owl:deprecated true ;
+                                                   rdfs:seeAlso <https://www.commoncoreontologies.org/ont00002103> ;
+                                                   <http://www.w3.org/2004/02/skos/core#changeNote> "Deprecated in CCO 3.0. This identifier denoted x-Axis as a one-dimensional spatial region. The new class denotes information content in a Spatial Reference System. Review existing assertions before using the new identifier."@en ;
                                                    rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000161> ;
                                                    rdfs:label "x-Axis"@en ;
                                                    <http://www.w3.org/2004/02/skos/core#definition> "A Coordinate System Axis designated by the variable 'x'."@en ;
