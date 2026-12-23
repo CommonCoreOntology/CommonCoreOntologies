@@ -123,7 +123,7 @@ cco:ont00000444 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000120 ;
                  rdfs:label "Measurement Unit of Energy"@en ;
                  skos:definition "A Measurement Unit that is used as a standard for measurement of the Amount of work that is available in an object."@en ;
-                 skos:example "ft-lbs, calorie, horsepower, kilowatt" ;
+                 skos:example "joule, erg, calorie" ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
 
@@ -141,8 +141,9 @@ cco:ont00000502 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000120 ;
                  rdfs:label "Measurement Unit of Area Moment of Inertia"@en ;
                  skos:altLabel "Measurement Unit of Second Area Moment"@en ;
-                 skos:definition "A Measurement Unit that is used as a standard for measurement of the distribution of Mass of an object with respect to an axis."@en ;
-                 skos:scopeNote "A measure of an object’s resistance to bending or deflection."@en ;
+                 skos:definition "A Measurement Unit that is used as a standard for measurement of the second moment of an area about an axis, calculated by integrating the squared perpendicular distance to the axis over the area."@en ;
+                 dcterms:bibliographicCitation "Baker, D. W. and Haynes, W. Engineering Statics: Open and Interactive, section 10.1.3, equation (10.1.3). Second moment of area about an axis."@en ;
+                 cco:ont00001754 "https://engineeringstatics.org/Chapter_10-integral-properties-of-shapes.html"^^xsd:anyURI ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
 
@@ -188,7 +189,9 @@ cco:ont00000770 rdf:type owl:Class ;
 cco:ont00000844 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000120 ;
                  rdfs:label "Measurement Unit of Temperature"@en ;
-                 skos:definition "A Measurement Unit that is used as a standard for measurement of the thermal energy in an object."@en ;
+                 skos:definition "A Measurement Unit that is used as a standard for measurement of temperature."@en ;
+                 dcterms:bibliographicCitation "National Institute of Standards and Technology, Kelvin: Thermodynamic Temperature."@en ;
+                 cco:ont00001754 "https://www.nist.gov/si-redefinition/kelvin/kelvin-thermodynamic-temperature"^^xsd:anyURI ;
                  skos:example "celsius, fahrenheit, kelvin" ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
@@ -197,7 +200,9 @@ cco:ont00000844 rdf:type owl:Class ;
 cco:ont00000852 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000120 ;
                  rdfs:label "Measurement Unit of Work"@en ;
-                 skos:definition "A Measurement Unit that is used as a standard for measurement of displacements of points to which Forces have been applied."@en ;
+                 skos:definition "A Measurement Unit that is used as a standard for measurement of work, calculated as the line integral of a force along the path of its point of application."@en ;
+                 dcterms:bibliographicCitation "OpenStax, University Physics Volume 1, section 7.1, Work."@en ;
+                 cco:ont00001754 "https://openstax.org/books/university-physics-volume-1/pages/7-1-work"^^xsd:anyURI ;
                  skos:example "joule, erg, kilowatt hour" ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
@@ -234,7 +239,6 @@ cco:ont00001004 rdf:type owl:Class ;
                  rdfs:subClassOf cco:ont00000120 ;
                  rdfs:label "Measurement Unit of Electromagnetic Force"@en ;
                  skos:definition "A Measurement Unit that is used as a standard for measurement of the electromagnetic force between electrically charged entities."@en ;
-                 skos:example "volt, ampere, coulomb" ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
 
@@ -292,6 +296,46 @@ cco:ont00001357 rdf:type owl:Class ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
 
+###  https://www.commoncoreontologies.org/ont00002097
+cco:ont00002097 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000120 ;
+                 rdfs:label "Measurement Unit of Electric Potential Difference"@en ;
+                 skos:definition "A Measurement Unit that is used as a standard for measurement of the electric potential difference between two points."@en ;
+                 dcterms:bibliographicCitation "National Institute of Standards and Technology, SI Units – Electric Current. See the definition of the volt."@en ;
+                 cco:ont00001754 "https://www.nist.gov/pml/owm/si-units-electric-current"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00002098
+cco:ont00002098 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000120 ;
+                 rdfs:label "Measurement Unit of Electric Current"@en ;
+                 skos:definition "A Measurement Unit that is used as a standard for measurement of the rate of flow of electric charge through a surface."@en ;
+                 dcterms:bibliographicCitation "OpenStax. University Physics Volume 2, section 9.1, Electrical Current. Charge passing through a cross section per unit time."@en ;
+                 cco:ont00001754 "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00002099
+cco:ont00002099 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000120 ;
+                 rdfs:label "Measurement Unit of Apparent Power"@en ;
+                 skos:definition "A Measurement Unit that is used as a standard for measurement of apparent power, which in a single-phase circuit is the product of the root mean square voltage and the root mean square current."@en ;
+                 dcterms:bibliographicCitation "National Institute of Standards and Technology, Special Publication 1193, definition of apparent power."@en ;
+                 cco:ont00001754 "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1193.pdf"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
+
+
+###  https://www.commoncoreontologies.org/ont00002100
+cco:ont00002100 rdf:type owl:Class ;
+                 rdfs:subClassOf cco:ont00000120 ;
+                 rdfs:label "Measurement Unit of Antenna Gain"@en ;
+                 skos:definition "A Measurement Unit that is used as a standard for expressing the gain of an antenna in a specified direction relative to a reference antenna."@en ;
+                 dcterms:bibliographicCitation "International Telecommunication Union. Radio Regulations, No. 1.160, gain of an antenna, reproduced in Report ITU-R BT.2140-5 (2012). Direction and choice of reference antenna."@en ;
+                 cco:ont00001754 "https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2140-5-2012-PDF-E.pdf#page=243"^^xsd:anyURI ;
+                 cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
+
+
 #################################################################
 #    Individuals
 #################################################################
@@ -319,7 +363,6 @@ cco:ont00001390 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001391
 cco:ont00001391 rdf:type owl:NamedIndividual ,
-                          cco:ont00000229 ,
                           cco:ont00000444 ,
                           cco:ont00000852 ;
                  rdfs:label "Erg Measurement Unit"@en ;
@@ -494,7 +537,7 @@ cco:ont00001445 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001450
 cco:ont00001450 rdf:type owl:NamedIndividual ,
-                          cco:ont00001004 ;
+                          cco:ont00002097 ;
                  rdfs:label "Volt Measurement Unit"@en ;
                  skos:altLabel "V"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
@@ -502,7 +545,7 @@ cco:ont00001450 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001451
 cco:ont00001451 rdf:type owl:NamedIndividual ,
-                          cco:ont00001004 ;
+                          cco:ont00002098 ;
                  rdfs:label "Milliampere Measurement Unit"@en ;
                  skos:altLabel "mA"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
@@ -693,18 +736,19 @@ cco:ont00001499 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001502
 cco:ont00001502 rdf:type owl:NamedIndividual ,
-                          cco:ont00000229 ;
+                          cco:ont00002100 ;
                  dcterms:contributor "Donna Jones" ,
                                      "Olivia Hobai" ;
                  rdfs:label "Decibel Isotropic Measurement Unit"@en ;
+                 skos:definition "A Measurement Unit of Antenna Gain that expresses gain in decibels relative to an isotropic radiator."@en ;
                  skos:altLabel "Decibels Over Isotropic"@en ,
                                "Decibels Over Isotropic Antenna"@en ,
                                "Decibels Relative to Isotrope"@en ,
                                "Decibels Relative to Isotropic Radiator"@en ,
                                "Decibels Relative to an Isotropic Reference Antenna"@en ;
                  cco:ont00001740 "dBi" ;
-                 cco:ont00001754 "https://shopdelta.eu/dbi-power-gain-of-isotropic-antenna_l2_aid836.html"^^xsd:anyURI ,
-                                  "https://www.techtarget.com/whatis/definition/decibels-relative-to-isotropic-radiator-dBi"^^xsd:anyURI ;
+                 cco:ont00001754 "https://standards.nasa.gov/sites/default/files/standards/GSFC/A/0/GSFC-STD-87151A_Adm-Ext.pdf#page=67"^^xsd:anyURI ,
+                                  "https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1698-1-202305-I%21%21PDF-E.pdf#page=9"^^xsd:anyURI ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
 
@@ -870,7 +914,6 @@ cco:ont00001559 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001560
 cco:ont00001560 rdf:type owl:NamedIndividual ,
-                          cco:ont00000229 ,
                           cco:ont00000444 ,
                           cco:ont00000852 ;
                  rdfs:label "Calorie Measurement Unit"@en ;
@@ -880,9 +923,7 @@ cco:ont00001560 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001563
 cco:ont00001563 rdf:type owl:NamedIndividual ,
-                          cco:ont00000229 ,
-                          cco:ont00000444 ,
-                          cco:ont00000852 ;
+                          cco:ont00000229 ;
                  rdfs:label "Horsepower Measurement Unit"@en ;
                  skos:altLabel "hp"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
@@ -988,7 +1029,7 @@ cco:ont00001583 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001585
 cco:ont00001585 rdf:type owl:NamedIndividual ,
-                          cco:ont00000940 ;
+                          cco:ont00000120 ;
                  rdfs:label "Newton Second Per Kilogram Measurement Unit"@en ;
                  skos:altLabel "Ns/kg"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
@@ -997,8 +1038,10 @@ cco:ont00001585 rdf:type owl:NamedIndividual ,
 ###  https://www.commoncoreontologies.org/ont00001587
 cco:ont00001587 rdf:type owl:NamedIndividual ,
                           cco:ont00001090 ;
-                 rdfs:label "Bayre Measurement Unit"@en ;
-                 skos:altLabel "ba"@en ;
+                 rdfs:label "Barye Measurement Unit"@en ;
+                 skos:altLabel "Bayre Measurement Unit"@en ,
+                               "Ba"@en ,
+                               "ba"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
 
 
@@ -1090,7 +1133,7 @@ cco:ont00001612 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001613
 cco:ont00001613 rdf:type owl:NamedIndividual ,
-                          cco:ont00001004 ;
+                          cco:ont00002099 ;
                  rdfs:label "Kilovolt Ampere Measurement Unit"@en ;
                  skos:altLabel "kVA"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .
@@ -1192,7 +1235,6 @@ cco:ont00001651 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001653
 cco:ont00001653 rdf:type owl:NamedIndividual ,
-                          cco:ont00000229 ,
                           cco:ont00000444 ,
                           cco:ont00000852 ;
                  rdfs:label "Joule Measurement Unit"@en ;
@@ -1361,7 +1403,6 @@ cco:ont00001687 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001689
 cco:ont00001689 rdf:type owl:NamedIndividual ,
-                          cco:ont00000229 ,
                           cco:ont00000444 ,
                           cco:ont00000852 ;
                  rdfs:label "British Thermal Unit Measurement Unit"@en ;
@@ -1480,7 +1521,7 @@ cco:ont00001728 rdf:type owl:NamedIndividual ,
 
 ###  https://www.commoncoreontologies.org/ont00001729
 cco:ont00001729 rdf:type owl:NamedIndividual ,
-                          cco:ont00001004 ;
+                          cco:ont00002099 ;
                  rdfs:label "Volt Ampere Measurement Unit"@en ;
                  skos:altLabel "VA"@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/MeasurementUnitCatalogOntology> .

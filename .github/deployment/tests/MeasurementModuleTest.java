@@ -142,6 +142,9 @@ public final class MeasurementModuleTest {
             required.add(DF.getOWLNamedIndividual(code(n)));
         for (int n : new int[]{1738, 1740}) required.add(DF.getOWLAnnotationProperty(code(n)));
         require(required.size() == 170, "Expected the original 170 unit terms");
+        // Additional classes introduced after the lossless transfer.
+        for (int n : new int[]{2097, 2098, 2099, 2100})
+            require(required.add(DF.getOWLClass(code(n))), "Catalog class IRI collision " + n);
         return required;
     }
 
@@ -231,6 +234,7 @@ public final class MeasurementModuleTest {
             Set<OWLClass> unsat = r.getUnsatisfiableClasses().getEntitiesMinusBottom();
             require(unsat.isEmpty(), label + " unsatisfiable classes " + unsat);
             if (withCatalog) {
+                correctedUnits(root.getOWLOntologyManager().getOntology(CATALOG), r);
                 require(r.isEntailed(DF.getOWLClassAssertionAxiom(GENERIC, NEWTON)),
                         label + " does not recognize the catalog Newton as a Measurement Unit");
                 if (!id(root).equals(CATALOG)) {
@@ -251,6 +255,49 @@ public final class MeasurementModuleTest {
             r.dispose();
         }
         System.out.println("PASS " + label + " (OWL 2 DL, consistent, coherent, " + present.size() + " measurement terms)");
+    }
+
+    // Check direct assignments and the consequences of the entire import closure.
+    private static void checkUnit(OWLOntology catalog, OWLReasoner reasoner, int number, int... categories) {
+        OWLNamedIndividual unit = DF.getOWLNamedIndividual(code(number));
+        Set<OWLClassExpression> expected = new HashSet<>();
+        for (int n : categories) expected.add(DF.getOWLClass(code(n)));
+        Set<OWLClassExpression> asserted = new HashSet<>();
+        for (OWLClassAssertionAxiom ax : catalog.getClassAssertionAxioms(unit))
+            asserted.add(ax.getClassExpression());
+        same(expected, asserted, "Direct unit types " + number);
+
+        Set<OWLClass> kinds = new HashSet<>();
+        for (OWLEntity term : catalogTerms()) if (term.isOWLClass()) kinds.add(term.asOWLClass());
+        kinds.add(GENERIC);
+        Set<OWLClassExpression> inferred = new HashSet<>(reasoner.getTypes(unit, false).getFlattened());
+        inferred.retainAll(kinds);
+        expected.add(GENERIC);
+        same(expected, inferred, "Entailed unit types " + number);
+    }
+
+    private static void correctedUnits(OWLOntology catalog, OWLReasoner r) {
+        for (int n : new int[]{1391, 1560, 1653, 1689}) checkUnit(catalog, r, n, 444, 852);
+        checkUnit(catalog, r, 1563, 229);
+        checkUnit(catalog, r, 1450, 2097);
+        checkUnit(catalog, r, 1451, 2098);
+        for (int n : new int[]{1613, 1729}) checkUnit(catalog, r, n, 2099);
+        checkUnit(catalog, r, 1502, 2100);
+        checkUnit(catalog, r, 1585, 120);
+        checkUnit(catalog, r, 1587, 1090);
+        checkUnit(catalog, r, 1709, 502);
+        // Independent controls for power, force, impulse and momentum.
+        checkUnit(catalog, r, 1566, 229);
+        checkUnit(catalog, r, 1525, 497);
+        checkUnit(catalog, r, 1656, 1345);
+        checkUnit(catalog, r, 1528, 940);
+        require(catalog.containsAxiom(DF.getOWLAnnotationAssertionAxiom(DF.getRDFSLabel(),
+                code(1587), DF.getOWLLiteral("Barye Measurement Unit", "en"))), "Barye label");
+        for (int n : new int[]{2097, 2098, 2099, 2100}) {
+            OWLClass kind = DF.getOWLClass(code(n));
+            require(catalog.containsAxiom(DF.getOWLSubClassOfAxiom(kind, GENERIC)), "Missing unit parent " + n);
+        }
+        System.out.println("PASS 13 reviewed units and four controls, asserted and inferred");
     }
 
     private static OWLOntology merged(String path) throws Exception {
@@ -315,8 +362,8 @@ public final class MeasurementModuleTest {
         same(catalogTerms(), declarations, "Local catalog declarations");
         Set<IRI> restored = new HashSet<>(terms);
         restored.addAll(ownership(extracted, catalogTerms()));
-        require(restored.size() == 192 && extracted.getIndividualsInSignature().size() == 141,
-                "The 170 catalog terms and 22 measurement terms must be disjoint");
+        require(restored.size() == 196 && extracted.getIndividualsInSignature().size() == 141,
+                "The 174 catalog terms and 22 measurement terms must be disjoint");
         require(extracted.containsAxiom(DF.getOWLClassAssertionAxiom(DF.getOWLClass(code(497)), NEWTON)),
                 "The catalog must retain the Newton Measurement Unit as a unit of force");
         verify(extracted, "Direct Measurement Unit Catalog", restored, false);

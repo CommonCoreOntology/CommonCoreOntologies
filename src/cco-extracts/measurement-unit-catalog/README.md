@@ -1,6 +1,6 @@
 # Measurement Unit Catalog Ontology
 
-CCO maintains this optional extract in `src/cco-extracts/measurement-unit-catalog/`. The eleven modules can be used without the catalog. The ontology supplies 27 unit classes, 141 named individuals and the two SI annotation properties. The original 170 term IRIs and their axioms are retained. Only their curating ontology changes. No terms are deprecated.
+CCO maintains this optional extract in `src/cco-extracts/measurement-unit-catalog/`. The eleven modules can be used without the catalog. The ontology supplies 31 unit classes, 141 named individuals and two SI annotation properties. The original extraction preserved 170 identifiers and their axioms apart from the change of curator. The corrections below retain those identifiers and add four classes. No terms are deprecated.
 
 | Resource | Ontology IRI |
 |---|---|
@@ -25,8 +25,25 @@ Use the two development sources from the same checkout. The mapping file resolve
 
 ## Migration
 
-Applications that previously obtained named units through Units of Measure or AllCore must add the catalog import. Keep existing term IRIs. In queries filtered by `cco:ont00001760`, use the catalog IRI for the 170 transferred terms. [The inventory](terms.csv) lists those terms with labels and OWL types. The remaining 22 terms stay in Units of Measure.
+Applications that previously obtained named units through Units of Measure or AllCore must add the catalog import. Keep existing term IRIs. In queries filtered by `cco:ont00001760`, use the catalog IRI for the 170 transferred terms. [The inventory](terms.csv) lists all 174 catalog terms with labels and OWL types. The remaining 22 terms stay in Units of Measure.
+
+## Classification changes after extraction
+
+Queries that filter on the former classifications can return different results. All existing identifiers remain in use.
+
+| Unit | Current treatment |
+|---|---|
+| Joule, erg, calorie and British thermal unit | Energy and work. Power requires a rate. |
+| Horsepower | Power. A numerical conversion requires the horsepower convention. |
+| Volt and milliampere | Electric potential difference and electric current, respectively. |
+| Volt ampere and kilovolt ampere | Apparent power. A numerical value in VA alone does not determine active power in W. |
+| Decibel isotropic | Antenna gain relative to an isotropic radiator. |
+| Newton second per kilogram | Measurement Unit. Its dimension is length divided by time. The legacy record does not establish a more specific quantity kind. |
+| Barye | Pressure. The earlier spelling Bayre Measurement Unit remains a searchable alternative. |
+| Quartic meter | Area moment of inertia. The revised definition concerns the distribution of area about an axis. |
+
+The temperature and work definitions now distinguish temperature from thermal energy and work from displacement. The four new classes are direct subclasses of Measurement Unit. No disjointness or conversion rules are added. Use the [NIST conversion tables](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9) to distinguish conventions for the calorie, British thermal unit and horsepower.
 
 ## Release and maintenance
 
-Submit changes to this directory in the CCO repository. When packaging the catalog, include the [CCO license](LICENSE), a compatible CCO release and matching local import mappings. Regenerate the legacy term documents from the catalog, preserve historical identifiers and verify all resolver routes before distribution. This change leaves existing unit classifications in place. Unit corrections, external mappings and bundle generation have separate reviews.
+Submit changes to this directory in the CCO repository. When packaging the catalog, include the [CCO license](LICENSE), a compatible CCO release and matching local import mappings. Regenerate the legacy term documents from the catalog, preserve historical identifiers and verify all resolver routes before distribution. External mappings and bundle generation have separate reviews.
