@@ -5,7 +5,11 @@ import org.semanticweb.owlapi.model.*;
 import org.semanticweb.owlapi.reasoner.OWLReasoner;
 import org.semanticweb.owlapi.reasoner.OWLReasonerFactory;
 
-/** Run with ROBOT's classpath on the merged, import-free candidate ontology. */
+/**
+ * Run on a merged, import-free candidate with ROBOT on the classpath.
+ * Use --require-983 before merging. The standalone run can diagnose the two
+ * legacy property chains, but cannot certify integration while they remain.
+ */
 public final class GeospatialCoreTest {
     private static final String NS = "https://www.commoncoreontologies.org/";
     private static final OWLDataFactory DF = OWLManager.getOWLDataFactory();
@@ -43,18 +47,33 @@ public final class GeospatialCoreTest {
             return (OWLReasonerFactory) Class.forName("org.semanticweb.HermiT.Reasoner$ReasonerFactory").getDeclaredConstructor().newInstance();
         }
     }
+    private static boolean chain(OWLOntology o, String first, String second, String result) {
+        for (OWLSubPropertyChainOfAxiom ax : o.getAxioms(AxiomType.SUB_PROPERTY_CHAIN_OF)) {
+            if (ax.getSuperProperty().equals(prop(result))
+                    && ax.getPropertyChain().equals(List.of(prop(first), prop(second)))) return true;
+        }
+        return false;
+    }
     public static void main(String[] args) throws Exception {
-        if (args.length != 1) throw new IllegalArgumentException("Supply one merged CCO ontology.");
-        OWLOntology o = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(args[0]));
+        List<String> paths = new ArrayList<>(Arrays.asList(args));
+        boolean require983 = paths.remove("--require-983");
+        if (paths.size() != 1 || paths.get(0).startsWith("--"))
+            throw new IllegalArgumentException("Usage: GeospatialCoreTest.java <merged.owl> [--require-983]");
+        OWLOntology o = OWLManager.createOWLOntologyManager().loadOntologyFromOntologyDocument(new File(paths.get(0)));
         check(o.getImportsDeclarations().isEmpty(), "Use a merged ontology with the full import closure.");
         OWLObjectProperty assigns = prop("ont00002091"), relative = prop("ont00002092"), bounds = prop("ont00002093");
-        OWLClass surface = cls("ont00002094"), identifier = cls("ont00002095"), specification = cls("ont00002096");
-        for (OWLClass x : List.of(surface, identifier, specification))
+        OWLClass surface = cls("ont00002094"), identifier = cls("ont00002095");
+        OWLClass axis = cls("ont00000161"), xAxis = cls("ont00000365"), yAxis = cls("ont00000801"), zAxis = cls("ont00000163");
+        OWLClass performance = cls("ont00000127");
+        check(!o.containsEntityInSignature(iri("ont00002096")), "Retired Axis Specification remains in use.");
+        for (OWLClass x : List.of(surface, identifier, performance, axis, xAxis, yAxis, zAxis))
             check(o.getClassesInSignature().contains(x), "Missing class " + x);
-        for (OWLObjectProperty p : List.of(assigns, relative, bounds))
+        OWLObjectProperty partOf = prop("BFO_0000176"), designatedBy = prop("ont00001879");
+        for (OWLObjectProperty p : List.of(assigns, relative, bounds, partOf, designatedBy,
+                prop("ont00001980"), prop("ont00001884")))
             check(o.getObjectPropertiesInSignature().contains(p), "Missing property " + p);
         OWLClass site = cls("ont00000472"), line = cls("ont00000207"), government = cls("ont00001152");
-        OWLClass fiatLine = cls("BFO_0000142"), region = cls("BFO_0000006"), axis = cls("ont00000161");
+        OWLClass fiatLine = cls("BFO_0000142"), region = cls("BFO_0000006");
         OWLClass spatialReference = cls("ont00000275"), ice = cls("ont00000958"), designative = cls("ont00000686");
         OWLClass descriptive = cls("ont00000853"), prescriptive = cls("ont00000965");
         OWLObjectProperty about = prop("ont00001808"), designates = prop("ont00001916");
@@ -128,17 +147,53 @@ public final class GeospatialCoreTest {
             OWLClassExpression empty = no(some(designates, DF.getOWLThing()));
             check(reasoner.isSatisfiable(and(identifier, empty)) == reasoner.isSatisfiable(and(designative, empty)),
                 "The site identifier added its own existence requirement.");
-            entails(specification, ice);
-            excludes(specification, axis);
-            permits(specification, no(descriptive), no(prescriptive), no(designative));
-            permits(specification, some(about, axis), no(descriptive), no(prescriptive));
-            entails(and(specification, some(describes, axis)), descriptive);
-            entails(and(specification, some(prescribes, axis)), prescriptive);
-            entails(and(specification, some(designates, axis)), designative);
-            boolean mixed = reasoner.isSatisfiable(and(specification, some(describes, axis), some(prescribes, axis)));
-            check(mixed == reasoner.isSatisfiable(and(descriptive, prescriptive)),
-                "Axis specification and general ICE rules disagree on mixed use.");
-            System.out.println("PASS " + checks + " geospatial checks. Mixed axis description and prescription permitted = " + mixed);
+
+            // Either chain can classify a system containing a descriptive axis
+            // as a Performance Specification. Both must be absent for #983.
+            boolean forward = chain(o, "BFO_0000178", "ont00001982", "ont00001980");
+            boolean inverse = chain(o, "ont00001917", "BFO_0000176", "ont00001884");
+            check(forward == inverse, "Partial #983 correction. Remove both condition chains.");
+            check(!require983 || !forward, "BLOCKED on #983. Remove both condition chains before merging.");
+
+            entails(spatialReference, some(hasPart, axis));
+            permits(and(ice, some(partOf, spatialReference)), no(axis));
+            permits(axis, some(about, region), no(descriptive), no(prescriptive), no(designative));
+            permits(axis, some(designatedBy, designative), no(xAxis), no(yAxis), no(zAxis));
+            boolean mixedICE = reasoner.isSatisfiable(and(descriptive, prescriptive));
+            boolean mixedAxis = reasoner.isSatisfiable(and(axis, some(describes, region), some(prescribes, region)));
+            check(mixedAxis == mixedICE, "Axis and general ICE rules disagree on mixed use (#956).");
+
+            for (OWLClass a : List.of(axis, xAxis, yAxis, zAxis)) {
+                entails(a, ice);
+                entails(a, some(partOf, spatialReference));
+                excludes(a, region);
+                permits(a, no(descriptive), no(prescriptive), no(designative));
+                entails(and(a, some(prescribes, region)), prescriptive);
+                if (!a.equals(axis)) {
+                    entails(a, axis);
+                    entails(a, some(designatedBy, designative));
+                    for (OWLClass other : List.of(xAxis, yAxis, zAxis))
+                        if (!a.equals(other)) permits(a, no(other));
+                }
+                OWLClassExpression describing = and(a, some(describes, region));
+                OWLClassExpression system = and(spatialReference, some(hasPart, describing));
+                if (forward) {
+                    // With #956 the contradiction disappears, but the spurious
+                    // Performance Specification inference still needs #983.
+                    excludes(system, no(performance));
+                    if (mixedICE) entails(system, performance);
+                    else excludes(describing);
+                } else {
+                    entails(describing, descriptive);
+                    permits(system, no(performance));
+                }
+            }
+            if (forward)
+                System.out.println("BLOCKED on #983. " + checks + " standalone geospatial checks passed. "
+                    + "Both legacy condition chains remain.");
+            else
+                System.out.println("PASS " + checks + " geospatial checks. #983 chain removal verified. "
+                    + "Mixed axis description and prescription permitted = " + mixedAxis);
         } finally {
             reasoner.dispose();
         }

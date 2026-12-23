@@ -751,13 +751,17 @@ cco:ont00000263 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000275
 cco:ont00000275 rdf:type owl:Class ;
-                rdfs:subClassOf cco:ont00000398 ;
+                rdfs:subClassOf cco:ont00000398 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000178 ;
+                                  owl:someValuesFrom cco:ont00000161
+                                ] ;
                 skos:scopeNote "Note that, while reference systems and reference frames are treated as synonyms here, some people treat them as related but separate entities. See: http://www.ggos-portal.org/lang_en/GGOS-Portal/EN/Topics/GeodeticApplications/GeodeticReferenceSystemsAndFrames/GeodeticReferenceSystemsAndFrames.html"@en ;
                 rdfs:label "Spatial Reference System"@en ;
                 skos:altLabel "Coordinate System"@en ,
                               "Spatial Coordinate System"@en ,
                               "Spatial Reference Frame"@en ;
-                skos:definition "A Reference System that describes a set of standards for uniquely identifying the position of an entity or the direction of a vector within a defined spatial region by means of measurements along one or more Coordinate System Axes."@en ;
+                skos:definition "A Reference System that describes a set of standards for uniquely identifying the position of an entity or the direction of a vector within a defined spatial region by means of measurements expressed with respect to one or more Coordinate System Axes."@en ;
                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Coordinate_system&oldid=1060461397"^^xsd:anyURI ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -1539,7 +1543,7 @@ cco:ont00001351 rdf:type owl:Class ;
                 rdfs:subClassOf cco:ont00000275 ;
                 rdfs:label "Cartesian Coordinate System"@en ;
                 skos:altLabel "Rectangular Coordinate System"@en ;
-                skos:definition "A Spatial Reference System that identifies each point in an n-dimensional spatial region using an ordered n-tuple of signed coordinates measured in the same unit of length along mutually perpendicular Coordinate System Axes from a common origin."@en ;
+                skos:definition "A Spatial Reference System that identifies each point in an n-dimensional spatial region using an ordered n-tuple of signed coordinates measured in the same unit of length from a common origin along mutually perpendicular directions specified by the Coordinate System Axes."@en ;
                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Cartesian_coordinate_system&oldid=1058613323"^^xsd:anyURI ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
@@ -1791,6 +1795,90 @@ cco:ont00002045 rdf:type owl:Class ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
 
+###  https://www.commoncoreontologies.org/ont00000161
+cco:ont00000161 rdf:type owl:Class ;
+    rdfs:subClassOf cco:ont00000958 ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty obo:BFO_0000176 ;
+                      owl:someValuesFrom cco:ont00000275
+                    ] ;
+    rdfs:label "Coordinate System Axis"@en ;
+    skos:definition "An Information Content Entity that is part of a Spatial Reference System and specifies the direction in which the values of one coordinate increase."@en ;
+    cco:ont00001754 "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Coordinate system axes and the direction of increasing coordinate values. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Coordinate system axes and the direction of increasing coordinate values. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
+
+[ rdf:type owl:Axiom ;
+  owl:annotatedSource cco:ont00000161 ;
+  owl:annotatedProperty skos:definition ;
+  owl:annotatedTarget "An Information Content Entity that is part of a Spatial Reference System and specifies the direction in which the values of one coordinate increase."@en ;
+  dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Coordinate system axes and the direction of increasing coordinate values. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en
+] .
+
+
+###  https://www.commoncoreontologies.org/ont00000365
+cco:ont00000365 rdf:type owl:Class ;
+    rdfs:subClassOf cco:ont00000161 ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty cco:ont00001879 ;
+                      owl:someValuesFrom cco:ont00000686
+                    ] ;
+    rdfs:label "x-Axis"@en ;
+    skos:definition "A Coordinate System Axis designated by the symbol 'x' within a Spatial Reference System."@en ;
+    cco:ont00001754 "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of X for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of X for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
+
+[ rdf:type owl:Axiom ;
+  owl:annotatedSource cco:ont00000365 ;
+  owl:annotatedProperty skos:definition ;
+  owl:annotatedTarget "A Coordinate System Axis designated by the symbol 'x' within a Spatial Reference System."@en ;
+  dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of X for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en
+] .
+
+
+###  https://www.commoncoreontologies.org/ont00000801
+cco:ont00000801 rdf:type owl:Class ;
+    rdfs:subClassOf cco:ont00000161 ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty cco:ont00001879 ;
+                      owl:someValuesFrom cco:ont00000686
+                    ] ;
+    rdfs:label "y-Axis"@en ;
+    skos:definition "A Coordinate System Axis designated by the symbol 'y' within a Spatial Reference System."@en ;
+    cco:ont00001754 "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of Y for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of Y for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
+
+[ rdf:type owl:Axiom ;
+  owl:annotatedSource cco:ont00000801 ;
+  owl:annotatedProperty skos:definition ;
+  owl:annotatedTarget "A Coordinate System Axis designated by the symbol 'y' within a Spatial Reference System."@en ;
+  dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of Y for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en
+] .
+
+
+###  https://www.commoncoreontologies.org/ont00000163
+cco:ont00000163 rdf:type owl:Class ;
+    rdfs:subClassOf cco:ont00000161 ,
+                    [ rdf:type owl:Restriction ;
+                      owl:onProperty cco:ont00001879 ;
+                      owl:someValuesFrom cco:ont00000686
+                    ] ;
+    rdfs:label "z-Axis"@en ;
+    skos:definition "A Coordinate System Axis designated by the symbol 'z' within a Spatial Reference System."@en ;
+    cco:ont00001754 "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of Z for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of Z for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
+    cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
+
+[ rdf:type owl:Axiom ;
+  owl:annotatedSource cco:ont00000163 ;
+  owl:annotatedProperty skos:definition ;
+  owl:annotatedTarget "A Coordinate System Axis designated by the symbol 'z' within a Spatial Reference System."@en ;
+  dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), sections 10.4 and 10.5. Axis abbreviations and the use of Z for a geocentric axis. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en
+] .
+
+
 ###  https://www.commoncoreontologies.org/ont00002095
 cco:ont00002095 rdf:type owl:Class ;
     rdfs:subClassOf cco:ont00000686 ,
@@ -1810,24 +1898,6 @@ cco:ont00002095 rdf:type owl:Class ;
   owl:annotatedProperty skos:definition ;
   owl:annotatedTarget "A Designative Information Content Entity intended to designate only Geospatial Sites."@en ;
   dcterms:bibliographicCitation "International Organization for Standardization. ISO 19112:2019, Geographic information — Spatial referencing by geographic identifiers. Spatial references based on geographic identifiers. https://www.iso.org/standard/70742.html"@en
-] .
-
-
-###  https://www.commoncoreontologies.org/ont00002096
-cco:ont00002096 rdf:type owl:Class ;
-    rdfs:subClassOf cco:ont00000958 ;
-    rdfs:label "Coordinate System Axis Specification"@en ;
-    skos:prefLabel "Coordinate System Axis Specification"@en ;
-    skos:definition "An Information Content Entity that specifies the direction or orientation of a coordinate system axis."@en ;
-    cco:ont00001754 "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), section 10.4, Coordinate system axis. Axis direction as a defining attribute. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
-    dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), section 10.4, Coordinate system axis. Axis direction as a defining attribute. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en ;
-    cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
-
-[ rdf:type owl:Axiom ;
-  owl:annotatedSource cco:ont00002096 ;
-  owl:annotatedProperty skos:definition ;
-  owl:annotatedTarget "An Information Content Entity that specifies the direction or orientation of a coordinate system axis."@en ;
-  dcterms:bibliographicCitation "Open Geospatial Consortium. OGC Abstract Specification Topic 2, Referencing by coordinates Corrigendum (OGC 18-005r5), section 10.4, Coordinate system axis. Axis direction as a defining attribute. https://docs.ogc.org/as/18-005r5/18-005r5.html"@en
 ] .
 
 
@@ -2427,7 +2497,7 @@ cco:ont00001648 rdf:type owl:NamedIndividual ,
                               "Earth Centered Rotational Coordinate System"@en ,
                               "Earth-Centered Earth-Fixed"@en ,
                               "Earth-Centered, Earth-Fixed"@en ;
-                skos:definition "A Geospatial and Cartesian Coordinate System that identifies positions using an x-axis, y-axis, and z-axis coordinate where the zero point is the center of the Earth, the z-Axis extends toward the North Pole but does not always coincide exactly with the Earth's Axis of Rotation, the x-Axis extends through the intersection of the Prime Meridian and the Equator, the y-Axis completes the right-handed system, and all three axes are fixed to the Earth such that they rotate along with the Earth."@en ;
+                skos:definition "A Geospatial and Cartesian Coordinate System with its origin at the center of the Earth in which the x-Axis specifies the direction toward the intersection of the Prime Meridian and the Equator, the z-Axis specifies the direction toward the reference North Pole, and the y-Axis specifies the direction that completes a right-handed system fixed to the Earth."@en ;
                 cco:ont00001754 "https://en.wikipedia.org/w/index.php?title=Earth-centered,_Earth-fixed_coordinate_system&oldid=1062678600"^^xsd:anyURI ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/InformationEntityOntology> .
 
