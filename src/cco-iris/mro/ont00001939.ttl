@@ -1,0 +1,16 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001939 a owl:ObjectProperty ;
+    rdfs:label "is affiliated with"@en ;
+    rdfs:domain cco:ont00001017 ;
+    rdfs:range cco:ont00001017 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:ont00001977 ;
+    skos:definition "x is_affiliated_with y iff x and y are instances of Agent, such that they have any kind of social or business relationship."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001939.ttl a owl:Ontology .

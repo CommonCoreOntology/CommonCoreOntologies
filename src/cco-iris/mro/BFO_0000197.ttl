@@ -1,0 +1,22 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:BFO_0000197 a owl:ObjectProperty ;
+    rdfs:label "inheres in"@en ;
+    dc:identifier "051-BFO" ;
+    rdfs:domain obo:BFO_0000020 ;
+    rdfs:range [ a owl:Class ;
+            owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                        owl:complementOf obo:BFO_0000006 ] ) ] ;
+    rdfs:subPropertyOf mro:BFO_0000195 ;
+    skos:definition "b inheres in c =Def b is a specifically dependent continuant & c is an independent continuant that is not a spatial region & b specifically depends on c"@en ;
+    skos:example "A shape inheres in a shaped object; a mass inheres in a material entity"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:BFO_0000197.ttl a owl:Ontology .

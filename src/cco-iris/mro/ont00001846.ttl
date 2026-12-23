@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001846 a owl:ObjectProperty ;
+    rdfs:label "is organizational context of"@en ;
+    rdfs:domain cco:ont00001180 ;
+    rdfs:range obo:BFO_0000023 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:ont00001992 ;
+    skos:definition "x is_organizational_context_of y iff x is an instance of an Organization and y is an instance of a Role and z is an instance of a Person, such that z's affiliation with x is a prerequisite for z bearing y, or x ascribes y to the bearer of y."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001846.ttl a owl:Ontology .

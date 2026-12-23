@@ -1,0 +1,16 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001900 a owl:ObjectProperty ;
+    rdfs:label "is geospatial coordinate reference system of"@en ;
+    rdfs:domain cco:ont00000469 ;
+    rdfs:range cco:ont00000253 ;
+    rdfs:subPropertyOf mro:ont00001997 ;
+    owl:inverseOf mro:ont00001913 ;
+    skos:definition "x is_geospatial_coordinate_reference_system_of y iff y is an instance of Information Bearing Entity and x is an instance of Geospatial Coordinate Reference System, such that x describes the set of standards mentioned in y."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001900.ttl a owl:Ontology .

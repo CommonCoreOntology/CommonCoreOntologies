@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mro:ont00001773 a owl:DatatypeProperty ;
+    rdfs:label "has integer value"@en ;
+    rdfs:domain cco:ont00000253 ;
+    rdfs:range xsd:integer ;
+    owl:deprecated true ;
+    skos:changeNote "Deprecated because the property does not add semantic content beyond the use of an xsd:integer typed literal. Use a domain-specific datatype property with range xsd:integer where an integer-valued measurement, count, ordinal, identifier component, or other value is intended."@en ;
+    skos:definition "A data property that has as its range an integer value."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001773.ttl a owl:Ontology .

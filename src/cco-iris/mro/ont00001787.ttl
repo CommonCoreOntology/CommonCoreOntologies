@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001787 a owl:ObjectProperty ;
+    rdfs:label "agent in"@en ;
+    rdfs:domain cco:ont00001017 ;
+    rdfs:range obo:BFO_0000015 ;
+    rdfs:subPropertyOf mro:BFO_0000056 ;
+    owl:inverseOf mro:ont00001833 ;
+    skos:definition "x agent_in y iff y is an instance of Process and x is an instance of Agent, such that x is causally active in y."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001787.ttl a owl:Ontology .

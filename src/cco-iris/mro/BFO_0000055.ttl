@@ -1,0 +1,19 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:BFO_0000055 a owl:ObjectProperty ;
+    rdfs:label "realizes"@en ;
+    dc:identifier "059-BFO" ;
+    rdfs:domain obo:BFO_0000015 ;
+    rdfs:range obo:BFO_0000017 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    skos:definition "(Elucidation) realizes is a relation between a process b and realizable entity c such that c inheres in some d & for all t, if b has participant d then c exists & the type instantiated by b is correlated with the type instantiated by c"@en ;
+    skos:example "A balding process realizes a disposition to go bald; a studying process realizes a student role; a process of pumping blood realizes the pumping function of a heart"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:BFO_0000055.ttl a owl:Ontology .

@@ -1,0 +1,19 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001942 a owl:ObjectProperty ;
+    rdfs:label "prescribes"@en ;
+    rdfs:domain cco:ont00000965 ;
+    rdfs:range obo:BFO_0000001 ;
+    rdfs:subPropertyOf mro:ont00001808 ;
+    skos:definition "x prescribes y iff x is an instance of Information Content Entity and y is an instance of Entity, such that x serves as a rule or guide for y if y an Occurrent, or x serves as a model for y if y is a Continuant."@en ;
+    skos:example "A blueprint prescribes some artifact or facility by being a model for it.",
+        "A professional code of conduct prescribes some realizations of a profession (role) by giving rules for how the bearer should act in those realizations.",
+        "An operations plan prescribes an operation by enumerating the tasks that need to be performed in order to achieve the objectives of the operation." ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001942.ttl a owl:Ontology .

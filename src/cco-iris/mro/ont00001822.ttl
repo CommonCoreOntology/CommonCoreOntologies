@@ -1,0 +1,19 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001822 a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "interval equals"@en ;
+    rdfs:domain obo:BFO_0000202 ;
+    rdfs:range obo:BFO_0000202 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:propertyDisjointWith mro:ont00001862 ;
+    skos:definition "x interval_equals y iff x and y are both instances of Temporal Interval and there exist instances of Temporal Instant w and z such that w is the starting instant of both x and y and z is the ending instant of both x and y."@en ;
+    cco:ont00001754 "J. F. Allen and J. A. G. M. Koomen. Planning using a temporal world model. In Proceedings of the 8th International Joint Conference on Artificial Intelligence (IJCAI-1983)  pages 741–747. Available at: https://www.ijcai.org/Proceedings/83-2/Papers/036.pdf"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001822.ttl a owl:Ontology .

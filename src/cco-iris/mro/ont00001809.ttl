@@ -1,0 +1,19 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001809 a owl:ObjectProperty ;
+    rdfs:label "inheres in aggregate"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 ) ] ;
+    rdfs:range obo:BFO_0000027 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:ont00001836 ;
+    skos:definition "x inheres_in_aggregate y iff x is an instance of Specifically Dependent Continuant or Generically Dependent Continuant and y is an instance of Object Aggregate and y aggregate_bearer_of x."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001809.ttl a owl:Ontology .

@@ -1,0 +1,17 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001880 a owl:ObjectProperty ;
+    rdfs:label "capability of aggregate"@en ;
+    rdfs:domain cco:ont00001379 ;
+    rdfs:range obo:BFO_0000027 ;
+    rdfs:subPropertyOf mro:ont00001809 ;
+    owl:inverseOf mro:ont00001898 ;
+    skos:definition "x capability_of_aggregate y iff y is an instance of Object Aggregate and x is an instance of Agent Capability, such that x inheres in aggregate y."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001880.ttl a owl:Ontology .

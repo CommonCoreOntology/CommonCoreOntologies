@@ -1,0 +1,19 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:ont00001884 a owl:ObjectProperty ;
+    rdfs:label "condition described by"@en ;
+    rdfs:domain obo:BFO_0000001 ;
+    rdfs:range cco:ont00000127 ;
+    rdfs:subPropertyOf mro:ont00001801 ;
+    owl:inverseOf mro:ont00001980 ;
+    owl:propertyChainAxiom ( mro:ont00001917 mro:BFO_0000176 ) ;
+    skos:definition "x condition described by y =Def y describes condition x."@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:ont00001884.ttl a owl:Ontology .

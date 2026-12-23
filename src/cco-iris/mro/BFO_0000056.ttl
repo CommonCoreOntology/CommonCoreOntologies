@@ -1,0 +1,24 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix mro: <https://www.commoncoreontologies.org/mro/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mro:BFO_0000056 a owl:ObjectProperty ;
+    rdfs:label "participates in"@en ;
+    dc:identifier "250-BFO" ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( obo:BFO_0000020 obo:BFO_0000031 [ a owl:Class ;
+                        owl:intersectionOf ( obo:BFO_0000004 [ a owl:Class ;
+                                    owl:complementOf obo:BFO_0000006 ] ) ] ) ] ;
+    rdfs:range obo:BFO_0000015 ;
+    rdfs:subPropertyOf mro:mro00000001 ;
+    owl:inverseOf mro:BFO_0000057 ;
+    skos:definition "(Elucidation) participates in holds between some b that is either a specifically dependent continuant or generically dependent continuant or independent continuant that is not a spatial region & some process p such that b participates in p some way"@en ;
+    skos:scopeNote "Users that require more sophisticated representations of time are encouraged to import a temporal extension of BFO-Core provided by the BFO development team. See documentation for guidance: <https://github.com/BFO-ontology/BFO-2020/tree/master/src/owl/profiles/temporal%20extensions>"@en ;
+    cco:ont00001760 cco:ModalRelationOntology .
+
+mro:BFO_0000056.ttl a owl:Ontology .
