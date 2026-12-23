@@ -509,9 +509,18 @@ cco:ont00000784 rdf:type owl:Class ;
 
 ###  https://www.commoncoreontologies.org/ont00000787
 cco:ont00000787 rdf:type owl:Class ;
-                rdfs:subClassOf cco:ont00000967 ;
+                rdfs:subClassOf obo:BFO_0000145 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000195 ;
+                                  owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                  owl:onClass obo:BFO_0000004
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000195 ;
+                                  owl:someValuesFrom obo:BFO_0000040
+                                ] ;
                 rdfs:label "Altitude"@en ;
-                skos:definition "A Height that inheres in a Site that externally connects an Independent Continuant to either the surface of the Earth or the Earth's mean Sea Level."@en ;
+                skos:definition "A Relational Quality that specifically depends on the Earth and another Independent Continuant in virtue of the vertical position of a point of that continuant relative to the Earth."@en ;
                 cco:ont00001754 "International Organization for Standardization. 2019. Quantities and units -- Part 3: Space and time (ISO 80000-3:2019). International Organization for Standardization. Available at: https://www.iso.org/standard/64974.html."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/QualityOntology> .
 
