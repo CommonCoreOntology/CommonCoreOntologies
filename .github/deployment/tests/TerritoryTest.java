@@ -45,6 +45,9 @@ public final class TerritoryTest {
             check(r.isConsistent(), "Inconsistent ontology.");
             check(r.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(), "Unsatisfiable named class.");
 
+            check(!r.isSatisfiable(and(countryDomain, not(domain))),
+                  "A Domain of a Country must be a Government Domain.");
+
             // The inverse implications would classify a parcel of air or a municipality's territory as a whole territory.
             check(r.isSatisfiable(and(portion, inDomain, not(territory))),
                   "A portion located in a government domain need not constitute its material territory.");
