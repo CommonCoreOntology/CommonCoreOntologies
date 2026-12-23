@@ -32,6 +32,10 @@ dcterms:bibliographicCitation rdf:type owl:AnnotationProperty .
 dcterms:rights rdf:type owl:AnnotationProperty .
 
 
+###  http://www.w3.org/2004/02/skos/core#changeNote
+skos:changeNote rdf:type owl:AnnotationProperty .
+
+
 ###  https://www.commoncoreontologies.org/ont00001754
 cco:ont00001754 rdf:type owl:AnnotationProperty .
 
@@ -508,10 +512,26 @@ cco:ont00000784 rdf:type owl:Class ;
 
 
 ###  https://www.commoncoreontologies.org/ont00000787
-cco:ont00000787 rdf:type owl:Class ;
-                rdfs:subClassOf cco:ont00000967 ;
+cco:ont00000787 owl:deprecated true ;
+                rdfs:seeAlso cco:ont00002101 ;
+                skos:changeNote "Deprecated in CCO 3.0. This identifier denoted Altitude as the Height of a Site. The new Altitude class denotes a Relational Quality. Review existing assertions before using the new identifier."@en .
+
+
+###  https://www.commoncoreontologies.org/ont00002101
+cco:ont00002101 rdf:type owl:Class ;
+                rdfs:subClassOf obo:BFO_0000145 ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000195 ;
+                                  owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                  owl:onClass obo:BFO_0000004
+                                ] ,
+                                [ rdf:type owl:Restriction ;
+                                  owl:onProperty obo:BFO_0000195 ;
+                                  owl:someValuesFrom obo:BFO_0000040
+                                ] ;
                 rdfs:label "Altitude"@en ;
-                skos:definition "A Height that inheres in a Site that externally connects an Independent Continuant to either the surface of the Earth or the Earth's mean Sea Level."@en ;
+                skos:scopeNote "An altitude measurement may concern a specified point of an Independent Continuant and be expressed relative to a specified vertical reference surface, such as mean sea level, a reference ellipsoid, or the local ground surface."@en ;
+                skos:definition "A Relational Quality that specifically depends on the Earth and another Independent Continuant in virtue of the vertical position of a point of that continuant relative to the Earth."@en ;
                 cco:ont00001754 "International Organization for Standardization. 2019. Quantities and units -- Part 3: Space and time (ISO 80000-3:2019). International Organization for Standardization. Available at: https://www.iso.org/standard/64974.html."@en ;
                 cco:ont00001760 <https://www.commoncoreontologies.org/QualityOntology> .
 

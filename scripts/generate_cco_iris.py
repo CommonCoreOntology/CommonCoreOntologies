@@ -13,9 +13,10 @@ Each output file is produced by:
 
 Files are generated in parallel (default: 8 workers) to keep runtime under ~3 min.
 
-Usage:
+Usage with the current source modules:
+    make build-combined
     python3 scripts/generate_cco_iris.py \\
-        --input    src/cco-merged/CommonCoreOntologiesMerged.ttl \\
+        --input    src/MergedAllCoreOntology.ttl \\
         --output   src/cco-iris \\
         --robot-jar build/lib/robot.jar
 
@@ -27,10 +28,12 @@ import argparse
 import concurrent.futures
 import os
 import re
+from pathlib import Path
+import shutil
 import subprocess
 import sys
 
-from rdflib import Graph, URIRef
+from rdflib import Graph, Literal, OWL, RDF, RDFS, URIRef
 
 IRI_PATTERN = re.compile(r"^https://www\.commoncoreontologies\.org/ont(\d{8})$")
 
@@ -145,6 +148,37 @@ def generate(merged_path: str, output_dir: str, robot_jar: str, workers: int = 8
 
     os.makedirs(output_dir, exist_ok=True)
 
+    # ROBOT filters by entity signature. For an annotation-only deprecation
+    # it would overwrite the historical document with an empty ontology.
+    retired = {s for s in src.subjects(OWL.deprecated, Literal(True))
+               if (s, RDF.type, None) not in src}
+    records = Path(__file__).resolve().parents[1] / "src" / "cco-iris"
+    preserved = [i for i in cco_iris if URIRef(i) in retired]
+    for iri in preserved:
+        name = iri.rsplit("/", 1)[-1] + ".ttl"
+        record = records / name
+        target = Path(output_dir) / name
+        history = Graph().parse(str(record), format="turtle")
+        if ((URIRef(iri), RDF.type, None) not in history
+                or (URIRef(iri), RDFS.label, None) not in history
+                or not all(triple in history for triple in src.triples((URIRef(iri), None, None)))):
+            raise ValueError(f"Deprecation record differs from the ontology for {iri}")
+        if record.resolve() != target.resolve():
+            shutil.copyfile(record, target)
+        print(f"Preserved historical record for {iri}", flush=True)
+    cco_iris = [i for i in cco_iris if URIRef(i) not in retired]
+
+    # An older release can still declare the retired class. Do not let
+    # that snapshot silently reactivate it in the live directory.
+    if Path(output_dir).resolve() == records.resolve():
+        for iri in cco_iris:
+            record = records / (iri.rsplit("/", 1)[-1] + ".ttl")
+            if record.exists() and b"owl:deprecated" in record.read_bytes():
+                prior = Graph().parse(str(record), format="turtle")
+                flag = (URIRef(iri), OWL.deprecated, Literal(True))
+                if flag in prior and flag not in src:
+                    raise ValueError(f"Input would reactivate {iri}. Check the merged input.")
+
     counts = {"NEW": 0, "CHANGED": 0, "UNCHANGED": 0}
     new_files: list[str] = []
     changed_files: list[str] = []
@@ -173,7 +207,8 @@ def generate(merged_path: str, output_dir: str, robot_jar: str, workers: int = 8
     print("\n" + "=" * 60, flush=True)
     print("SUMMARY", flush=True)
     print("=" * 60, flush=True)
-    print(f"  Total IRIs processed : {len(cco_iris)}", flush=True)
+    print(f"  Total IRIs processed : {len(cco_iris) + len(preserved)}", flush=True)
+    print(f"  Historical records   : {len(preserved)}", flush=True)
     print(f"  New files            : {counts['NEW']}", flush=True)
     print(f"  Real content changes : {counts['CHANGED']}", flush=True)
     print(f"  Unchanged            : {counts['UNCHANGED']}  "
@@ -193,14 +228,14 @@ def generate(merged_path: str, output_dir: str, robot_jar: str, workers: int = 8
         for e in errors:
             print(f"  {e}", file=sys.stderr)
         sys.exit(1)
-    print(f"\nDone. {len(cco_iris)} files written to {output_dir}/", flush=True)
+    print(f"\nDone. {len(cco_iris)} files generated, {len(preserved)} historical records preserved in {output_dir}/", flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Generate per-IRI OWL API-format Turtle files for CCO IRI dereferencing."
     )
-    parser.add_argument("--input",     required=True, help="Path to CommonCoreOntologiesMerged.ttl")
+    parser.add_argument("--input",     required=True, help="Path to the freshly merged ontology")
     parser.add_argument("--output",    required=True, help="Directory to write per-IRI .ttl files")
     parser.add_argument("--robot-jar", default="build/lib/robot.jar", help="Path to robot.jar")
     parser.add_argument("--workers",   type=int, default=8, help="Parallel worker count (default 8)")

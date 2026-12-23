@@ -12,6 +12,10 @@
 #    Annotation properties
 #################################################################
 
+###  http://www.w3.org/2004/02/skos/core#changeNote
+<http://www.w3.org/2004/02/skos/core#changeNote> rdf:type owl:AnnotationProperty .
+
+
 ###  http://www.w3.org/2004/02/skos/core#definition
 <http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
 
@@ -30,6 +34,9 @@
 
 ###  https://www.commoncoreontologies.org/ont00000787
 <https://www.commoncoreontologies.org/ont00000787> rdf:type owl:Class ;
+                                                   owl:deprecated true ;
+                                                   rdfs:seeAlso <https://www.commoncoreontologies.org/ont00002101> ;
+                                                   <http://www.w3.org/2004/02/skos/core#changeNote> "Deprecated in CCO 3.0. This identifier denoted Altitude as the Height of a Site. The new Altitude class denotes a Relational Quality. Review existing assertions before using the new identifier."@en ;
                                                    rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000967> ;
                                                    rdfs:label "Altitude"@en ;
                                                    <http://www.w3.org/2004/02/skos/core#definition> "A Height that inheres in a Site that externally connects an Independent Continuant to either the surface of the Earth or the Earth's mean Sea Level."@en ;
