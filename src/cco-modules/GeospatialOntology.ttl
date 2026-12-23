@@ -353,6 +353,14 @@ cco:ont00000207 rdf:type owl:Class ;
                                                             ]
                                                           )
                                      ] ;
+                 rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000210 ;
+                                   owl:someValuesFrom obo:BFO_0000026
+                                 ] ,
+                                 [ rdf:type owl:Restriction ;
+                                   owl:onProperty obo:BFO_0000210 ;
+                                   owl:allValuesFrom obo:BFO_0000026
+                                 ] ;
                  rdfs:label "One-Dimensional Geospatial Boundary"@en ;
                  skos:definition "A Fiat Line that is a boundary of some Geospatial Region."@en ;
                  cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
@@ -739,15 +747,27 @@ cco:ont00002094 rdf:type owl:Class ;
     rdfs:label "Two-Dimensional Geospatial Boundary"@en ;
     skos:prefLabel "Two-Dimensional Geospatial Boundary"@en ;
     skos:definition "A two-dimensional Continuant Fiat Boundary that is a boundary of some Geospatial Site."@en ;
-    cco:ont00001754 "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en ;
-    dcterms:bibliographicCitation "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en ;
+    cco:ont00001754 "Rabenberg, M. and Ceusters, W. (2024). Fiat Surfaces in the Basic Formal Ontology. Formal Ontology in Information Systems (FOIS 2024), pp. 268–282. Discussion of sites and continuant fiat boundaries occupying two-dimensional spatial regions. https://doi.org/10.3233/FAIA241313"@en ;
+    dcterms:bibliographicCitation "Rabenberg, M. and Ceusters, W. (2024). Fiat Surfaces in the Basic Formal Ontology. Formal Ontology in Information Systems (FOIS 2024), pp. 268–282. Discussion of sites and continuant fiat boundaries occupying two-dimensional spatial regions. https://doi.org/10.3233/FAIA241313"@en ;
     cco:ont00001760 <https://www.commoncoreontologies.org/GeospatialOntology> .
 
 [ rdf:type owl:Axiom ;
   owl:annotatedSource cco:ont00002094 ;
   owl:annotatedProperty skos:definition ;
   owl:annotatedTarget "A two-dimensional Continuant Fiat Boundary that is a boundary of some Geospatial Site."@en ;
-  dcterms:bibliographicCitation "Common Core Ontologies, CCO 3.0 geospatial core proposal. Based on One-Dimensional Geospatial Boundary (ont00000207) and BFO 2020 two-dimensional spatial region (BFO_0000009)."@en
+  dcterms:bibliographicCitation "Rabenberg, M. and Ceusters, W. (2024). Fiat Surfaces in the Basic Formal Ontology. Formal Ontology in Information Systems (FOIS 2024), pp. 268–282. Discussion of sites and continuant fiat boundaries occupying two-dimensional spatial regions. https://doi.org/10.3233/FAIA241313"@en
+] .
+
+
+###  A Fiat Surface that bounds a Geospatial Site is a Two-Dimensional Geospatial Boundary.
+[ rdf:type owl:Class ;
+  owl:intersectionOf ( obo:BFO_0000146
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty cco:ont00002093 ;
+                         owl:someValuesFrom cco:ont00000472
+                       ]
+                     ) ;
+  rdfs:subClassOf cco:ont00002094
 ] .
 
 

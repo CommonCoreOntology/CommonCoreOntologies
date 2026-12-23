@@ -70,8 +70,28 @@ public final class GeospatialCoreTest {
             entails(line, some(bounds, site));
             entails(and(fiatLine, some(bounds, site)), line);
             permits(fiatLine, some(bounds, cls("BFO_0000029")), no(line));
-            entails(cls("ont00000685"), some(bounds, government));
-            entails(and(fiatLine, some(bounds, government)), cls("ont00000685"));
+            OWLClass dim1 = cls("BFO_0000026");
+            entails(line, some(occupies, dim1));
+            entails(line, DF.getOWLObjectAllValuesFrom(occupies, dim1));
+            excludes(line, some(occupies, cls("BFO_0000028")));
+
+            OWLClass border = cls("ont00000685"), country = cls("ont00000139");
+            entails(border, some(bounds, government));
+            entails(and(fiatLine, some(bounds, government)), border);
+            // The local and national domains are distinct by construction.
+            OWLClassExpression local = and(government, no(country));
+            OWLClassExpression nationalLine = and(fiatLine, some(bounds, country));
+            OWLClassExpression localLine = and(fiatLine, some(bounds, local));
+            OWLObjectProperty hasPart = prop("BFO_0000178");
+            entails(localLine, border);
+            // A shared segment bounds both domains. The whole national border need not bound the local one.
+            permits(nationalLine, no(some(bounds, local)), some(hasPart, and(localLine, nationalLine)));
+            // Parthood alone supplies no common time or boundary assertion for an arbitrary segment.
+            permits(nationalLine, some(hasPart, and(fiatLine, no(some(bounds, country)))));
+
+            OWLClass fiatSurface = cls("BFO_0000146");
+            entails(and(fiatSurface, some(bounds, site)), surface);
+            permits(fiatSurface, some(bounds, cls("BFO_0000029")), no(surface));
             entails(surface, some(bounds, site));
             entails(surface, some(occupies, cls("BFO_0000009")));
             entails(and(some(bounds, site), some(occupies, cls("BFO_0000009"))), surface);
@@ -83,8 +103,21 @@ public final class GeospatialCoreTest {
             excludes(DF.getOWLThing(), some(bounds, region));
             entails(cls("ont00001081"), some(prop("BFO_0000171"), site));
             entails(cls("ont00000188"), some(prop("ont00001855"), cls("ont00000070")));
-            for (String motion : List.of("ont00000368", "ont00000789"))
-                entails(cls(motion), some(prop("BFO_0000057"), cls("BFO_0000030")));
+            OWLClass material = cls("BFO_0000040"), object = cls("BFO_0000030");
+            OWLObjectProperty participant = prop("BFO_0000057");
+            OWLClassExpression noObject = no(some(participant, object));
+            OWLClass aggregate = cls("BFO_0000027"), fiatPart = cls("BFO_0000024");
+            for (String motion : List.of("ont00000368", "ont00000789")) {
+                entails(cls(motion), some(participant, material));
+                permits(cls(motion), some(participant, material), noObject);
+                permits(cls(motion), some(participant, aggregate), noObject);
+                permits(cls(motion), some(participant, fiatPart), noObject);
+            }
+            // Revolving, Spinning, Curvilinear and Rectilinear Motion inherit the material requirement.
+            for (String motion : List.of("ont00001285", "ont00001184", "ont00000773", "ont00000384")) {
+                entails(cls(motion), some(participant, material));
+                permits(cls(motion), noObject);
+            }
             entails(some(assigns, site), some(about, site));
             permits(some(about, site), no(some(assigns, DF.getOWLThing())));
             entails(some(relative, spatialReference), ice);
