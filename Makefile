@@ -87,7 +87,7 @@ ROBOT_FILE := $(config.LIBRARY_DIR)/robot.jar
 # ----------------------------------------
 #### Targets / main "goals" of this Makefile
 .PHONY: all
-all: setup reason-individual test-individual build-combined reason-combined test-combined
+all: setup reason-individual test-individual build-combined test-territory reason-combined test-combined
 
 # Setup target for creating necessary directories
 .PHONY: setup
@@ -171,6 +171,11 @@ $(combined-file): $(DEV_FILES) $(BFO_LOCAL) $(ROBOT_FILE) | $(config.TEMP_DIR)
 
 .PHONY: build-combined
 build-combined: $(combined-file)
+
+# Check territory entailments on the asserted import closure.
+.PHONY: test-territory
+test-territory: $(combined-file)
+	java -Xmx2g -cp "$(ROBOT_FILE)" .github/deployment/tests/TerritoryTest.java "$(combined-file)"
 
 .PHONY: reason-combined
 reason-combined: $(combined-reasoned-file)
