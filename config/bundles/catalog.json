@@ -1,0 +1,250 @@
+{
+  "version": "3.0",
+  "profiles": [
+    {
+      "id": "Core",
+      "kind": "core",
+      "icon": "core",
+      "name": "CCO 3.0 Core",
+      "task": "The eleven CCO modules and BFO. Start here for general use.",
+      "note": "The same eleven modules come with every CCO 3.0 bundle.",
+      "parts": [
+        "Core",
+        "BFO"
+      ],
+      "keywords": "base basic eleven foundation"
+    },
+    {
+      "id": "Standard",
+      "kind": "extract",
+      "icon": "swap",
+      "name": "CCO 3.0 + legacy units and places",
+      "task": "Keep using familiar terms for units, places and maps from CCO 2.2.",
+      "note": "Includes the Measurement Unit Catalog, all four groups of places and spatial terms, and the earlier map declaration.",
+      "parts": [
+        "Core",
+        "BFO",
+        "UnitsOfMeasure",
+        "AdministrativeRegions",
+        "LandUseAndSettlement",
+        "SpatialReferenceCatalog",
+        "SpecializedGeometryAndFrames",
+        "WKTCompatibility"
+      ],
+      "keywords": "standard upgrade compatibility previous migration catalog"
+    },
+    {
+      "id": "UnitsOfMeasure",
+      "kind": "extract",
+      "icon": "ruler",
+      "name": "CCO 3.0 + Measurement Unit Catalog",
+      "task": "Use familiar CCO units such as meters, kilograms and seconds.",
+      "note": "Use the named units and unit classes in the optional catalog. The Units of Measure module remains in Core.",
+      "parts": [
+        "Core",
+        "BFO",
+        "UnitsOfMeasure"
+      ],
+      "keywords": "measurement units distance length metre unitsofmeasure legacy catalog"
+    },
+    {
+      "id": "LandUseAndSettlement",
+      "kind": "extract",
+      "icon": "place",
+      "name": "CCO 3.0 + Land Use and Settlement",
+      "task": "Describe parks, residential areas and populated places.",
+      "note": "Use this for the settlement where people live. Use Administrative Regions for the area governed by a city.",
+      "parts": [
+        "Core",
+        "BFO",
+        "LandUseAndSettlement"
+      ],
+      "keywords": "landuseandsettlement places"
+    },
+    {
+      "id": "AdministrativeRegions",
+      "kind": "extract",
+      "icon": "map",
+      "name": "CCO 3.0 + Administrative Regions",
+      "task": "Describe the area governed as a city, county or province.",
+      "note": "This includes City and County. For the physical settlement, use Land Use and Settlement. The legacy units and places bundle includes both.",
+      "parts": [
+        "Core",
+        "BFO",
+        "AdministrativeRegions"
+      ],
+      "keywords": "jurisdictions places"
+    },
+    {
+      "id": "SpatialReferenceCatalog",
+      "kind": "extract",
+      "icon": "target",
+      "name": "CCO 3.0 + Spatial Reference Catalog",
+      "task": "Identify the system a map uses for coordinates, such as WGS 84.",
+      "note": "Use this to keep the same CCO names for map reference systems. Changing coordinates from one system to another takes separate software.",
+      "parts": [
+        "Core",
+        "BFO",
+        "SpatialReferenceCatalog"
+      ],
+      "keywords": "wgs84 utm ecef gps georef gars itrs"
+    },
+    {
+      "id": "SpecializedGeometryAndFrames",
+      "kind": "extract",
+      "icon": "target",
+      "name": "CCO 3.0 + Specialized Geometry and Frames",
+      "task": "Describe the major, minor and two semi-axes of an ellipse.",
+      "note": "Pitch, roll and yaw axes remain in CCO Core.",
+      "parts": [
+        "Core",
+        "BFO",
+        "SpecializedGeometryAndFrames"
+      ],
+      "keywords": "geometry axes orientation aircraft"
+    },
+    {
+      "id": "Barcode",
+      "kind": "extract",
+      "icon": "barcode",
+      "name": "CCO 3.0 + Barcode",
+      "task": "Describe barcodes, QR codes and their printed copies.",
+      "note": "For example, distinguish the information encoded in a barcode from a copy on a package.",
+      "parts": [
+        "Core",
+        "BFO",
+        "Barcode"
+      ],
+      "keywords": "bar code scanning"
+    },
+    {
+      "id": "FamilialRelations",
+      "kind": "extract",
+      "icon": "link",
+      "name": "CCO 3.0 + Familial Relations",
+      "task": "Describe relationships between parents, children, siblings and other relatives.",
+      "note": "Choose this when you need to say how two people are related.",
+      "parts": [
+        "Core",
+        "BFO",
+        "FamilialRelations"
+      ],
+      "keywords": "family kinship fro"
+    },
+    {
+      "id": "ModalRelations",
+      "kind": "extract",
+      "icon": "core",
+      "name": "CCO 3.0 + Modal Relations",
+      "task": "Describe a relationship to something that may never exist.",
+      "note": "This includes modal counterparts of family relations. For the original family relations, choose Familial Relations.",
+      "parts": [
+        "Core",
+        "BFO",
+        "ModalRelations"
+      ],
+      "keywords": "mro hypothetical modal"
+    },
+    {
+      "id": "QUDT",
+      "kind": "external",
+      "icon": "swap",
+      "name": "CCO 3.0 + QUDT",
+      "task": "Compare measurements expressed in different units.",
+      "note": "Match each reported number with its unit and the kind of quantity measured. Use the separate QUDT files to compare measurements in different units. The eleven CCO modules stay unchanged.",
+      "parts": [
+        "Core",
+        "BFO",
+        "QUDT"
+      ],
+      "keywords": "measurement conversion convert units dimension"
+    },
+    {
+      "id": "GistMeasurements",
+      "kind": "external",
+      "icon": "link",
+      "name": "CCO 3.0 + gist",
+      "task": "Share measurements with a team that uses gist.",
+      "note": "Use the measurement example to express a report as a magnitude. The mapping uses application-specific units and aspects.",
+      "parts": [
+        "Core",
+        "BFO",
+        "Gist"
+      ],
+      "keywords": "measurement exchange semantic arts"
+    },
+    {
+      "id": "GeoSPARQL",
+      "kind": "external",
+      "icon": "map",
+      "name": "CCO 3.0 + GeoSPARQL",
+      "task": "Find places on a map and compare their shapes.",
+      "note": "Connect a place to a point, line or polygon. Use software that supports GeoSPARQL to search by location.",
+      "parts": [
+        "Core",
+        "BFO",
+        "GeoSPARQL"
+      ],
+      "keywords": "map geometry query spatial feature"
+    },
+    {
+      "id": "RCC8",
+      "kind": "external",
+      "icon": "topology",
+      "name": "CCO 3.0 + RCC8",
+      "task": "Check whether two areas touch, overlap or contain one another.",
+      "note": "RCC8 describes eight ways two areas can relate. This bundle uses the same GeoSPARQL release as the map bundle, with examples and queries for the eight relations.",
+      "parts": [
+        "Core",
+        "BFO",
+        "GeoSPARQL"
+      ],
+      "keywords": "rcc8 topology region connection calculus"
+    }
+  ],
+  "sources": {
+    "Core": "CCO 3.0 Core",
+    "BFO": "BFO 2020 Core",
+    "UnitsOfMeasure": "Measurement Unit Catalog",
+    "AdministrativeRegions": "Administrative Regions",
+    "LandUseAndSettlement": "Land Use and Settlement",
+    "SpatialReferenceCatalog": "Spatial Reference Catalog",
+    "SpecializedGeometryAndFrames": "Specialized Geometry and Frames",
+    "Barcode": "Barcode",
+    "ModalRelations": "Modal Relations",
+    "FamilialRelations": "Familial Relations",
+    "WKTCompatibility": "Earlier map format",
+    "QUDT": "QUDT",
+    "Gist": "gist",
+    "GeoSPARQL": "GeoSPARQL",
+    "Archive22": "CCO 2.2"
+  },
+  "pins": {
+    "QUDT": {
+      "version": "3.5.5",
+      "publisher": "QUDT.org",
+      "url": "https://github.com/qudt/qudt-public-repo/releases/tag/v3.5.5",
+      "tag": "v3.5.5"
+    },
+    "Gist": {
+      "version": "14.1.0",
+      "publisher": "Semantic Arts",
+      "url": "https://github.com/semanticarts/gist/releases/tag/v14.1.0",
+      "tag": "v14.1.0"
+    },
+    "GeoSPARQL": {
+      "version": "1.1",
+      "publisher": "Open Geospatial Consortium",
+      "url": "https://github.com/opengeospatial/ogc-geosparql/releases/tag/1.1.0-ghpages",
+      "tag": "1.1.0-ghpages",
+      "standard": "https://docs.ogc.org/is/22-047r1/22-047r1.html"
+    },
+    "BFO": {
+      "version": "2020",
+      "publisher": "BFO",
+      "url": "https://github.com/BFO-ontology/BFO-2020/commit/e29b15ad8f21b9961048c809023a77daa794c7a0",
+      "tag": "e29b15ad8f21b9961048c809023a77daa794c7a0"
+    }
+  },
+  "published": []
+}

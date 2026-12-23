@@ -4,12 +4,14 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'config/bundles/**'
       - 'scripts/bundles/**'
       - '.github/workflows/check-bundles.yml'
       - 'src/cco-modules/**'
       - 'src/cco-merged/**'
       - 'src/cco-imports/**'
       - 'src/cco-extracts/**'
+      - 'LICENSE'
 
 permissions:
   contents: read
@@ -30,13 +32,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install verified Python dependencies
-        run: python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/bundles/requirements.txt
-      - name: Check entry points, selections and archive integrity
-        run: python -B scripts/bundles/test.py -v
-      - name: Check local import closure, merged axioms and reasoning
-        shell: bash
         run: |
-          set -euo pipefail
-          options=()
-          if [[ -d src/cco-extracts ]]; then options+=(--all); fi
-          python -B scripts/bundles/build.py --fetch-robot --output "$RUNNER_TEMP/bundles" "${options[@]}"
+          python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/bundles/requirements.txt
+      - name: Check entry points, selections, archive integrity and release rules
+        run: |
+          python -B scripts/bundles/test.py -v
+          python -B -m unittest discover -s scripts/bundles/tests -p 'test_*.py' -v
+      - name: Check available CCO packages, source imports, merged axioms and reasoning
+        run: python -B scripts/bundles/check.py --source . --fetch-robot --out "$RUNNER_TEMP/bundles"

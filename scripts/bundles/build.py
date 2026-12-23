@@ -1,378 +1,728 @@
-#!/usr/bin/env python3
-"""Check and package CCO from local sources. No changes to the source tree or GitHub."""
+"""Build and validate CCO release packages. Never publish or edit the source tree."""
+
+from __future__ import annotations
+
 import argparse
-import csv
-import datetime
-import hashlib
-import io
 import json
 import os
-from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
+from pathlib import Path
 from xml.etree import ElementTree as ET
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
-
-from rdflib import Graph, URIRef
-from rdflib.namespace import OWL, RDF, RDFS
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-BASE = "https://www.commoncoreontologies.org/"
-BFO = "http://purl.obolibrary.org/obo/bfo.owl"
-BFO_VERSION = "http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl"
-OWNER = URIRef(BASE + "ont00001760")
-ALL = "AllCoreOntology.ttl"
-MERGED = "CommonCoreOntologiesMerged.ttl"
-CATALOG = "catalog-v001.xml"
-MODULES = {k + "Ontology.ttl" for k in (
-    "Agent", "Artifact", "CurrencyUnit", "Event", "ExtendedRelation", "Facility",
-    "Geospatial", "InformationEntity", "Quality", "Time", "UnitsOfMeasure")}
-# Explicit sources only. Never infer membership from a directory of candidate ontologies.
-EXTRACTS = {
-    "barcode": ("BarcodeOntology.ttl", "Barcode"),
-    "familial-relations": ("FamilialRelationsOntology.ttl", "Familial Relations"),
-    "geospatial": ("GeospatialExtensionOntology.ttl", "Geospatial Extension"),
-    "measurement-unit-catalog": ("MeasurementUnitCatalogOntology.ttl", "Measurement Unit Catalog"),
-    "modal-relations": ("ModalRelationOntology.ttl", "Modal Relations"),
+CONFIG = HERE.parents[1] / "config/bundles"
+import geoview
+import validate_catalog as gate
+from index_terms import PREF
+from rdflib import OWL, RDF, RDFS, Graph, URIRef
+from sourcefiles import (
+    ALL,
+    BASE,
+    CATALOG,
+    EXTRACTS,
+    MERGED,
+    MODULES,
+    ROBOT_HASH,
+    ROBOT_URL,
+    checksum,
+    digest,
+    encode,
+    need,
+    raw,
+    read_sources,
+    verify_release,
+)
+
+
+def read(path):
+    return json.loads(raw(path))
+
+
+CAT = gate.validate(read(CONFIG / "catalog.json"))
+VER = CAT["version"]
+BFO = "modules/bfo-core.ttl"
+PACKAGE = "CCO-" + VER + "-"
+PROFILES = {p["id"]: p for p in CAT["profiles"]}
+COPIES = {
+    "UnitsOfMeasure": "measurement-unit-catalog",
+    "Barcode": "barcode",
+    "ModalRelations": "modal-relations",
+    "FamilialRelations": "familial-relations",
 }
-ROBOT_HASH = "21e96a9f6ac90dacdb6fa1303ac9b49b0d2be3594ecacf4c0e3d0e68e86def57"
-ROBOT_URL = "https://github.com/ontodev/robot/releases/download/v1.9.5/robot.jar"
-NOTICE = """Common Core Ontologies. Copyright (c) 2017, CUBRC, INC.
-See LICENSE for the BSD 3-Clause terms.
-
-Basic Formal Ontology (BFO) 2020, credited to the contributors named in bfo-core.ttl.
-http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl
-Creative Commons Attribution 4.0 International
-https://creativecommons.org/licenses/by/4.0/
-The BFO source is unchanged. The standalone merged distribution combines its axioms
-with those of the eleven CCO modules and supplies a new ontology header.
-"""
+BFO_SOURCE = "https://raw.githubusercontent.com/BFO-ontology/BFO-2020/e29b15ad8f21b9961048c809023a77daa794c7a0/21838-2/owl/bfo-core.ttl"
+BFO_RELEASE = "128f5fe1dab7ee804a3037a836813e5953c846eeeefee883a47d5db0b37a106b"
+CCO = "https://github.com/CommonCoreOntology/CommonCoreOntologies/"
+WKT = "http://www.opengis.net/ont/geosparql#asWKT"
+PUBLISHERS = read(CONFIG / "reference-inputs.json")
+GEOLOCK = read(CONFIG / "geo-lock.json")
 
 
-def need(ok, reason):
-    if not ok:
-        raise ValueError(reason)
+def choose(wanted):
+    """Packages are approved as whole rows. Core is always built for the site."""
+    if not wanted:
+        return ["Core"]
+    need(set(wanted) <= PROFILES.keys() and len(wanted) == len(set(wanted)), "Unknown or repeated choice")
+    return [k for k in PROFILES if k in wanted or k == "Core"]
 
 
-def raw(path):
-    need(path.is_file() and not path.is_symlink(), "Missing or linked input " + str(path))
-    return path.read_bytes()
+def safe(name):
+    need(
+        all(re.fullmatch("[A-Za-z0-9][A-Za-z0-9._+-]*", s) for s in name.split("/")),
+        "Unexpected file path " + name,
+    )
 
 
-def digest(blob):
-    return hashlib.sha256(blob).hexdigest()
+def folder(path):
+    need(path.is_dir() and not path.is_symlink(), "Missing directory " + str(path))
+    files = {}
+    for f in sorted(path.rglob("*")):
+        need(not f.is_symlink(), "Linked input " + str(f))
+        if f.is_file():
+            name = f.relative_to(path).as_posix()
+            safe(name)
+            files[name] = raw(f)
+    return files
 
 
-def encode(obj):
-    return (json.dumps(obj, sort_keys=True, ensure_ascii=False, indent=2) + "\n").encode()
+def shas(files):
+    return {n: digest(data) for n, data in sorted(files.items())}
 
 
-def checksum(files):
-    return "".join(digest(b) + "  " + n + "\n" for n, b in sorted(files.items())).encode()
+def archive(path, files, unpack):
+    need(len(set(n.casefold() for n in files)) == len(files), "Path collision")
+    with zipfile.ZipFile(path, "x") as z:
+        for n, b in sorted(files.items()):
+            safe(n)
+            need(b, "Empty " + n)
+            m = zipfile.ZipInfo(n)
+            m.create_system = 3
+            m.external_attr = 0o100644 << 16
+            z.writestr(m, b, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    with zipfile.ZipFile(path) as z:
+        need(z.namelist() == sorted(files), "Wrong archive inventory")
+        for name, original in files.items():
+            data = z.read(name)
+            need(original == data, "Byte mismatch " + name)
+            dst = unpack / name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(data)
+    return digest(raw(path))
 
 
-def documents(root, selections):
-    src = root / "src"
-    modules = src / "cco-modules"
-    need({f.name for f in modules.glob("*.ttl")} == MODULES, "Expected the eleven CCO module files")
-    paths = {n: modules / n for n in sorted(MODULES)}
-    paths[ALL] = src / "cco-merged" / ALL
-    paths["bfo-core.ttl"] = src / "cco-imports/bfo-core.ttl"
-    for key in selections:
-        n = EXTRACTS[key][0]
-        paths[n] = src / "cco-extracts" / key / n
-    return paths
+def aliases(docs):
+    root = ET.Element("catalog", xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog", prefer="public")
+    lookup = {}
+    for name, iris in docs.items():
+        for iri in iris:
+            need(iri and iri not in lookup, "Invalid or duplicate import " + str(iri))
+            lookup[iri] = name
+    for iri, name in sorted(lookup.items()):
+        ET.SubElement(root, "uri", name=iri, uri=name)
+    ET.indent(root)
+    return ET.tostring(root, encoding="UTF-8", xml_declaration=True) + b"\n"
 
 
-def inventory(data, owned, graph, key):
-    rows = list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
-    if key == "measurement-unit-catalog":
-        additions = {BASE + f"ont{i:08d}" for i in range(2097, 2101)}
-        need(not owned & additions or additions <= owned, "Partial catalog correction")
-        original = sorted(r["IRI"] + "," + r["OWL type"] for r in rows if r["IRI"] not in additions)
-        need(digest("\n".join(original).encode()) ==
-             "434e3f165bee17ca1f08c1758f6c852ef7d17858fa2f23f49daa1141476b933a",
-             "Changed IRI or OWL type in the original 170 catalog terms")
-        need(all(r["OWL type"] == "Class" for r in rows if r["IRI"] in additions),
-             "The four new catalog terms must be classes")
-    need(len(rows) == len(owned) and {row["IRI"] for row in rows} == owned,
-         "Missing, extra or duplicate identifiers in " + key + " inventory")
-    for row in rows:
-        subject = URIRef(row["IRI"])
-        typ = row.get("OWL type", row.get("Type"))
-        if typ == "Named individual":  # geospatial inventory
-            typ = "NamedIndividual"
-        need(typ in ("Class", "NamedIndividual", "AnnotationProperty") and
-             (subject, RDF.type, OWL[typ]) in graph, "Wrong type for " + row["IRI"])
-        labels = {str(label) for label in graph.objects(subject, RDFS.label)}
-        need(row["Label"] in labels, "Incorrect inventory label for " + row["IRI"])
+def compatibility(source):
+    # The saved Standard row explicitly lists this historical declaration.
+    # Repeat only two already asserted triples. There is no new data range.
+    g = Graph().parse(data=source, format="turtle")
+    p = URIRef(WKT)
+    need((p, RDF.type, OWL.DatatypeProperty) in g, "Review WKT compatibility after the declaration moves")
+    label = next(o for o in g.objects(p, RDFS.label) if o.language == "en")
+    iri = "urn:cco:bundle:" + VER + ":WKTCompatibility"
+    return iri, (
+        f"<{iri}> a <{OWL.Ontology}> .\n<{WKT}> a <{OWL.DatatypeProperty}> .\n"
+        f"<{WKT}> <{RDFS.label}> {label.n3()} .\n"
+    ).encode()
 
 
-def one(items, name):
-    values = list(items)
-    need(len(values) == 1 and isinstance(values[0], URIRef), "Expected one IRI for " + name)
-    return str(values[0])
+def external(key, bridges):
+    part = PROFILES[key]["parts"][2]
+    need(
+        bridges and bridges.is_dir() and not bridges.is_symlink(),
+        "Provide a verified bridge input directory with --bridges",
+    )
+    files = folder(bridges / key)
+    guide = files.pop("GUIDE.md").decode()
+    notice = {"Gist": "LICENSE.txt", "QUDT": "LICENSE", "GeoSPARQL": "NOTICE.md"}[part]
+    need(
+        guide.strip() and files.get("external/" + part + "/" + notice),
+        "Missing guide or upstream notice for " + key,
+    )
+    need(
+        all(
+            Path(n).suffix.lower()
+            in (".ttl", ".rq", ".sparql", ".csv", ".md", ".txt", ".json", ".cff", "")
+            for n in files
+        ),
+        "Unexpected bridge file type",
+    )
+
+    need(
+        all(n.startswith(("external/" + part + "/", "mappings/", "queries/")) for n in files),
+        "Unexpected content in " + key,
+    )
+    official = {n: b for n, b in files.items() if n.startswith("external/") and n.endswith(".ttl")}
+    ref = GEOLOCK if part == "GeoSPARQL" else PUBLISHERS[part]
+    wanted = (
+        ref["files"]
+        if part == "GeoSPARQL"
+        else {"external/" + part + "/" + n: h for n, h in ref["members"].items()}
+    )
+    need(
+        shas(official) == wanted and ref["version"] == CAT["pins"][part]["version"],
+        "Publisher bytes differ " + key,
+    )
+    need(
+        all(
+            "owl:imports" not in b.decode()
+            and not any(Graph().parse(data=b, format="turtle").triples((None, OWL.imports, None)))
+            for n, b in files.items()
+            if n.startswith("mappings/") and n.endswith(".ttl")
+        ),
+        "Unexpected mapping import",
+    )
+    return files, guide, {**CAT["pins"][part], "asset": ref["asset"], "files": wanted}
 
 
-def metadata(name, data, version, date, stamp):
-    g = Graph().parse(data=data, format="turtle", publicID=BASE + name[:-4])
-    iri = one(g.subjects(RDF.type, OWL.Ontology), name)
-    me = URIRef(iri)
-    bfo = name == "bfo-core.ttl"
-    need(iri == (BFO if bfo else BASE + name[:-4]), "Wrong ontology IRI in " + name)
-    version_iri = one(g.objects(me, OWL.versionIRI), name + " version")
-    labels = sorted(str(v) for v in g.objects(me, OWL.versionInfo))
-    if bfo:
-        need(version_iri == BFO_VERSION, "Unexpected BFO version")
+def collect(root, keys, stamp=None, bridges=None):
+    parts = {part for k in keys for part in PROFILES[k]["parts"]}
+    selected = {COPIES[k] for k in parts if k in COPIES}
+    if set(geoview.GROUPS) & parts:
+        selected.add("geospatial")
+    version = VER if stamp else None
+    merged = verify_release(root, version, stamp) if stamp else raw(root / "src/cco-merged" / MERGED)
+    data, records, _ = read_sources(root, sorted(selected), version, stamp)
+    shared = {ALL: data[ALL], MERGED: merged, BFO: data["bfo-core.ttl"]}
+    shared.update({"modules/" + n: data[n] for n in sorted(MODULES)})
+    bfo_hash = digest(shared[BFO])
+    need(
+        bfo_hash == BFO_RELEASE,
+        "BFO differs from the recorded source. Reconcile the CCO dependency and the independent BFO pin before staging.",
+    )
+    docs = {n: [records[Path(n).name][k] for k in ("iri", "version_iri")] for n in shared if n != MERGED}
+    views = geoview.split(root / "src/cco-extracts/geospatial", VER) if "geospatial" in selected else {}
+    groups = {}
+    for p in sorted(parts - {"Core", "BFO"}):
+        if p in COPIES:
+            name = EXTRACTS[COPIES[p]][0]
+            groups[p] = (
+                "extracts/" + name,
+                data[name],
+                [records[name][n] for n in ("iri", "version_iri")],
+            )
+        if p in views:
+            groups[p] = ("extracts/" + p + ".ttl", views[p], ["urn:cco:bundle:" + VER + ":" + p])
+        if p == "WKTCompatibility":
+            iri, wkt = compatibility(data["GeospatialOntology.ttl"])
+            groups[p] = ("extracts/LegacyWKT.ttl", wkt, [iri])
+    pins = {"BFO": {**CAT["pins"]["BFO"], "files": {BFO: bfo_hash}}}
+    pins["BFO"]["asset"] = BFO_SOURCE
+    supplies = {}
+    for key in keys:
+        p = PROFILES[key]
+        if p["kind"] == "external":
+            part = p["parts"][2]
+            files, guide, ref = external(key, bridges)
+            need(part not in pins or pins[part] == ref, "External dependency changed")
+            supplies[key] = (files, guide)
+            pins[part] = ref
+    lock = dict(
+        version=VER,
+        coreFiles=shas(shared),
+        upstream=pins,
+        extracts={p: {n: digest(b)} for p, (n, b, _) in groups.items()},
+        mappings={
+            k: shas({**files, "GUIDE.md": guide.encode()}) for k, (files, guide) in supplies.items()
+        },
+    )
+    return shared, docs, groups, supplies, lock, data["LICENSE"], data["NOTICE.txt"]
+
+
+def package(key, src, stamp):
+    shared, docs, groups, supplies, lock, license, notice = src
+    profile = PROFILES[key]
+    draft = not stamp
+    files = {**shared, "notices/LICENSE": license, "notices/NOTICE.txt": notice}
+    routes = docs.copy()
+    imports = [BASE + "AllCoreOntology"]
+    parts = profile["parts"]
+    specs = {}
+    for part in parts:
+        if part in lock["upstream"]:
+            ref = lock["upstream"][part]
+            specs[part] = dict(
+                version=ref["version"],
+                tag=ref["tag"],
+                release=ref["url"],
+                files=ref["files"],
+                steward=ref["publisher"],
+                official=(part != "BFO" or digest(shared[BFO]) == BFO_RELEASE),
+                evidence=ref["url"],
+            )
+        elif part == "Core":
+            specs[part] = dict(
+                files={MERGED: digest(shared[MERGED])},
+                version=VER,
+                steward="CCO",
+                evidence=CCO + "releases/tag/v" + VER,
+            )
+        else:
+            n, b, iris = groups[part]
+            files[n] = b
+            routes[n] = iris
+            imports.append(iris[0])
+            srcname = COPIES.get(part, "geospatial")
+            srcpath = (
+                "src/cco-modules/GeospatialOntology.ttl"
+                if part == "WKTCompatibility"
+                else "src/cco-extracts/" + srcname
+            )
+            part_version = VER
+            if part in ("Barcode", "FamilialRelations", "ModalRelations"):
+                g = Graph().parse(data=b, format="turtle")
+                versions = [str(v) for v in g.objects(URIRef(iris[0]), OWL.versionInfo)]
+                match = (
+                    re.fullmatch(r"(?:Version |v)?([0-9]+(?:[.-][0-9]+)*)", versions[0])
+                    if len(versions) == 1
+                    else None
+                )
+                need(match, "Missing version in " + part)
+                part_version = match.group(1)
+            specs[part] = dict(
+                files={n: digest(b)},
+                version=part_version,
+                steward="CCO",
+                evidence=CCO + "tree/v" + VER + "/" + srcpath,
+            )
+    if draft:
+        for part in parts:
+            if part not in CAT["pins"]:
+                specs[part].pop("evidence", None)
+                specs[part]["sourceStatus"] = "Local integration snapshot"
+
+    files[CATALOG] = aliases(routes)
+    lines = ["# " + profile["name"], ""]
+    if draft:
+        lines.extend(
+            [
+                "**Local preview of proposed changes.** These files preserve development headers. Keep them separate from released versions.",
+                "",
+            ]
+        )
+    guide = ""
+    if profile["kind"] == "extract":
+        files["Bundle.ttl"] = (
+            "@prefix owl: <http://www.w3.org/2002/07/owl#> .\n[] a owl:Ontology ;\n   owl:imports "
+            + ",\n               ".join("<" + i + ">" for i in imports)
+            + " .\n"
+        ).encode()
+        lines += [
+            "**Open Bundle.ttl.** It loads the eleven CCO modules and BFO together with the following selection.",
+            "",
+        ]
+        lines += ["- " + CAT["sources"][p] for p in parts[2:]]
+        if set(parts) & geoview.GROUPS.keys():
+            lines += [
+                "",
+                "The geographic files contain selections from the Geospatial Extension Ontology. They keep the original term identifiers and curation annotations.",
+            ]
+        if key == "Standard":
+            lines += [
+                "",
+                "The earlier map declaration is also present in this version of Core. Repeating it adds no new constraint.",
+            ]
     else:
-        need(labels and re.fullmatch(re.escape(BASE) + r"\d{4}-\d{2}-\d{2}/" + name[:-4], version_iri),
-             "Missing or invalid version information in " + name)
-        if version:
-            need(not any("dev" in label.lower() for label in labels),
-                 "Development metadata in " + name)
-        if version and stamp:
-            need(version_iri == BASE + date + "/" + name[:-4] and
-                 [v for v in labels if v.startswith("Version ")] == ["Version " + version],
-                 "Unstamped or mismatched release input " + name)
-    deps = sorted(str(i) for i in g.objects(me, OWL.imports))
-    need(all(s == me and isinstance(v, URIRef) for s, v in g.subject_objects(OWL.imports)),
-         "Malformed imports in " + name)
-    owned = {str(s) for s in g.subjects(OWNER, me)}
-    return g, owned, dict(file=name, iri=iri, version_iri=version_iri, version_info=labels,
-                           imports=deps, terms=len(owned), sha256=digest(data))
+        lines += ["**Open AllCoreOntology.ttl** to load the eleven modules and BFO."]
+        if key in supplies:
+            extras, guide = supplies[key]
+            files.update(extras)
+            lines += [
+                "",
+                "The external vocabulary and mapping are separate. Loading CCO leaves them out of its OWL imports. See the worked example below.",
+            ]
+    lines += [
+        "",
+        "## Loading Core",
+        "",
+        "Keep this folder together. Use the adjacent catalog-v001.xml to resolve imports locally. For Core alone, open AllCoreOntology.ttl or open CommonCoreOntologiesMerged.ttl as a standalone file. Choose one form per project.",
+        "",
+        "CCO and BFO notices are in the notices folder. Check the included files with \u0060shasum -a 256 -c SHA256SUMS\u0060 from this directory.",
+        "",
+    ]
+    if guide:
+        lines.append(guide.strip() + "\n")
+    files["README.md"] = "\n".join(lines).encode()
+    files["SHA256SUMS"] = checksum(files)
+    meta = dict(
+        id=key,
+        version=VER,
+        entryPoints=[ALL, MERGED],
+        closure=parts,
+        components=specs,
+        coreFiles={k: digest(shared[k]) for k in (ALL, MERGED)},
+        filename=PACKAGE + key + ".zip",
+        open="Bundle.ttl" if profile["kind"] == "extract" else ALL,
+        date=stamp,
+        build="candidate" if stamp else "local-preview",
+        files=shas(files),
+    )
+    return files, meta
 
 
-def closure(start, lookup, records):
-    pending, seen = [start], set()
-    while pending:
-        name = pending.pop()
-        if name in seen:
-            continue
-        seen.add(name)
-        for iri in records[name]["imports"]:
-            need(iri in lookup, "Unresolved import in " + name + " " + iri)
-            pending.append(lookup[iri])
-    return seen
+def run_checks(keys, work, robot, review=False):
+    need(digest(raw(robot)) == ROBOT_HASH, "Expected ROBOT 1.9.5 from " + ROBOT_URL)
+    log = []
+
+    def run(*cmd):
+        p = subprocess.run(
+            list(map(str, cmd)), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+        )
+        lines = p.stdout.replace(str(work), "packages").strip()
+        print(lines, flush=True)
+        need(p.returncode == 0, "Verification failed " + str(cmd[-1]))
+        log.append(lines)
+
+    run(
+        "java",
+        "-Xmx2g",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        robot,
+        HERE / "BundleCheck.java",
+        *(["--review"] if review else []),
+        *[work / key for key in keys],
+    )
+    for k in keys:
+        if k in ("GistMeasurements", "QUDT", "GeoSPARQL", "RCC8"):
+            test = "check_measure.py" if k in ("GistMeasurements", "QUDT") else "check_geo.py"
+            run(sys.executable, "-B", HERE / "tests" / test, work / k)
+    return ("\n".join(log) + "\n").encode()
 
 
-def read_sources(root, choices, version=None, date=None):
-    files, records, lookup, owners = {}, {}, {}, {}
-    by_name = {EXTRACTS[key][0]: key for key in choices}
-    for name, path in documents(root, choices).items():
-        data = files[name] = raw(path)
-        key = by_name.get(name)
-        stamped = key in (None, "measurement-unit-catalog", "geospatial")
-        g, owned, meta = metadata(name, data, version, date, stamped)
-        for alias in (meta["iri"], meta["version_iri"]):
-            need(alias not in lookup, "Ambiguous local IRI " + alias)
-            lookup[alias] = name
-        records[name] = meta
-        if key or name in MODULES:
-            need(all(str(v) == meta["iri"] for v in g.objects(None, OWNER)),
-                 "Incorrect curated-in ontology in " + name)
-        for term in owned:
-            need(term not in owners, "More than one owner for " + term)
-            owners[term] = name
-        if key:
-            need(owned, "No curated terms in " + name)
-            if key in ("measurement-unit-catalog", "geospatial"):
-                csv_data = raw(path.with_name("terms.csv"))
-                inventory(csv_data, owned, g, key)
-                files[key + "-terms.csv"] = csv_data
-            if key == "measurement-unit-catalog":
-                need(BASE + "ont00001525" in owned and
-                     BASE + "UnitsOfMeasureOntology" in meta["imports"], "Missing newton or Units of Measure")
-            if path.with_name("LICENSE").is_file():
-                files[key + "-LICENSE"] = raw(path.with_name("LICENSE"))
-    need(closure(ALL, lookup, records) == MODULES | {ALL, "bfo-core.ttl"},
-         "AllCore must resolve exactly the eleven modules and BFO, without any extracts")
-    files["LICENSE"] = raw(root / "LICENSE")
-    files["NOTICE.txt"] = NOTICE.encode()
-    return files, records, lookup
+def inventory(records, assets, lock):
+    data = {**CAT, "profiles": [PROFILES[a["id"]] for a in records], "published": records}
+    return gate.verify_files(data, assets, lock)
 
 
-def package(source, keys, version):
-    files, records, lookup = source
-    selected = [EXTRACTS[k][0] for k in keys]
-    names = MODULES | {ALL, "bfo-core.ttl"} | set(selected)
-    bundle = {n: files[n] for n in names | {"LICENSE", "NOTICE.txt"}}
-    for key, name in zip(keys, selected):
-        need(closure(name, lookup, records) <= names, "Missing dependency for " + key)
-        for suffix in ("-terms.csv", "-LICENSE"):
-            if key + suffix in files:
-                bundle[key + suffix] = files[key + suffix]
-    xml = ET.Element("catalog", xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog", prefer="public")
-    for alias, name in sorted(lookup.items()):
-        if name in names:
-            ET.SubElement(xml, "uri", name=alias, uri=name)
-    ET.indent(xml)
-    bundle[CATALOG] = ET.tostring(xml, encoding="utf-8", xml_declaration=True) + b"\n"
-    entry = ALL
-    if selected:
-        entry = "Bundle.ttl"
-        imports = ",\n        ".join("<" + records[n]["iri"] + ">" for n in [ALL] + selected)
-        bundle[entry] = ("@prefix owl: <http://www.w3.org/2002/07/owl#> .\n" +
-                         "[] a owl:Ontology ;\n    owl:imports " + imports + " .\n").encode()
-    title = "CCO " + (version or "development build") + "".join(" + " + EXTRACTS[k][1] for k in keys)
-    text = title + "\n\n"
-    if not version:
-        text += ("For review only. These files retain their source version annotations, which may refer to "
-                 "earlier releases. Keep the folder separate from published versions.\n\n")
-    text += (f"Unzip the entire folder. Open {entry} with the adjacent XML catalog enabled. "
-             "Keep the files together. This loads the eleven CCO modules and BFO locally.\n")
-    if selected:
-        text += ("The entry file also loads " + ", ".join(selected) + ". "
-                 "Applications may import the ontology IRIs in Bundle.ttl directly. "
-                 "AllCoreOntology.ttl alone does not load the extracts.\n")
-    if "measurement-unit-catalog" in keys:
-        text += ("Use the existing unit identifiers. The newton remains ont00001525. "
-                 "For queries by curator, use " + BASE + "MeasurementUnitCatalogOntology.\n")
-    if "geospatial" in keys:
-        text += "The geospatial extract includes City, Park and the named spatial reference systems.\n"
-    if "modal-relations" in keys and "familial-relations" not in keys:
-        text += "Include Familial Relations as well if you need the underlying family relations.\n"
-    text += ("\nCheck file integrity with shasum -a 256 -c SHA256SUMS in this folder. "
-             "See manifest.json for the exact ontology versions and import graph. "
-             "External mappings have a separate distribution.\n")
-    bundle["README.txt"] = text.encode()
-    manifest = dict(schema=1, title=title, status="release-candidate" if version else "development",
-                    version=version, entry=entry, modules=sorted(MODULES), extracts=list(keys),
-                    documents=[records[n] for n in sorted(names)],
-                    sha256={n: digest(b) for n, b in bundle.items()})
-    bundle["manifest.json"] = encode(manifest)
-    bundle["SHA256SUMS"] = checksum(bundle)
-    return bundle, manifest
+def public_catalog(records, assets, lock, date):
+    need(records and records[0]["id"] == "Core", "Missing approved Core")
+    need(
+        [r["id"] for r in records] == [k for k in PROFILES if any(r["id"] == k for r in records)],
+        "Invalid publication order",
+    )
+    data = {**CAT, "profiles": [PROFILES[a["id"]] for a in records], "published": records}
+    gate.validate(data)
+    gate.check_publisher_inputs(data, lock)
+    index = inventory(records, assets, lock)
+    need(all(index.get(k) for p in data["profiles"] for k in p["parts"]), "Unindexed component")
+    fields = "id version url filename manifest sha256 maintainer closure state".split()
+    entries = []
+    for r in records:
+        name = Path(r["filename"]).with_suffix(".manifest.json")
+        side = raw(assets / name)
+        need(
+            json.loads(side) == r and r["date"] == date and r["build"] == "candidate",
+            "Mismatched manifest",
+        )
+        entries.append({**{k: r[k] for k in fields}, "manifestSHA256": digest(side)})
+    return dict(
+        schema=1,
+        version=VER,
+        date=date,
+        default="Core",
+        profiles=data["profiles"],
+        sources=data["sources"],
+        pins=data["pins"],
+        index=index,
+        prefixes=PREF,
+        published=entries,
+    )
 
 
-def write_zip(file, contents, target):
-    with ZipFile(file, "w") as z:
-        for name, data in sorted(contents.items()):
-            need(name == Path(name).name and name not in (".", ".."), "Invalid member name")
-            info = ZipInfo(name)
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            z.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
-    target.mkdir()
-    with ZipFile(file) as z:
-        need(z.namelist() == sorted(contents), "Unexpected files in " + file.name)
-        for name, expected in contents.items():
-            actual = z.read(name)
-            need(actual == expected, "Archive mismatch " + name)
-            (target / name).write_bytes(actual)
+def plan(keys, src, stamp, dest, robot, scratch):
+    assets = dest / "assets"
+    assets.mkdir()
+    records = []
+    for key in keys:
+        files, a = package(key, src, stamp)
+        a["sha256"] = archive(assets / a["filename"], files, scratch / key)
+        records.append(a)
+    logs = run_checks(keys, scratch, robot, review=not stamp)
+    for a in records:
+        path = assets / a["filename"]
+        need(digest(raw(path)) == a["sha256"], "Package changed during checks")
+        need(a["files"] == shas(folder(scratch / a["id"])), "Unexpected changes during tests")
+        a.update(tests="passed", testedDigest=a["sha256"])
+        path.with_suffix(".manifest.json").write_bytes(encode(a))
+    counts = {key: len(rows) for key, rows in inventory(records, assets, src[4]).items()}
+    reports = dest / "maintenance"
+    reports.mkdir()
+    (reports / "checks.log").write_bytes(logs)
+    (reports / "build.json").write_bytes(
+        encode(
+            dict(
+                version=VER,
+                status="candidate" if stamp else "local-preview",
+                default="Core",
+                date=stamp,
+                terms=counts,
+                packages=[
+                    dict(
+                        id=a["id"],
+                        filename=a["filename"],
+                        sha256=a["sha256"],
+                        manifestSHA256=digest(
+                            raw((assets / a["filename"]).with_suffix(".manifest.json"))
+                        ),
+                    )
+                    for a in records
+                ],
+            )
+        )
+    )
+    if stamp:
+        blank = {}
+        for a in records:
+            row = {
+                "approval": "",
+                "maintainer": "",
+                "approvedDigest": "",
+                "manifestSHA256": "",
+                "state": "pending",
+            }
+            if PROFILES[a["id"]]["kind"] == "external":
+                row["semanticReview"] = {
+                    k: False
+                    for k in [
+                        "isolatedSources",
+                        "mappingScope",
+                        "positiveCases",
+                        "negativeCases",
+                        "licenseReview",
+                    ]
+                }
+                if a["id"] in ("GistMeasurements", "QUDT"):
+                    row["semanticReview"]["roundTrip"] = False
+                row["semanticReview"].update(packageSHA256="", evidence="")
+            blank[a["id"]] = row
+        (reports / "decisions-template.json").write_bytes(encode(dict(version=VER, profiles=blank)))
+    print("Validated", len(records), "separate choices. Default: Core.")
 
 
-def verify_release(root, version, date):
-    need(bool(version) == bool(date), "Supply both --release and --date or neither")
-    if version:
-        need(re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", version) and
-             datetime.date.fromisoformat(date).isoformat() == date, "Invalid version or release date")
-        data = raw(root / "src/cco-merged" / MERGED)
-        _, _, info = metadata(MERGED, data, version, date, True)
-        need(not info["imports"], "The submitted single-file release must have no imports")
-        return data
-    return None
+def evidence(meta, decision, side):
+    k = meta["id"]
+    need(k in PROFILES and meta["closure"] == PROFILES[k]["parts"], "Wrong profile contents")
+    need(
+        meta["build"] == "candidate"
+        and meta["date"]
+        and meta["version"] == VER
+        and meta["tests"] == "passed",
+        "Draft inputs cannot be promoted",
+    )
+    h = meta["sha256"]
+    need(
+        meta["testedDigest"] == decision["approvedDigest"] == h
+        and decision["manifestSHA256"] == digest(side),
+        "Decision does not match tested files for " + k,
+    )
+    need(
+        decision["state"] == "approved"
+        and decision["maintainer"].strip()
+        and gate.secure(decision["approval"]),
+        "No approval for " + k,
+    )
+    url = gate.ROOT + "v" + VER + "/" + meta["filename"]
+    record = {
+        **meta,
+        "state": "approved",
+        "maintainer": decision["maintainer"],
+        "approval": decision["approval"],
+        "approvedDigest": h,
+        "url": url,
+        "manifest": url[:-4] + ".manifest.json",
+    }
+    if PROFILES[k]["kind"] == "external":
+        sem = decision["semanticReview"]
+        need(
+            sem["packageSHA256"] == h
+            and gate.secure(sem["evidence"])
+            and all(
+                sem.get(f) is True
+                for f in (
+                    "isolatedSources",
+                    "mappingScope",
+                    "positiveCases",
+                    "negativeCases",
+                    "licenseReview",
+                )
+            ),
+            "Incomplete external review for " + k,
+        )
+        if k in ("QUDT", "GistMeasurements"):
+            need(sem.get("roundTrip") is True, "Missing round-trip review for " + k)
+        fields = [
+            "packageSHA256",
+            "evidence",
+            "isolatedSources",
+            "mappingScope",
+            "positiveCases",
+            "negativeCases",
+            "licenseReview",
+        ]
+        if k in ("GistMeasurements", "QUDT"):
+            fields.append("roundTrip")
+        record["semanticReview"] = {field: sem[field] for field in fields}
+    if PROFILES[k]["kind"] == "extract":
+        for part in meta["closure"][2:]:
+            record["components"][part]["reviewedExtract"] = True
+    return record
 
 
-def select(root, requested, every):
-    available = root / "src/cco-extracts"
-    if every:
-        choices = sorted(k for k in EXTRACTS if (available / k).exists())
-        need(choices, "No CCO extracts found. Omit --all for CCO alone.")
-        profiles = [(k,) for k in choices]
-        pair = ("geospatial", "measurement-unit-catalog")
-        if set(pair) < set(choices):
-            profiles.append(pair)
-        if len(choices) > 1:
-            profiles.append(tuple(choices))
-    else:
-        choices = sorted(set(requested))
-        need(len(choices) == len(requested), "Duplicate selection")
-        profiles = [tuple(choices)] if choices else []
-    return choices, [()] + profiles
+def export(args, dest):
+    """Turn a trusted decision export into the precise input format of the saved chooser."""
+    decisions = read(args.decisions)
+    summary = read(args.build / "maintenance/build.json")
+    need(
+        summary["status"] == "candidate" and summary["version"] == decisions["version"] == VER,
+        "Expected a tested candidate",
+    )
+    profiles = decisions["profiles"]
+    need(
+        set(profiles) <= PROFILES.keys() and set(profiles) <= {i["id"] for i in summary["packages"]},
+        "Unknown selection",
+    )
+    need(
+        all(p["state"] in ("pending", "withheld", "rejected", "approved") for p in profiles.values()),
+        "Unknown decision state",
+    )
+    keys = [k for k in PROFILES if k in profiles and profiles[k]["state"] == "approved"]
+    need("Core" in keys and keys[0] == "Core", "The default must be approved separately")
+    lock = read(args.lock)
+    need(
+        lock["version"] == VER and lock["upstream"]["BFO"]["files"] == {BFO: BFO_RELEASE},
+        "Wrong reference",
+    )
+    out = dest / "assets"
+    out.mkdir()
+    records = []
+    for key in keys:
+        path = args.build / "assets" / (PACKAGE + key + ".zip")
+        side = raw(path.with_suffix(".manifest.json"))
+        meta = json.loads(side)
+        need(
+            meta["id"] == key and meta["filename"] == path.name and meta["date"] == summary["date"],
+            "Wrong asset",
+        )
+        need(digest(raw(path)) == meta["sha256"], "ZIP changed after testing")
+        active = next(a for a in summary["packages"] if a["id"] == key)
+        need(
+            active["sha256"] == meta["sha256"] and active["manifestSHA256"] == digest(side),
+            "Different build",
+        )
+        # Check the bound decision and revalidate the staged bytes and release headers.
+        result = evidence(meta, profiles[key], side)
+        with zipfile.ZipFile(path) as z:
+            need(set(z.namelist()) == meta["files"].keys(), "File missing from approved inventory")
+            for n, h in meta["files"].items():
+                safe(n)
+                need(digest(z.read(n)) == h, "Bad member " + n)
+            for n in [ALL, MERGED] + ["modules/" + f for f in sorted(MODULES)]:
+                from sourcefiles import metadata
 
-
-def robot(path, download, work):
-    if download:
-        path = work / "robot.jar"
-        subprocess.run(["curl", "-q", "--fail", "--location", "--silent", "--show-error",
-                        "--proto", "=https", "--proto-redir", "=https", "--retry", "2",
-                        "--max-time", "240", "--output", str(path), ROBOT_URL], check=True)
-    need(digest(raw(path)) == ROBOT_HASH, "Expected the verified ROBOT 1.9.5 jar")
-    return path
-
-
-def build(args):
-    root = args.source.resolve()
-    version, date = args.release, args.date
-    out = args.output.expanduser().absolute()
-    need(not out.exists() and not out.is_symlink(), "Choose a new output directory " + str(out))
-    release_data = verify_release(root, version, date)
-    choices, profiles = select(root, args.extract, args.all)
-    source = read_sources(root, choices, version, date)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent, prefix="cco-build-") as tmp:
-        work = Path(tmp).resolve()
-        jar = robot(args.robot.resolve(), args.fetch_robot, work)
-        dist = work / "dist"
-        dist.mkdir()
-        prefix = "CCO-" + (version or "review")
-        manifest = dict(schema=1, version=version, date=date, status="release-candidate" if version
-                        else "development", packages=[], mappings=[], robot="1.9.5")
-        targets = []
-        for keys in profiles:
-            data, info = package(source, keys, version)
-            suffix = "-".join(keys) if keys else "modules"
-            if set(keys) == set(EXTRACTS):
-                suffix = "all-five-extracts"
-            elif keys == ("geospatial", "measurement-unit-catalog"):
-                suffix = "units-and-places"
-            name = prefix + "-" + suffix
-            archive = dist / (name + ".zip")
-            target = work / name
-            write_zip(archive, data, target)
-            targets.append(str(target))
-            manifest["packages"].append(dict(file=archive.name, entry=info["entry"],
-                                              extracts=keys, sha256=digest(raw(archive))))
-        merged = dist / MERGED
-        if release_data:
-            merged.write_bytes(release_data)
-        mode = "release" if version else "review"
-        subprocess.run(["java", "-Xmx2g", "-Dfile.encoding=UTF-8", "-cp", str(jar),
-                        str(HERE / "BundleCheck.java"), mode, str(merged), *targets], check=True)
-        manifest["standalone"] = dict(file=MERGED, sha256=digest(raw(merged)), extracts=[])
-        (dist / "bundles.json").write_bytes(encode(manifest))
-        for name in ("LICENSE", "NOTICE.txt"):
-            (dist / name).write_bytes(source[0][name])
-        (dist / "SHA256SUMS").write_bytes(checksum({p.name: raw(p) for p in dist.iterdir()}))
-        # Never expose a partially validated candidate.
-        need(not out.exists() and not out.is_symlink(), "Output appeared while building")
-        dist.rename(out)
-    print("Verified files", out)
+                metadata(Path(n).name, z.read(n), VER, summary["date"], True)
+            for part in PROFILES[key]["parts"][2:]:
+                spec = meta["components"][part]
+                if part not in CAT["pins"]:
+                    need(spec["files"] == lock["extracts"][part], "Different extract " + part)
+                else:
+                    expected = lock["mappings"][key]
+                    extras = {
+                        n: meta["files"][n]
+                        for n in meta["files"]
+                        if n.startswith(("mappings/", "queries/", "external/"))
+                    }
+                    need(
+                        extras == {n: h for n, h in expected.items() if n != "GUIDE.md"},
+                        "Changed application data " + key,
+                    )
+        shutil.copyfile(path, out / path.name)
+        (out / path.with_suffix(".manifest.json").name).write_bytes(encode(result))
+        records.append(result)
+    catalog = public_catalog(records, out, lock, summary["date"])
+    public = encode(catalog)
+    name = PACKAGE + "catalog.json"
+    (out / name).write_bytes(public)
+    print("Verified", len(records), "release packages. No upload.")
+    print("Website catalog SHA-256", digest(public))
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--source", type=Path, default=ROOT, help="Source checkout, default this repository")
-    parser.add_argument("--output", type=Path, required=True, help="New directory for checked artifacts")
-    group = parser.add_mutually_exclusive_group()
-    group.add_argument("--extract", action="append", choices=sorted(EXTRACTS), default=[],
-                       help="Include an extract. Repeat to combine several in a single archive.")
-    group.add_argument("--all", action="store_true",
-                       help="Build all supported extracts present separately, together, and the units and places pair if available")
-    deps = parser.add_mutually_exclusive_group()
-    deps.add_argument("--robot", type=Path, default=Path(os.environ.get("ROBOT_JAR", ROOT / "build/lib/robot.jar")))
-    deps.add_argument("--fetch-robot", action="store_true", help="Fetch and verify ROBOT in temporary storage")
-    parser.add_argument("--release", metavar="VERSION", help="Validate stamped release inputs, e.g. 3.0")
-    parser.add_argument("--date", metavar="YYYY-MM-DD", help="Expected release date in each CCO version IRI")
-    args = parser.parse_args()
-    try:
-        build(args)
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
-        sys.exit("Stopped. " + str(exc))
+    cli = argparse.ArgumentParser(description=__doc__)
+    modes = cli.add_subparsers(dest="mode", required=True)
+    for mode in ("preview", "reference", "stage", "export"):
+        p = modes.add_parser(mode)
+        p.add_argument("--out", type=Path, required=True, help="A new output path")
+        if mode != "export":
+            p.add_argument("--source", type=Path, required=mode != "preview", default=HERE.parents[1])
+            p.add_argument("--bridges", type=Path, help="Verified external inputs outside the repository")
+            p.add_argument(
+                "--profile",
+                action="append",
+                choices=list(PROFILES),
+                help="Build Core and this row. Repeat for more rows. Default is Core only.",
+            )
+        if mode in ("stage", "reference"):
+            p.add_argument("--date", required=True)
+        if mode in ("preview", "stage"):
+            p.add_argument(
+                "--robot", type=Path, default=os.environ.get("ROBOT_JAR"), help="Local ROBOT 1.9.5 JAR"
+            )
+        if mode in ("stage", "export"):
+            p.add_argument("--lock", type=Path, required=True)
+        if mode == "export":
+            for s in ("build", "decisions"):
+                p.add_argument("--" + s, type=Path, required=True)
+    args = cli.parse_args()
+    dest = args.out.absolute()
+    need(not dest.exists() and not dest.is_symlink(), "Choose a new output path")
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    if args.mode != "export":
+        keys = choose(args.profile)
+        stamp = getattr(args, "date", None)
+        root = args.source.resolve()
+        need(
+            not dest.resolve().is_relative_to(root / "src"),
+            "Keep generated files outside the ontology source tree",
+        )
+        src = collect(root, keys, stamp, args.bridges)
+        if args.mode == "reference":
+            with dest.open("xb") as f:
+                f.write(encode(src[4]))
+            return
+        if stamp:
+            need(src[4] == read(args.lock), "Inputs differ from independent reference")
+        need(args.robot, "Set ROBOT_JAR or use --robot with the file from " + ROBOT_URL)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        work = Path(tmp)
+        stage = work / "stage"
+        stage.mkdir()
+        if args.mode == "export":
+            export(args, stage)
+        else:
+            plan(keys, src, stamp, stage, args.robot.resolve(), work / "unpacked")
+        need(not dest.exists() and not dest.is_symlink(), "Output already created")
+        stage.rename(dest)
+    print("Ready", dest)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, OSError, KeyError, TypeError, StopIteration, subprocess.CalledProcessError) as e:
+        raise SystemExit("Stopped. " + str(e))

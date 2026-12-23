@@ -1,64 +1,104 @@
-# CCO distribution checks
+# Build CCO bundles
 
-Run these checks in an integration checkout before assembling release assets. The program reads source files and creates a new output folder. It leaves the checkout, public identifiers, tags and releases unchanged.
+Core is the default. Each selection produces one ZIP with the same eleven modules, BFO, two Core entry points, catalog and notices. The website displays the choices approved for that release. The release catalog and per-package manifests carry the download addresses and checksums.
 
-## Choose files
+| Selection | What to open | Contents beyond Core |
+|---|---|---|
+| Core | `AllCoreOntology.ttl` or `CommonCoreOntologiesMerged.ttl` | None |
+| UnitsOfMeasure | `Bundle.ttl` | Measurement Unit Catalog. The Units of Measure Ontology stays in Core. |
+| AdministrativeRegions, LandUseAndSettlement, SpatialReferenceCatalog or SpecializedGeometryAndFrames | `Bundle.ttl` | One of four groups from the single Geospatial Extension Ontology |
+| Standard | `Bundle.ttl` | Optional legacy combination of the catalog, all four groups and the earlier WKT declaration |
+| Barcode, FamilialRelations or ModalRelations | `Bundle.ttl` | The selected CCO extract |
+| QUDT, GistMeasurements, GeoSPARQL or RCC8 | `README.md` | The selected bridge, queries and its pinned external inputs |
 
-| Need | File to open |
-|---|---|
-| CCO in one file, including BFO | `CommonCoreOntologiesMerged.ttl` |
-| Eleven modules with local imports | Unzip the modules archive and open `AllCoreOntology.ttl`. |
-| CCO with one or more extracts | Unzip the selected archive and open `Bundle.ttl`. |
+Opening either Core file loads Core alone. Resolve imports with the adjacent XML catalog. The modular and merged files are alternative entry points. The optional import document preserves the identifiers and imports of the source ontologies. Geographic views have distinct package identifiers. The splitter checks their union against the source graph and keeps the original term identifiers. None of the external ontologies or mapping examples enter the Core import closure.
 
-Keep each archive in its own directory. Use an OWL loader with the adjacent `catalog-v001.xml`. A plain RDF parser only reads the triples in the entry file. The standalone file is an alternative way to load the same eleven modules and BFO. Avoid loading it alongside the modular files.
+## Review a checkout
 
-`Bundle.ttl` is an anonymous import document. It loads AllCore and the selected extracts without changing the IRI or imports of any existing ontology. Applications can use those same import statements. The package includes a local catalog for both ontology and version IRIs, source files, notices, a manifest and checksums. For the two proposed transfers it includes the applicable inventories.
+Run from the repository root with Python 3.10 or later, curl and a JDK (17 or later). The examples use Bash. Keep the workspace outside Git and use a new output path for each build.
 
-## Build review files
-
-Use Python 3.9 or later, pip and a JDK with source-file support (17 or later). From the repository root, create a disposable environment.
-
-```sh
+```bash
+set -euo pipefail
 work="$(mktemp -d)"
 python3 -m venv "$work/env"
 py="$work/env/bin/python"
-"$py" -m pip install --only-binary=:all: --no-deps --require-hashes -r scripts/bundles/requirements.txt
-"$py" -B scripts/bundles/test.py -v
-"$py" -B scripts/bundles/build.py --fetch-robot --output "$work/cco"
+tools=scripts/bundles
+"$py" -m pip install --only-binary=:all: --no-deps --require-hashes -r "$tools/requirements.txt"
+"$py" -B "$tools/test.py" -v
+"$py" -B -m unittest discover -s "$tools/tests" -p 'test_*.py'
+"$py" -B "$tools/check.py" --source . --fetch-robot --out "$work/review"
 ```
 
-The last command downloads ROBOT 1.9.5 into temporary storage and checks its digest. For a fully local build with dependencies installed, replace `--fetch-robot` with `--robot /path/to/robot.jar`. The workflow uses the same builder. No ontology imports require network access.
+The last command checks the ROBOT 1.9.5 digest. Use `--robot "$ROBOT_JAR"` to use a local copy. The read-only workflow checks Core and every available CCO selection from the five allowlisted extracts. Its internal tests also load the unsplit geographic source and available combined sources. External review issues never generate bundles.
 
-Use these additional commands only in a checkout that contains the relevant extract source files.
+If the checkout has a stale standalone file, the review log reports the axiom difference and the checker assembles a temporary copy for development tests. Only the seven inherited undeclared skos:changeNote uses in the development baseline are tolerated during review. The release checks reject any such findings. Review the original standalone file and correct its source before publishing. The checkout is left intact.
 
-```sh
-"$py" -B scripts/bundles/build.py --fetch-robot --output "$work/choices" --all
-"$py" -B scripts/bundles/build.py --fetch-robot --output "$work/pair" \
-  --extract measurement-unit-catalog --extract geospatial
+## Prepare a release after ontology review
+
+Run the ordinary CCO quality controls and generate the accepted standalone merge first. This packaging step runs alongside the main release process. It reads the accepted checkout, including the paths introduced for CCO extracts, and produces a separate versioned copy. It does not regenerate the Modal Relation Ontology, modify the source tree or run the main release script. Verify the release tag and ontology sources separately.
+
+Select explicit profiles from [the configuration](../../config/bundles/catalog.json). The following example starts with Core only. To include the unit catalog, use `profiles=(--profile UnitsOfMeasure)`. Repeat the flag for more selections. The builder always adds Core. Keep the selections identical for the reference and stage steps.
+
+```bash
+: "${RELEASE_DATE:?YYYY-MM-DD}" "${ROBOT_JAR:?Verified local ROBOT JAR}"
+profiles=()
+bridges=()
+"$py" -B "$tools/prepare.py" --source . --date "$RELEASE_DATE" "${profiles[@]}" --out "$work/inputs"
 ```
 
-Each build includes the modular distribution and the standalone file. Repeat `--extract` for a custom set. The supported names are `barcode`, `familial-relations`, `geospatial`, `measurement-unit-catalog` and `modal-relations`. An explicit missing choice fails. The `--all` option tests recognized extracts present in `src/cco-extracts/` individually and together, plus the units and places pair when available. It fails when none are present. Check the list in `bundles.json` against the release decision. File presence cannot establish that a proposal has been accepted.
+Check the versioned copy. The preparer verifies that only the two ontology version annotations change on the eleven modules, AllCore, the standalone merge and the selected CCO-versioned extracts. Barcode, Familial Relations, Modal Relations and BFO retain their own versions. The release team must compare these outputs against the proposed release sources. Use a separately verified, identically versioned distribution for the reference.
 
-## What the checks establish
-
-- Build from the source modules, even when the repository's last merged artifact belongs to a previous release. Verify file identities, version IRIs, import closure, unique term ownership and inventories. Both directions of the Information Entity and Units of Measure dependency can resolve through the catalog.
-- Load the actual unzipped package in OWLAPI via ROBOT's XML catalog mapper. Reject fallback to a remote import. Verify the exact set of loaded documents. Use HermiT to test consistency and unsatisfiable named classes.
-- Compare the standalone OWL axiom set against the union of the eleven modules and BFO. Ontology headers are separate from that comparison. Exclude extracts from both base entry points.
-- Check the 170 original catalog identifiers and OWL types, with either all four added classes from #994 or none. Run the independent migration and domain tests on the relevant branches too. These checks do not establish unchanged inferences.
-- Report the known undeclared `skos:changeNote` findings on seven legacy data properties in development builds only. All other profile failures stop the build. Release validation requires OWL 2 DL throughout.
-
-The review output preserves source header values for modules and extracts. The generated review merge carries a development label. Do not distribute review files as dated releases.
-
-## Validate a staged release
-
-After release preparation, supply both `--release VERSION` and `--date YYYY-MM-DD` with the actual intended values. For example, substitute the staged version and date in this command.
-
-```sh
-"$py" -B scripts/bundles/build.py --fetch-robot --output "$work/candidate" \
-  --all --release "$VERSION" --date "$DATE"
-(cd "$work/candidate" && shasum -a 256 -c SHA256SUMS)
+```bash
+: "${REFERENCE:?Independently checked input tree}"
+"$py" -B "$tools/build.py" reference --source "$REFERENCE" --date "$RELEASE_DATE" \
+  "${profiles[@]}" "${bridges[@]}" --out "$work/reference.json"
+"$py" -B "$tools/build.py" stage --source "$work/inputs" --date "$RELEASE_DATE" \
+  "${profiles[@]}" "${bridges[@]}" --lock "$work/reference.json" \
+  --robot "$ROBOT_JAR" --out "$work/candidate"
 ```
 
-This mode reads the staged standalone file and verifies its content. It checks the matching version and date on the eleven modules, AllCore, the standalone file and the new measurement and geospatial extracts when selected. Barcode, Familial Relations and Modal Relations keep their own versions. Review the versions recorded in each manifest. The builder neither stamps the files nor publishes them. Preserve all historical release assets. Verify public identifier routes independently after publication.
+Stage opens the actual package contents through the local import catalog, compares OWL axioms, checks OWL 2 DL, consistency and unsatisfiable named classes, and runs any selected mapping examples. Inspect `maintenance/checks.log`, `build.json` and the ZIPs. Approval is bound to exact ZIP and manifest bytes. A development preview cannot be promoted.
 
-The output index is for release tooling. Website listings should use published assets only. Independently maintained ontologies and mappings have their own release process. The builder leaves the mappings list empty and never scans candidate projects, pulls external ontologies or adds QUDT, gist or GeoSPARQL imports.
+## Optional bridge inputs
+
+Use the exact independently reviewed bridge version outside this repository. Put each adapter under its profile ID with `GUIDE.md`, `mappings/`, `queries/` and the supplied license, citation and provenance files in `external/<publisher key>/`. Publisher keys are QUDT, Gist and GeoSPARQL. Include LICENSE for QUDT, LICENSE.txt for gist and NOTICE.md for OGC. Retain all applicable notices. The measurement and geospatial tests describe the expected adapters and example data. Review those tests and pins together when upgrading a bridge.
+
+For example, add QUDT to the selections before preparation. Before building the reference and candidate, run the following to retrieve and verify the publisher files.
+
+```bash
+: "${ADAPTERS:?Reviewed bridge working directory}"
+"$py" -B "$tools/fetch_inputs.py" --profile QUDT --bridges "$ADAPTERS" --out "$work/bridges"
+bridges=(--bridges "$work/bridges")
+```
+
+Repeat the profile flag for additional bridges. For offline operation add `--cache "$CACHE"` with the relevant QUDT.zip, Gist.zip and GeoSPARQL.ttl files. A complete verified input directory can also be used directly. Keep the prepared bridges, upstream sources and checksums outside the checkout. The worked examples test limited exchanges and spatial operations. They do not demonstrate universal compatibility. For spatial queries the fixture functions are limited to the test geometries. An optional independent check uses Shapely 2.1.2 and `tests/check_geo.py PATH --geos`.
+
+## Export approved packages
+
+Use `candidate/maintenance/decisions-template.json` to record the actual review decisions. All profiles start pending. Mark approved profiles with `state` set to `approved`. Include a public HTTPS decision link in `approval`, the maintainer name, and the reviewed SHA-256 of the ZIP and manifest in `approvedDigest` and `manifestSHA256`. The build summary lists these values. Core must be approved. Pending, withheld, rejected and omitted selections remain unavailable. Each bridge requires a separate semantic review bound to the ZIP, covering the mapping scope, source isolation, positive and negative cases and licenses. The measurement bridges also require a round trip. Approval and evidence links appear in the public manifests. Keep private notes separate.
+
+```bash
+: "${DECISIONS:?Reviewed decision file}"
+"$py" -B "$tools/build.py" export --build "$work/candidate" --lock "$work/reference.json" \
+  --decisions "$DECISIONS" --out "$work/export"
+```
+
+Keep the printed catalog SHA-256 with the independently reviewed release record. Check the export offline before uploading. Only files under `export/assets/` belong on the GitHub release. Keep the reference, decision inputs and temporary build files out of Git and the public download.
+
+```bash
+: "${CATALOG_SHA256:?Reviewed digest}"
+"$py" -B "$tools/release_assets.py" --assets "$work/export/assets" \
+  --lock "$work/reference.json" --sha256 "$CATALOG_SHA256"
+```
+
+The command above has no network side effects. When authorized, add `--upload-draft "$RELEASE_ID"` to attach the files to an existing draft tagged v3.0 using the signed-in GitHub CLI. Use the numeric release ID. This separate step checks existing assets, refuses conflicting names or unverified digests, and uploads the catalog last. It never publishes a release. Confirm every asset and the release notes on GitHub before publication.
+
+## Connect the website
+
+The [website repository](https://github.com/CommonCoreOntology/cco-webpage) owns rendering and the archive links. Before release, point its `scripts/sync_bundles.py` at the local export with `--assets "$work/export/assets" --sha256 "$CATALOG_SHA256"` for a read-only rehearsal. After publication run the following in the website release branch.
+
+```bash
+python3 -B scripts/sync_bundles.py --sha256 "$CATALOG_SHA256"
+```
+
+The sync verifies the catalog, manifests, ZIPs and their contents. Update the website release and vocabulary records together, run the website checks and review the PR. Until that switch, the current 2.2 links remain available and the 3.0 choices have no download buttons. No CCO workflow needs website write credentials.
