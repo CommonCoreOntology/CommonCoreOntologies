@@ -145,7 +145,7 @@ public final class RetainedExtractsTest {
         boolean catalog = new File(DIRECTORY, "measurement-unit-catalog").exists();
         if (catalog || owned(units).size() == 22) {
             var u = load(manager, occupied, "measurement-unit-catalog", "MeasurementUnitCatalogOntology",
-                    27, 0, 0, 141, 2);
+                    31, 0, 0, 141, 2);
             check(cco, "CCO + Measurement Unit Catalog", u);
             check(cco, "CCO + all four retained extracts", b, f, m, u);
         }
